@@ -16,3 +16,4 @@
 - [x] class vr->bvr (collision gospels venn); notes stripping fixed; cv1 run (pre-fix) 478 checks 48 issues mostly sheet covering -> fixed; rerun /tmp/cv2.log
 - [x] 16:55 (worker2) killed stale cv2 (keyboard check bug: 'vr' class); RCUV parallel-passage markers (#太3:1-12|) stripped (385); check_verse walks page first (WebKit no scroll anchoring + content-visibility), waits animations
 - [x] provenance audit: liu chapter meta chips + 原书页 -> PV; liu.html stats chips -> PV; panorama CTA -> PV; overview ccifellowship clause -> PV; sources Liu row updated. Remaining in-body mentions = chart captions (creeds/forms counts) only
+- [x] 17:05 check_layout wk390 all 101p: 0. cv3: 478 checks 11 issues -> fixed sheet entry (sync reflow instead of rAF; was left translateY when rAF throttled), hover lift tolerance. rerun cv4 (/tmp/cv4.log) + check_overlap chromium 390,1440 (/tmp/ov13_c.log) running
