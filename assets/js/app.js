@@ -49,7 +49,7 @@ lc&&(lc.checked=LS.g('wb-lenis')==='1',lc.addEventListener('change',()=>{if(lc.c
    A card body is cloned from its <template> when the card comes within ~1 screen (IO), and dropped back to the
    template (height kept) when it is > 3 screens away and the user is idle. Deep-linked / expanded cards are pinned. */
 const lazyQ=[];let lazyT=0;const onHyd=[],onDehyd=[];let keepAll=false;
-let lastScroll=0,lastY=scrollY,vel=0;addEventListener('scroll',()=>{const t=performance.now(),dt=Math.max(8,t-lastScroll);vel=dt>200?Math.abs(scrollY-lastY)/16:vel*.5+.5*Math.abs(scrollY-lastY)/dt;lastY=scrollY;lastScroll=t},{passive:true});
+let lastScroll=0,lastY=scrollY,vel=0,selfScroll=0;addEventListener('scroll',()=>{if(selfScroll){selfScroll=0;lastY=scrollY;return}const t=performance.now(),dt=Math.max(8,t-lastScroll);vel=dt>200?Math.abs(scrollY-lastY)/16:vel*.5+.5*Math.abs(scrollY-lastY)/dt;lastY=scrollY;lastScroll=t},{passive:true});
 const ric=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8,didTimeout:false}),50));
 /* hydration is chunked: a card body is split into units (top-level blocks; .bgrid boxes one by one) and units are
    appended per frame within a small layout budget (CJK layout of one box ~5ms at 4x throttle), so no task gets long.
@@ -61,11 +61,17 @@ function hydrate(body,sync){if(!body)return;if(body.hasAttribute('data-lazy')){c
   if(!body.__u)return;if(sync){for(const [p,x] of body.__u)p.appendChild(x);body.__u=[]}
   if(!body.__u.length)finish(body)}
 function step(body,budget){const u=body.__u,t0=performance.now();let k=0;while(u&&u.length){const [p,x]=u.shift();p.appendChild(x);body.offsetHeight;k++;if(performance.now()-t0>budget)break}window.__hlog&&__hlog.push([t0|0,body.parentElement.id,k,(performance.now()-t0)|0]);if(u&&!u.length)finish(body)}
+/* v13.1: a card hydrating above the reading position can come out taller/shorter than its build-time height estimate.
+   If its top is above the viewport and the reader is mostly looking at what follows it, scroll by the difference so the
+   visible text does not jump (Chromium's scroll anchoring picks an anchor inside a partly visible card; WebKit has none). */
+const ANCH=!!(window.CSS&&CSS.supports&&CSS.supports('overflow-anchor','auto'));
+function keep(b,r0){if(r0.top>=0)return;const r1=b.getBoundingClientRect(),d=r1.bottom-r0.bottom;if(Math.abs(d)<.5)return;
+  if(r0.bottom<=0?ANCH:r0.bottom>innerHeight*.5)return;if(lenis&&lenis.isScrolling)return;selfScroll=1;scrollBy({left:0,top:d,behavior:'instant'})}
 function dehydrate(body){if(!body||body.hasAttribute('data-lazy'))return;const c=body.closest('.bk');if(keepAll||(c&&c.__pin)||body.contains(document.activeElement))return;
   const t=body.querySelector(':scope>template');if(!t)return;const h=body.__u?parseFloat(body.style.minHeight)||body.offsetHeight:body.offsetHeight;if(!body.__u)onDehyd.forEach(f=>f(body));delete body.__u;
   body.replaceChildren(t);body.style.minHeight=h+'px';body.setAttribute('data-lazy','');c&&c.classList.remove('pl')}
 function pump(){lazyT=0;const now=performance.now(),idle=now-lastScroll>HB_W,B=idle?HB_I:vel<HB_V?HB_S:0;if(!B){lazyT=requestAnimationFrame(pump);return}const t0=performance.now();
-  while(lazyQ.length&&performance.now()-t0<B){const b=lazyQ[0];if(!b.__near){lazyQ.shift();continue}if(b.hasAttribute('data-lazy'))hydrate(b);if(b.__u&&b.__u.length)step(b,B-(performance.now()-t0));if(!b.__u||!b.__u.length)lazyQ.shift()}
+  while(lazyQ.length&&performance.now()-t0<B){const b=lazyQ[0];if(!b.__near){lazyQ.shift();continue}const r0=b.getBoundingClientRect();if(b.hasAttribute('data-lazy'))hydrate(b);if(b.__u&&b.__u.length)step(b,B-(performance.now()-t0));keep(b,r0);if(!b.__u||!b.__u.length)lazyQ.shift()}
   if(lazyQ.length)lazyT=requestAnimationFrame(pump)}
 const HB_S=+(window.__HB_S??3),HB_I=+(window.__HB_I??6),HB_V=+(window.__HB_V??1),HB_W=+(window.__HB_W??300);
 const lazies=$$('.bk>.body[data-lazy]');
