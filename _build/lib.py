@@ -1,5 +1,5 @@
 import json,re,html
-V='v12.2'; DATE='2026-11-22'
+V='v13'; DATE='2026-11-29'
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 CCI=os.path.join(HERE,'data','cci')+'/'
@@ -262,7 +262,7 @@ def page(fn,title,content,extra_head='',scripts='',cv=True):
 <main id="main">{cb[0]}{content}
 {cb[1]}<footer class="ft">📖 整本圣经 · 欧陆改革宗研读 — GROKstudy {V}（{DATE}）。信经与信条引文逐字取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>（中国改革宗教会）；经文采用和合本。本站为学习辅助，日期采用保守派（Thiele 式）年代学，个别年份学界有±1–2年差异。<br>{"<br>".join(f'<b>{GCIRC[int(g)-1]} {gn}</b>：'+" · ".join(f'<a href="{f}">{PNUM[f]} {t}</a>' for f,i,t,d in ps) for g,gn,gi,ps in GROUPS)}</footer></main></div>
 {fab(fn)}
-{scripts}<script src="assets/js/app.js?v={V}" defer></script></body></html>'''
+{scripts}<script src="assets/js/app.js?v={V}" defer></script><script src="assets/js/verse.js?v={V}" defer></script></body></html>'''
 def h4(id,t,num=None): return f'<h4 class="h" id="{id}"{f" data-num={chr(34)}{num}{chr(34)}" if num else ""}>{t}</h4>'
 def h2(id,ic,t,toc=None): return f'<h2 class="h reveal" id="{id}"{f" data-toc={chr(34)}{E(toc)}{chr(34)}" if toc else ""}><span class="ic">{ic}</span>{t}</h2>'
 def h3(id,t,toc=None): return f'<h3 class="h" id="{id}"{f" data-toc={chr(34)}{E(toc)}{chr(34)}" if toc else ""}>{t}</h3>'

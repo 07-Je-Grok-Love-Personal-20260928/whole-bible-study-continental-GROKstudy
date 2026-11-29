@@ -34,6 +34,7 @@ for k,v in out.items():
 print('verified short quotes:',len(QUOTES))
 import vref,json as _j
 print('VREF refs wrapped:',vref.STATS['refs'],'unique refs:',len(vref.REFS))
+import vdata; vdata.run(S)
 _j.dump(sorted(vref.REFS),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','vrefs.json'),'w'))
 import merpre
 merpre.run(list(out.keys()))
