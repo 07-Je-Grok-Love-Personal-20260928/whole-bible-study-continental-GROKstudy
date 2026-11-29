@@ -21,3 +21,4 @@
 - [x] check_overlap chromium 390+1440 all 103p: 0; webkit 390 all: 0 (before flow-root change)
 - [ ] running: check_layout wk390,a360 (/tmp/cl2_a.log) + c1440,wk375 (/tmp/cl2_b.log) after flow-root. TODO after: check.py 390/1440, check_ix 390, perf after, deploy, merge, tag, shots
 - [ ] 17:30 (worker3) running check.py 390,1440 (/tmp/v13_chk.log), check_ix 390 (/tmp/v13_ix.log) alongside cl2_a/b
+- [x] 17:44 check_layout (after flow-root) wk390 101p: 0, c1440 101p: 0; check.py 390+1440 103p each: 0 overflow/errs. a360,wk375 + check_ix running
