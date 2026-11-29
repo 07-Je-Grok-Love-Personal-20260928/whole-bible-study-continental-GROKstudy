@@ -1,5 +1,5 @@
 # v13 verse-popover checker: opens popovers on many refs (edges, tables, cards, top/bottom of viewport) per device profile;
-# layout-shift tolerance 3.5px: <=3px is the card hover lift (transform), not layout
+# layout-shift = on-screen move of the clicked ref (v13.1: viewport coords; a lazy card hydrating above, compensated by scroll, is not a visible shift); tolerance 3.5px: <=3px is the card hover lift (transform), not layout
 # asserts on-screen, not covering its ref, text loaded, no layout shift; toggling same ref / Esc / outside click closes.
 # usage: PROFILES=wk390,a360,c1440 N=14 python3 check_verse.py [pages|all]   (needs http server on :8765 serving the site)
 import sys,os,json
@@ -33,7 +33,7 @@ ST=r"""async (id)=>{const e=document.querySelector('[data-vt="'+id+'"]');const p
  const hs=[...p.querySelectorAll('header *')].some(x=>x.scrollWidth>x.clientWidth+1&&getComputedStyle(x).overflow!=='hidden');
  return {hidden:p.hidden,cls:p.className,box:[Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)],vw,vh,ov,
    off:r.left<-0.5||r.right>vw+0.5||r.top<-0.5||r.bottom>vh+0.5,txt:tx.slice(0,30),loading:!!bd.querySelector('.vpld'),hs,exp:e.getAttribute('aria-expanded'),
-   bodyOv:bd.scrollWidth>bd.clientWidth+1,sh:er.top+scrollY}}"""
+   bodyOv:bd.scrollWidth>bd.clientWidth+1,sh:er.top+scrollY,sv:er.top}}"""
 def run():
     bad=[];tot=0
     profs=os.environ.get('PROFILES','wk390,a360,c1440').split(',')
@@ -54,13 +54,13 @@ def run():
                         where=['mid','top','bot'][k%3]
                         pt=page.evaluate(GO,[i,where])
                         if not isinstance(pt,list): continue
-                        sh0=page.evaluate("id=>{const e=document.querySelector('[data-vt=\"'+id+'\"]');return e.getBoundingClientRect().top+scrollY}",i)
+                        sh0=page.evaluate("id=>{const e=document.querySelector('[data-vt=\"'+id+'\"]');return e.getBoundingClientRect().top}",i)
                         tgt=page.evaluate("([x,y])=>{const t=document.elementFromPoint(x,y);return t?t.tagName+'.'+t.className+'|'+(t.closest('.bvr')?1:0):'null'}",pt)
                         page.mouse.click(pt[0],pt[1]);page.wait_for_timeout(450)
                         s=page.evaluate(ST,i);tot+=1;tag=f'{pf} {pg} {i}@{where}'
                         if s.get('err') or s['hidden']: bad.append((tag,'not-open',tgt,s));continue
                         if s['loading']: page.wait_for_timeout(800);s=page.evaluate(ST,i)
-                        for k2,cond in [('offscreen',s['off']),('covers-ref',s['ov']),('empty',len(s['txt'])<2),('loading',s['loading']),('hdr-overflow',s['hs']),('body-x-overflow',s['bodyOv']),('layout-shift %.0f'%(s['sh']-sh0),abs(s['sh']-sh0)>3.5),('aria',s['exp']!='true')]:
+                        for k2,cond in [('offscreen',s['off']),('covers-ref',s['ov']),('empty',len(s['txt'])<2),('loading',s['loading']),('hdr-overflow',s['hs']),('body-x-overflow',s['bodyOv']),('layout-shift %.0f'%(s['sv']-sh0),abs(s['sv']-sh0)>3.5),('aria',s['exp']!='true')]:
                             if cond: bad.append((tag,k2,s))
                         # toggle close: click same ref again (re-locate: sheet may have scrolled)
                         pt2=page.evaluate("id=>{const e=document.querySelector('[data-vt=\"'+id+'\"]');const r=e.getClientRects()[0];return r?[r.left+Math.min(r.width/2,6),r.top+r.height/2]:null}",i)

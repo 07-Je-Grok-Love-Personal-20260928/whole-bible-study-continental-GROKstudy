@@ -34,6 +34,7 @@ def build(mid,title,legend,items,modes=None,story=None,note='',cols=None,ico='�
     for k,it in enumerate(items): it.setdefault('key',f'{mid}{k}'); it.setdefault('k',it['s']); it.setdefault('f',it['s'])
     n=len(items)
     if cols is None: cols=4 if n<=12 else 5 if n<=25 else 6 if n<=54 else 7
+    coln=9 if n>=70 else 8 if n>=55 else 7 if n>=40 else cols
     modes=modes or ['一屏图块','完整标题','结构分组','救赎脉络','关键词谱']
     used=sorted({it['g'] for it in items})
     leg='<span class="mm-k">'+''.join(f'<span style="--c:{legend[g][1]}"><i></i>{E(legend[g][0])}</span>' for g in used)+'</span>'
@@ -50,7 +51,7 @@ def build(mid,title,legend,items,modes=None,story=None,note='',cols=None,ico='�
     hint=f'<p class="mm-n">👆 {note} · 切换上方 5 种模式</p>' if note.startswith('点图块') else f'<p class="mm-n">👆 点图块{"看经文" if items[0].get("r") else "跳到该处"} · 切换上方 5 种模式{(" · "+note) if note else ""}</p>'
     STAT.append((fn,mid,title,n))
     h3=f'<h3 class="h mmh" id="mm-{mid}" data-toc="{ico} 记忆地图 · {E(title)}"><span class="mmi" aria-hidden="true">{ico}</span>图标记忆地图 · {E(title)}<small class="mmc">{n} 项</small></h3>'
-    return h3+f'<div class="mm" data-mm="{mid}" style="--cols:{cols};--cols2:{max(3,cols-1)}">{leg}{tabs}{fit}{tpl}{hint}</div>'
+    return h3+f'<div class="mm" data-mm="{mid}" style="--cols:{cols};--cols2:{max(3,cols-1)};--coln:{coln}">{leg}{tabs}{fit}{tpl}{hint}</div>'
 def inject(fn,content):
     for where,mid,title,f in REG.get(fn,[]):
         h=f(fn)
