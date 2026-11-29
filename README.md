@@ -1,17 +1,17 @@
-# 整本圣经研读-20261129-v13-GROKstudy
+# 整本圣经研读-20261129-v13.1-GROKstudy
 
-> **主题**：整本《圣经》解读（欧陆改革宗 · 正统神学）｜**时间**：2026-11-29｜**版本号**：v13｜GROKstudy
+> **主题**：整本《圣经》解读（欧陆改革宗 · 正统神学）｜**时间**：2026-11-29｜**版本号**：v13.1｜GROKstudy
 
 66 卷书架与逐卷解读 · 全景总览 · **新旧约全景（刘道顺《新旧约圣经全景》要义整合 ＋ v12.1 经授权全文逐字阅读版 76 篇）** · 救赎故事 · 圣约神学 · 时间线 · **地理（19 幅地图：概念图＋讲解动画＋24 个全球实景源）· 历史文化 · 考古** · 基督生平 · 四福音对照 · 四福音合参（202 段，和合本）· 使徒行传与初代教会 · 五组文体对照 · 列王纪×历代志 · 跨卷连接网络 · 统计 · 三大信经与三项联合信条全文 · 记忆测验。
 信经与信条引文全部**逐字**取自 [ccifellowship.org](https://ccifellowship.org)（中国改革宗教会），构建时自动校验（184 处）；页内经文采用和合本，**点按任一经文出处即弹出和合本修订版（RCUV 2010）经文**；威斯敏斯特标准仅作补充参照。
 
-## 🔗 在线访问（当前版本 v13）
+## 🔗 在线访问（当前版本 v13.1）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/whole-bible-study-continental-GROKstudy/ |
-| Surge | https://whole-bible-study-20261129-v13-grokstudy.surge.sh/ |
-| Netlify | https://whole-bible-study-20261129-v13-grokstudy.netlify.app/ |
+| Surge | https://whole-bible-study-20261129-v13-1-grokstudy.surge.sh/ |
+| Netlify | https://whole-bible-study-20261129-v13-1-grokstudy.netlify.app/ |
 | 源码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/whole-bible-study-continental-GROKstudy |
 
 ## 📑 页面结构（25 个主页面 · 7 组 ＋ 76 篇刘道顺全文章节页）
@@ -85,6 +85,7 @@ python3 _build/build.py      # 生成全部 HTML；逐字引文校验；Mermaid 
 WIDTHS=320,360,390,414,768,1024,1280,1440,1920 python3 _build/check.py all   # 无头 Chromium：溢出、控制台错误、Mermaid、地图（THEMES=… 可指定主题）
 WIDTHS=390 python3 _build/check_ix.py all        # 展开/标签页/目录/主题/地图源等交互后再查溢出
 WIDTHS=390 ENGINE=webkit python3 _build/check_overlap.py all   # v11.1 排版质量：兄弟元素重叠、空框、文字被裁切、行内装饰碎片重叠、标签行乱换行
+PROFILES=wk390,a360,c1440,wk375 python3 _build/check_mm.py all   # v13.1 图标记忆地图：每张图 × 5 种模式各点两轮 → 无重叠/溢出/裁切/截断；量“一屏图块”是否一屏装下
 PROFILES=wk390,a360,c1440 N=12 python3 _build/check_verse.py all   # v13 经文弹窗：贴边/表格/卡片/视口上下各处点开→不出屏、不遮出处、不位移；再点/Esc/点空白关闭；键盘可用（需 :8765 本地服务）
 python3 /workspace/wb/src/rcuv/fetch.py   # v13 和合本修订版经文缓存（bible.fhl.net qb.php version=rcuv gb=1；只取被引用到的章，原始 JSON 存 /workspace/wb/src/rcuv/raw/）
 PROFILES=wk375,wk390,wk390s,wk430,a360,a390,a412,c768,c1024,c1280,c1440,c1920 python3 _build/check_layout.py all  # v12.2 真机配置（WebKit iPhone + Edge iOS UA/工具栏高度、Edge Android UA、桌面）：窄列竖排塌陷、内容溢出卡片、打开全部面板（主题/下拉/目录/快捷导航/图例背诵）后重叠与裁切、顶栏隐藏态
@@ -96,6 +97,14 @@ PROFILES=wk375,wk390,wk390s,wk430,a360,a390,a412,c768,c1024,c1280,c1440,c1920 py
 - 信条数据：`_build/data/cci/*.json`。正文短引用以 `{{HC27|…}}` 标记，构建时必须是原文子串，否则构建失败。
 
 ## 📝 版本历史
+
+### v13.1 — 2026-11-29（tag `v13.1-20261129`，[Release](https://github.com/07-Je-Grok-Love-Personal-20260928/whole-bible-study-continental-GROKstudy/releases/tag/v13.1-20261129)）
+- 在线：Surge https://whole-bible-study-20261129-v13-1-grokstudy.surge.sh/ · Netlify https://whole-bible-study-20261129-v13-1-grokstudy.netlify.app/（site id `cdc0e2fd-b2dd-4277-8174-6bd88b7f3985`）· GitHub Pages（main）
+- **🧩 图标记忆地图 × 24**（仿《三项联合信条》站海德堡 52 主日图）：每张图 5 种模式——一屏图块 / 完整标题 / 结构分组 / 救赎·圣约脉络（编号节点＋流动连线）/ 关键词谱；图块＝图标＋编号＋完整短标签，按组着色；点图块跳到该处（或弹出该章钥节，和合本修订版）；全部列入页内目录。
+  - 66 卷 · 启示录 22 章 · 刘道顺全书 76 篇 · 救赎史十二段 · 全站 25 页 · 十二场景四幕 · 圣约链 · 十一个时代 · 42 位君王 · 19 幅地图 · 文化要素 20 项 · 受难周 9 天 · 合参 13 段 · 使徒行传 28 章 · 十个托勒多 · 十二士师 · 钥诗 20 篇 · 17 位写作先知 · 21 封书信 · 使徒信经 12 条 · 亚他那修信经 42 节 · 海德堡 52 主日 · 比利时信条 37 条 · 多特信经五项教义（20 组）
+  - 动画：进入视口时一次性错峰浮现；切换模式 FLIP 平移（同一项在不同模式间“飞”到新位置）；脉络线流光（离开视口即暂停）；`prefers-reduced-motion` 全部关闭。非默认模式以 `<template>` 惰性生成，DOM 不增负担。
+  - 一屏：iPhone Edge 390×664 下 24 张图的“一屏图块”全部一屏装下（最大：76 篇 634px、66 卷 583px）。
+- 新检查器 `_build/check_mm.py`。
 
 ### v13 — 2026-11-29（tag `v13-20261129`，[Release](https://github.com/07-Je-Grok-Love-Personal-20260928/whole-bible-study-continental-GROKstudy/releases/tag/v13-20261129)）
 - 在线：Surge https://whole-bible-study-20261129-v13-grokstudy.surge.sh/ · Netlify https://whole-bible-study-20261129-v13-grokstudy.netlify.app/（site id `6fc49753-10d9-497a-81da-0302ea888730`）· GitHub Pages（main）

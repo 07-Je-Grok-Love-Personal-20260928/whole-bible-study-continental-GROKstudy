@@ -1,5 +1,5 @@
 import json,re,html
-V='v13'; DATE='2026-11-29'
+V='v13.1'; DATE='2026-11-29'
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 CCI=os.path.join(HERE,'data','cci')+'/'
@@ -80,6 +80,8 @@ def number(content):
         if not idm: auto[0]+=1; hid=f's{auto[0]}'; at+=f' id="{hid}"'
         else: hid=idm.group(1)
         nm=re.search(r'data-num="([^"]*)"',at); tm=re.search(r'data-toc="([^"]*)"',at)
+        if 'mmh' in cls:
+            txt=html.unescape(tm.group(1)) if tm else _plain(inner); toc.append((lv,hid,'',txt)); return f'<h{lv} class="h{cls}"{at}>{inner}</h{lv}>'
         if lv==2: c[0]+=1;c[1]=0;c[2]=0; num=cnum(c[0])+'、'
         elif lv==3: c[1]+=1;c[2]=0; num=(nm.group(1) if nm else str(c[1]))+'.'
         else:
@@ -244,6 +246,7 @@ def provsec(content):
     items=[f'<div class="srci">{x}</div>' for x in bl]+[f'<div class="srci">{PROVN[k]}</div>' for k in ks]+[VNOTE]
     return content+h2('srcnote','📚','出处与说明',f'出处与说明')+f'<details class="dx srcft"><summary>📚 本页出处、转载与方法说明 <span class="tag">{len(items)} 条</span></summary><div class="in srcl">{"".join(items)}</div></details>'
 def page(fn,title,content,extra_head='',scripts='',cv=True):
+    content=__import__('mm').inject(fn,content)
     content=provsec(content)
     content=content.replace(' reveal"',' rv"').replace('"reveal ','"rv ').replace('class="reveal"','class="rv"')
     from v5extra import tldr
@@ -266,7 +269,7 @@ def page(fn,title,content,extra_head='',scripts='',cv=True):
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
 <script>(function(){{try{{var d=document.documentElement,L=localStorage,t=L.getItem('wb-theme');if(t==='light')t='dawn';if(!t||t==='dark'||!/^({THEME_RE})$/.test(t))t='night';d.dataset.theme=t;if({{{THEME_LIGHT}}}[t])d.classList.add('light');if(L.getItem('wb-plain')==='1')d.classList.add('plain');if(L.getItem('wb-focus')==='1')d.classList.add('focus');if(L.getItem('wb-recall')==='1')d.classList.add('recall');var nv=L.getItem('wb-nav');if(!/^(auto|pin|hide)$/.test(nv||''))nv='auto';d.dataset.nav=nv;if(nv==='hide')d.classList.add('navhid');var w=L.getItem('wb-tocw');if(w)d.style.setProperty('--toc',w+'px')}}catch(e){{}}}})()</script>
 <script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":"*.html"}},"eagerness":"moderate"}}]}}</script>
-<link rel="stylesheet" href="assets/css/app.css?v={V}">{extra_head}</head>
+<link rel="stylesheet" href="assets/css/app.css?v={V}"><link rel="stylesheet" href="assets/css/mm.css?v={V}">{extra_head}</head>
 <body data-mer="assets/vendor/mermaid.min.js"><div class="aurora"></div><div class="prog"></div>
 <header class="top" id="topbar"><button class="ibtn" id="tocBtn" title="目录 显示/隐藏" aria-label="目录">☰</button><a class="brand" href="index.html">📖 <b>整本圣经</b><span class="t">· 欧陆改革宗研读</span><small>GROKstudy {V}</small></a><nav class="nav">{nav}</nav>'''+HDR+f'''</header><button type="button" class="navtab" id="navTab" aria-label="显示顶栏" aria-controls="topbar" title="显示顶栏"><i aria-hidden="true"></i></button>
 <div class="wrap"><aside class="toc" id="toc"><div class="toch"><b>📑 本页目录</b><button id="tocClose" title="隐藏目录" aria-label="隐藏目录">✕</button></div><div class="toclv" role="group" aria-label="目录展开层级"><span>展开到</span><button type="button" data-lv="1" title="只看一级（大标题）" aria-pressed="false">1级</button><button type="button" data-lv="2" title="展开到二级" aria-pressed="false">2级</button><button type="button" data-lv="3" title="展开到三级" aria-pressed="false">3级</button><button type="button" data-lv="9" id="tocAll" title="全部展开" aria-pressed="false">全部</button></div>
@@ -274,7 +277,7 @@ def page(fn,title,content,extra_head='',scripts='',cv=True):
 <main id="main">{cb[0]}{content}
 {cb[1]}<footer class="ft">📖 整本圣经 · 欧陆改革宗研读 — GROKstudy {V}（{DATE}）。信经与信条引文逐字取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>（中国改革宗教会）；页内经文采用和合本；点按经文出处弹出<b>和合本修订版</b>经文。本站为学习辅助，日期采用保守派（Thiele 式）年代学，个别年份学界有±1–2年差异。<br>{"<br>".join(f'<b>{GCIRC[int(g)-1]} {gn}</b>：'+" · ".join(f'<a href="{f}">{PNUM[f]} {t}</a>' for f,i,t,d in ps) for g,gn,gi,ps in GROUPS)}</footer></main></div>
 {fab(fn)}
-{scripts}<script src="assets/js/app.js?v={V}" defer></script><script src="assets/js/verse.js?v={V}" defer></script></body></html>'''
+{scripts}<script src="assets/js/app.js?v={V}" defer></script><script src="assets/js/verse.js?v={V}" defer></script>{'<script src="assets/js/mm.js?v='+V+'" defer></script>' if 'class="mm"' in content else ''}</body></html>'''
 def h4(id,t,num=None): return f'<h4 class="h" id="{id}"{f" data-num={chr(34)}{num}{chr(34)}" if num else ""}>{t}</h4>'
 def h2(id,ic,t,toc=None): return f'<h2 class="h reveal" id="{id}"{f" data-toc={chr(34)}{E(toc)}{chr(34)}" if toc else ""}><span class="ic">{ic}</span>{t}</h2>'
 def h3(id,t,toc=None): return f'<h3 class="h" id="{id}"{f" data-toc={chr(34)}{E(toc)}{chr(34)}" if toc else ""}>{t}</h3>'

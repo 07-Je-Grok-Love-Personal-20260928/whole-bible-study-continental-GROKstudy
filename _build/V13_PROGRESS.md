@@ -26,3 +26,5 @@
 - [x] check_layout after flow-root: wk390,a360,c1440,wk375 × 101p: TOTAL {} (0). NEXT perf after
 - [x] perf after m390x4 (REPS3): index loadLt 146, ot 188, liu-ot02 0; README checks line. NEXT deploy
 - [x] 18:00 deployed surge + netlify (stage13 from git archive). NEXT merge main, tag, release, verify, shots; cv5 running /tmp/cv5.log
+- [x] merged main 200c3c4, tag v13-20261129 + release; 3 hosts 103/103 200, verse.js/rcuv/出处与说明/v=v13 live; shots regenerated /workspace/wb/shots/v13/
+- [x] cv wk390 panorama after flow-root: 0 (was -12px). Full cv5 (wk390,a360,c1440 all) still running /tmp/cv5.log — 0 bad so far; check tail when done
