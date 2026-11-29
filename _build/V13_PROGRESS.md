@@ -25,3 +25,4 @@
 - [x] check_ix 390 all: 1479 checks, 0 problems
 - [x] check_layout after flow-root: wk390,a360,c1440,wk375 × 101p: TOTAL {} (0). NEXT perf after
 - [x] perf after m390x4 (REPS3): index loadLt 146, ot 188, liu-ot02 0; README checks line. NEXT deploy
+- [x] 18:00 deployed surge + netlify (stage13 from git archive). NEXT merge main, tag, release, verify, shots; cv5 running /tmp/cv5.log
