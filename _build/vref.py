@@ -49,7 +49,7 @@ REFS=set()   # (code,c1,v1,c2,v2)
 def _key(code,c1,v1,c2,v2): return f'{code}.{c1}.{v1}'+(f'-{c2}.{v2}' if (c2,v2)!=(c1,v1) else '')
 def _span(txt,code,c1,v1,c2,v2):
     REFS.add((code,c1,v1,c2,v2)); STATS['refs']+=1
-    return f'<span class="vr" data-r="{_key(code,c1,v1,c2,v2)}" tabindex="0" role="button">{txt}</span>'
+    return f'<span class="vr" data-r="{_key(code,c1,v1,c2,v2)}">{txt}</span>'
 def _rng(code,c,v,e,ev):
     c=int(c); v=int(v)
     if ev: c2=int(e); v2=int(ev)

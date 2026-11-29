@@ -1468,7 +1468,7 @@ html.plain .vr{color:inherit}
 .vpop.sheet header{position:relative;padding-top:14px}
 @media (prefers-reduced-motion:reduce){.vpop{transition:none}}
 /* v13 provenance footer + tiny source links */
-.srcic{float:right;margin:0 0 4px 10px;font:600 11px/1.6 var(--sans);padding:0 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--vio) 40%,transparent);color:var(--vio);text-decoration:none;opacity:.85}
+.conf:has(>.srcic){display:flex;flex-direction:column}.conf>.srcic{order:9;align-self:flex-end;margin:4px 0 0}.srcic{display:inline-block;font:600 11px/1.6 var(--sans);padding:0 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--vio) 40%,transparent);color:var(--vio);text-decoration:none;opacity:.85}
 .srcic:hover{opacity:1;background:color-mix(in srgb,var(--vio) 14%,transparent)}
 .srcft{margin-top:6px}.srcft>summary .tag{margin-left:6px}
 .srcl{display:grid;gap:8px}

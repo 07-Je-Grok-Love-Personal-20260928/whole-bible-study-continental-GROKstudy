@@ -46,5 +46,10 @@ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closes
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){close(true);return}const el=e.target.closest&&e.target.closest('.vr[data-r]');if(el&&(e.key==='Enter'||e.key===' ')){act(el,e)}});
 addEventListener('scroll',()=>{if(!cur||raf)return;raf=requestAnimationFrame(()=>{raf=0;place()})},{passive:true});
 addEventListener('resize',()=>{if(cur)place()},{passive:true});
+/* tabindex/role are added here (not in the HTML) to keep pages small; hydrated book cards are armed via MutationObserver */
+const ric=window.requestIdleCallback||(f=>setTimeout(f,60));let armQ=false;
+function arm(){armQ=false;const l=document.querySelectorAll('.vr:not([tabindex])');for(let i=0;i<l.length;i++){l[i].tabIndex=0;l[i].setAttribute('role','button')}}
+function qarm(){if(!armQ){armQ=true;ric(arm,{timeout:600})}}
+qarm();try{new MutationObserver(ms=>{for(const m of ms){if(m.addedNodes.length){qarm();break}}}).observe(document.getElementById('main')||document.body,{childList:true,subtree:true})}catch(e){}
 window.__verse={open:el=>open(el),close:()=>close(),get cur(){return cur}};
 })();
