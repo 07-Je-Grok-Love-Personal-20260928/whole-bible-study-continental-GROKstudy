@@ -23,3 +23,4 @@
 - [ ] 17:30 (worker3) running check.py 390,1440 (/tmp/v13_chk.log), check_ix 390 (/tmp/v13_ix.log) alongside cl2_a/b
 - [x] 17:44 check_layout (after flow-root) wk390 101p: 0, c1440 101p: 0; check.py 390+1440 103p each: 0 overflow/errs. a360,wk375 + check_ix running
 - [x] check_ix 390 all: 1479 checks, 0 problems
+- [x] check_layout after flow-root: wk390,a360,c1440,wk375 × 101p: TOTAL {} (0). NEXT perf after
