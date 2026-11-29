@@ -80,3 +80,4 @@ h3.mmh .mmc{font-size:.72rem;font-weight:600;color:var(--mut);padding:1px 8px;bo
   .mm .mt,.mm .mk,.mm .mm-st,.mm-pane.swap,.mm.vis .mm-thread::before{animation:none!important;transition:none!important}
   .mm.arm:not(.in) .mm-pane .mt,.mm.arm:not(.in) .mm-pane .mk{opacity:1}}
 @media print{.mm-tabs,.mm-n{display:none}.mm .mt{opacity:1!important;animation:none!important}}
+@media(max-width:480px){.mm-tabs{gap:3px}.mm-tab{font-size:.66rem;padding:3px 6px}}
