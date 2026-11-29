@@ -203,6 +203,9 @@ def guide(c):
         +(f'<p class="lgdx">✝️ <b>见证基督</b> {qmark(x,False)}</p>' if x else '')
         +(f'<p class="lgdm">🧠 <b>记忆口诀</b> <span class="must">{E(re.sub(r"^[“\"]|[”\"]$","",c["mn"].split("（")[0]))}</span></p>' if c['mn'] else '')
         +f'<div class="lgl">{lk}</div></div>')
+def _bk(c):
+    import vref; b=vref.code_of(re.sub(r'全景.*','',c['title']))
+    return f' data-bk="{b}"' if b else ''
 def chapter_page(k,c):
     pv=CH[k-1] if k>0 else None; nx=CH[k+1] if k+1<len(CH) else None
     lib.FABNAV[c['file']]=((pv['file'],pv['ic'],short(pv)) if pv else ('liu.html','📖','全书目录'),(nx['file'],nx['ic'],short(nx)) if nx else ('liu.html','📖','全书目录'))
@@ -214,8 +217,8 @@ def chapter_page(k,c):
       f'<div class="chips"><span class="chip g">📜 原文逐字</span><span class="chip">✍️ {c["chars"]:,} 字</span><span class="chip">⏱️ 约 {mins} 分钟</span><span class="chip">📄 {len(c["ps"])-1} 段</span></div>'
       f'<p class="srcline">{ATTR} · <b>{LIC}</b> · 正文一字不差照录原书；加粗、底纹、下划线仅为笔记标注，未改动任何文字。</p></section>')
     c_=hero+legend_mini()
-    c_+=h2('guide','🧭','重点导读')+guide(c)
-    c_+=h2('text','📜','原文全文',f'原文全文（逐字）')+f'<article class="lbody" lang="zh-CN">{body(c)}</article>'
+    c_+=h2('guide','🧭','重点导读')+re.sub(r'^(<[a-z]+)',lambda m:m.group(1)+_bk(c),guide(c),count=1)
+    c_+=h2('text','📜','原文全文',f'原文全文（逐字）')+f'<article class="lbody" lang="zh-CN"{_bk(c)}>{body(c)}</article>'
     c_+=('<nav class="pnx lpnx">'+(f'<a href="{pv["file"]}" class="pv"><small>← 上一篇</small><b>{pv["ic"]} {E(pv["title"])}</b></a>' if pv else '<a href="liu.html" class="pv"><small>← 返回</small><b>📖 全书目录</b></a>')
          +(f'<a href="{nx["file"]}" class="nx"><small>下一篇 →</small><b>{nx["ic"]} {E(nx["title"])}</b></a>' if nx else '<a href="liu.html" class="nx"><small>返回 →</small><b>📖 全书目录</b></a>')+'</nav>')
     c_+=f'<details class="dx lall"><summary>📚 全书篇目（{len(CH)} 篇）</summary><div class="in">{chip_nav(c)}</div></details>'

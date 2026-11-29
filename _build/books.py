@@ -171,7 +171,7 @@ def card(b):
     keys=''.join(f'<li>{qmark(k,False)}</li>' for k in x['key'])
     H=lambda k,t:f'<h4 class="h" id="b-{i}-{k}">{t}</h4>'
     ph=BKH.get(i,{})
-    return f'''<article class="bk" id="bk-{i}" data-cat="{b['cat']}" data-t="{'ot' if b['n']<=39 else 'nt'}" style="--c:{col};--phd:{ph.get('d',1500)}px;--pht:{ph.get('t',2100)}px;--phm:{ph.get('m',3000)}px;--pfd:{ph.get('D',1700)}px;--pft:{ph.get('T',2300)}px;--pfm:{ph.get('M',3300)}px">
+    return f'''<article class="bk" id="bk-{i}" data-bk="{__import__('vref').code_of(b['name'])}" data-cat="{b['cat']}" data-t="{'ot' if b['n']<=39 else 'nt'}" style="--c:{col};--phd:{ph.get('d',1500)}px;--pht:{ph.get('t',2100)}px;--phm:{ph.get('m',3000)}px;--pfd:{ph.get('D',1700)}px;--pft:{ph.get('T',2300)}px;--pfm:{ph.get('M',3300)}px">
 <header><div class="bhd"><div class="no">{b['n']}</div><h3 class="h" id="b-{i}" data-num="{b['n']}" data-toc="{E(b['name'])}">{ic} {b['name']}<small>{b['en']} · {b['ch']}章</small></h3>
 </div><div class="chips bchips"><span class="chip" style="border-color:{col};color:{col}">{cl}</span><span class="chip">{test}第{b['n'] if b['n']<=39 else b['n']-39}卷</span><span class="chip" title="{E(b['au'])}">✍️ {E(_au(b['au']))}</span><span class="chip" title="{E(b['dt'].split('；')[0])}">🕰️ {E(_dt(b['n'],b['dt']))}</span></div>
 <div class="one">💡 {qmark(one)}</div></header>
