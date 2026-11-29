@@ -76,7 +76,10 @@ if(lazies.length){if('IntersectionObserver' in window){
     for(const b of farQ){if(dl&&!dl.didTimeout&&dl.timeRemaining()<4)break;farQ.delete(b);dehydrate(b)}if(farQ.size){farT=1;ric(drain,{timeout:3000})}};
   const far=new IntersectionObserver(es=>es.forEach(en=>{const b=en.target.querySelector(':scope>.body');if(!b)return;if(en.isIntersecting)farQ.delete(b);else if(!b.hasAttribute('data-lazy')){farQ.add(b);if(!farT){farT=1;ric(drain,{timeout:3000})}}}),{rootMargin:'300% 0px 300% 0px'});
   lazies.forEach(b=>{near.observe(b.parentElement);far.observe(b.parentElement)})}else lazies.forEach(hydrate)}
-function findLazy(id){for(const b of $$('.bk>.body')){if(!b.hasAttribute('data-lazy')&&!b.__u)continue;const t=b.querySelector(':scope>template');if(t&&t.content.getElementById(id))return b}return null}
+let lazyIx=null;/* v13: id -> lazy card body, built once (was O(ids x cards) at load: ~400ms on index @4x CPU) */
+function findLazy(id){if(!lazyIx){lazyIx=new Map();for(const b of $$('.bk>.body')){const t=b.querySelector(':scope>template');if(t)for(const e of t.content.querySelectorAll('[id]'))if(!lazyIx.has(e.id))lazyIx.set(e.id,b)}}
+  const b=lazyIx.get(id);if(b&&(b.hasAttribute('data-lazy')||b.__u)){const t=b.querySelector(':scope>template');if(t&&t.content.getElementById(id))return b}
+  if(b)return null;for(const x of $$('.bk>.body')){if(!x.hasAttribute('data-lazy')&&!x.__u)continue;const t=x.querySelector(':scope>template');if(t&&t.content.getElementById(id)){lazyIx.set(id,x);return x}}return null}
 window.__hydrateAll=()=>{keepAll=true;$$('.bk>.body').forEach(b=>hydrate(b,1))};
 window.__onDehyd=onDehyd;
 /* idle pre-layout for page sections (book cards are windowed above and excluded here) */

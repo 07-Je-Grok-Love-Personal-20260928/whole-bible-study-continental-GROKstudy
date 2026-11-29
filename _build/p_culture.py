@@ -1,6 +1,6 @@
 """v9: 文化与生活 — calendar & feasts, tabernacle/temple, sects, Roman rule, weights/money/measures,
 houses/agriculture/marriage, empires × Israel timeline. Core points only; charts are build-time SVG."""
-import math
+import math,os
 from lib import *
 from v6lib import hero,stats,donut
 from genre import R,htable,flowsteps,kbox,mnem,rtable,grid,card,spans
@@ -57,6 +57,16 @@ def logbars(rows,unit):
     """log-scale horizontal bars (values span 5 orders of magnitude)"""
     mx=max(math.log10(v) for _,v,_,_ in rows);mn=min(math.log10(v) for _,v,_,_ in rows)
     return '<div class="hbar lg rv">'+''.join(f'<div title="{E(t)}"><span>{n}</span><div class="t"><span style="--v:{(math.log10(v)-mn+.25)/(mx-mn+.25):.3f};--c:{c}"></span></div><b>{lab(v)}{unit}</b></div>' for n,v,c,t in rows)+'</div><p class="srcline">对数刻度（每一格相差10倍）；以“1得拿利＝一天工钱”（太20:2）为单位。</p>'
+LANGS={'bounds':[[26.5,10.5],[43.5,49]],'color':'#4fc3ff',
+ 'regions':[{'n':'希腊文世界','lab':[39.3,24.5],'poly':[[41.6,19.6],[42.2,28.8],[41.2,36.2],[36.9,36.6],[36.1,30.2],[31.6,31.6],[31.0,25.2],[35.2,21.8],[38.2,19.9]],'c':'#4fc3ff','d':'新约原文与七十士译本的语言（通用希腊文）'},
+  {'n':'希伯来文','lab':[31.0,34.2],'poly':[[33.3,35.1],[33.3,35.95],[31.2,35.65],[30.85,34.85],[31.6,34.45],[32.8,34.95]],'c':'#ffcb5c','d':'旧约原文的主要语言'},
+  {'n':'亚兰文','lab':[34.6,41.5],'poly':[[37.6,36.6],[37.6,43.2],[35.1,46.6],[31.1,47.6],[30.6,45.0],[33.6,38.6],[33.7,36.4],[35.6,36.1]],'c':'#ff8fb1','dash':'4 4','d':'亚述—波斯帝国通用语；但2:4–7:28、拉4:8–6:18 用此写成'}],
+ 'routes':[{'n':'希腊文新约随福音传开（徒1:8）','path':[[31.778,35.235],[36.2,36.16],[37.94,27.34],[37.91,22.88],[41.9,12.5]],'c':'#3ee0a1','dash':'6 6'}],
+ 'points':[{'n':'耶路撒冷','ll':[31.778,35.235],'d':'旧约中心；福音从这里出发','k':1},{'n':'库姆兰','ll':[31.741,35.459],'d':'死海古卷（1947 起发现，约前250–后68）','k':1},
+  {'n':'亚历山大','ll':[31.2,29.92],'d':'七十士译本（前3世纪）','k':1},{'n':'西奈山','ll':[28.556,33.976],'d':'圣凯瑟琳修道院：西乃抄本 1844 年在此发现','k':1},
+  {'n':'罗马','ll':[41.9,12.5],'d':'梵蒂冈抄本（4世纪）藏于此','k':1},{'n':'伯利恒','ll':[31.705,35.2],'d':'耶柔米在此译成武加大（约405）'},
+  {'n':'叙利亚安提阿','ll':[36.2,36.16],'d':'外邦宣教的基地（徒13）'},{'n':'阿勒坡','ll':[36.2,37.16],'d':'阿勒坡抄本（约930，马所拉文本）'},
+  {'n':'巴比伦','ll':[32.54,44.42],'d':'被掳之地；亚兰文成为犹太人的日常语言','k':1},{'n':'开罗','ll':[30.04,31.23],'d':'开罗藏经库（Geniza，1896 起研究）'}]}
 def build():
     c=[]
     c.append(hero(['🏺 文化与生活','读经背景','图表 + 图标'],'回到经文的日常：','历法、圣殿、派别、罗马与度量衡',
@@ -114,5 +124,13 @@ def build():
           ('族长',-2091,-1876,'#ffd27a','亚伯拉罕—雅各'),('在埃及',-1876,-1446,'#ffb34d','430年（出12:40）'),('旷野·得地·士师',-1446,-1050,'#3ee0a1','约书亚、士师'),('联合王国',-1050,-931,'#ffcb5c','扫罗·大卫·所罗门'),('北国以色列',-931,-722,'#ff6fa5','19王'),('南国犹大',-931,-586,'#4f8bff','20王'),('被掳与归回',-605,-430,'#9aa3c7','但以理、以斯拉、尼希米'),('两约之间',-430,-5,'#8e7bff','“沉默的400年”'),('基督与使徒',-5,96,'#ff6b6b','福音与教会')]
     c.append(spans(rows,-2100,140,[-2000,-1500,-1000,-500,0],'上7行＝周边帝国；下9行＝以色列（保守派年代，约数）。',bands=[('族长',-2091,-1876,'#ffd27a'),('王国',-1050,-586,'#4f8bff'),('新约',-5,96,'#ff6b6b')],rowh=26,lw=170))
     c.append(co('core','<p>'+R('读先知书与历史书时，先问“**此时谁是霸主**”：亚述（以赛亚、约拿、那鸿）、巴比伦（耶利米、哈巴谷、但以理）、波斯（以斯拉、尼希米、以斯帖、哈该、撒迦利亚）。==列国兴衰都在神的护理之下==（但2:21），为要预备“日期满足”时弥赛亚的来临。')+'</p>','读经用法'))
-    c.append(note('🧩 资料说明','<p>度量衡为学界常用近似值（肘按45厘米计）；货币换算以新约时代为准。年代采用保守派（Thiele 式）框架，个别年份有±1–2年差异。会幕平面按出埃及记尺寸示意。</p>'))
-    return page('culture.html','文化与生活',''.join(c))
+    c.append(h2('transmit','📜','圣经的传承：从原文到和合本修订版'))
+    c.append('<p class="lead2">神默示的是<b class="k">原文</b>；神护理的是<b class="k">传承</b>；教会认信：今天手中忠实翻译的圣经<b class="k">就是神的话</b>（比利时信条第3–7条）。</p>')
+    c.append(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','trans.html'),encoding='utf-8').read())
+    import concept,json as _js
+    open(SITE+'assets/data/maps13.js','w').write('window.MAPS=Object.assign(window.MAPS||{},'+_js.dumps({'langs':LANGS},ensure_ascii=False,separators=(',',':'))+');')
+    c.append(h3('langmap','🗺️ 三种原文语言与抄本发现地'))
+    c.append(concept.block('langs',LANGS,'圣经原文语言与抄本地图'))
+    c.append(co('core','<p>'+R('**为什么要知道传承？** ① 抄本越多、越早，原文越可确定——新约希腊文抄本逾 5800 份，远超任何古典文献；② 死海古卷显示旧约在千年传抄中==实质无改==；③ 译本是原文的仆人：难解处回到原文、对照多种译本（威斯敏斯特信条 1.8）。')+'</p>'))
+    c.append('<!--PV-->🧩 资料说明：度量衡为学界常用近似值（肘按45厘米计）；货币换算以新约时代为准。年代采用保守派（Thiele 式）框架，个别年份有±1–2年差异。会幕平面按出埃及记尺寸示意。抄本年代与数量为学界通行约数。<!--/PV-->')
+    return page('culture.html','文化与生活',''.join(c),scripts='<script src="assets/data/maps13.js" defer></script><script src="assets/js/maps.js?v='+V+'" defer></script>')

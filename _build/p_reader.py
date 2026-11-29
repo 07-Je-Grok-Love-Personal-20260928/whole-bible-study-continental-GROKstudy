@@ -203,19 +203,21 @@ def guide(c):
         +(f'<p class="lgdx">✝️ <b>见证基督</b> {qmark(x,False)}</p>' if x else '')
         +(f'<p class="lgdm">🧠 <b>记忆口诀</b> <span class="must">{E(re.sub(r"^[“\"]|[”\"]$","",c["mn"].split("（")[0]))}</span></p>' if c['mn'] else '')
         +f'<div class="lgl">{lk}</div></div>')
+def _bk(c):
+    import vref; b=vref.code_of(re.sub(r'全景.*','',c['title']))
+    return f' data-bk="{b}"' if b else ''
 def chapter_page(k,c):
     pv=CH[k-1] if k>0 else None; nx=CH[k+1] if k+1<len(CH) else None
     lib.FABNAV[c['file']]=((pv['file'],pv['ic'],short(pv)) if pv else ('liu.html','📖','全书目录'),(nx['file'],nx['ic'],short(nx)) if nx else ('liu.html','📖','全书目录'))
     pn={'front':'卷首','ot':'旧约','nt':'新约','ap':'附录'}[c['part']]
     mins=max(1,round(c['chars']/450))
     hero=(f'<div class="crumb"><a href="index.html">📖 整本圣经</a><i>›</i><a href="liu.html">📖 全景·原文全书</a><i>›</i><span>{pn}</span><i>›</i><b>{c["ic"]} {E(short(c))}</b></div>'
-      f'<section class="hero lhero reveal" style="--c:{c["col"]}"><div class="lkick"><span class="lki" aria-hidden="true">{c["ic"]}</span><span>{pn} · 第 {k} / {len(CH)-1} 篇</span><span>原书 第 {c["p0"]}–{c["p1"]} 页</span></div>'
+      f'<section class="hero lhero reveal" style="--c:{c["col"]}"><div class="lkick"><span class="lki" aria-hidden="true">{c["ic"]}</span><span>{pn} · 第 {k} / {len(CH)-1} 篇</span></div>'
       f'<h1 class="ltitle"{segattr([c["ps"][0]])}>{E(c["title"])}</h1>'
-      f'<div class="chips"><span class="chip g">📜 原文逐字</span><span class="chip">✍️ {c["chars"]:,} 字</span><span class="chip">⏱️ 约 {mins} 分钟</span><span class="chip">📄 {len(c["ps"])-1} 段</span></div>'
-      f'<p class="srcline">{ATTR} · <b>{LIC}</b> · 正文一字不差照录原书；加粗、底纹、下划线仅为笔记标注，未改动任何文字。</p></section>')
+      f'</section><!--PV-->📜 本篇：原书 第 {c["p0"]}–{c["p1"]} 页 · ✍️ {c["chars"]:,} 字 · ⏱️ 约 {mins} 分钟 · 📄 {len(c["ps"])-1} 段 · 原文逐字。<!--/PV--><!--PV-->{ATTR} · <b>{LIC}</b> · 正文一字不差照录原书（仅合并PDF换行、删去页码），构建时自动与原书PDF逐字核对；加粗、底纹、下划线仅为笔记标注，未改动任何文字。<!--/PV-->')
     c_=hero+legend_mini()
-    c_+=h2('guide','🧭','重点导读')+guide(c)
-    c_+=h2('text','📜','原文全文',f'原文全文（逐字）')+f'<article class="lbody" lang="zh-CN">{body(c)}</article>'
+    c_+=h2('guide','🧭','重点导读')+re.sub(r'^(<[a-z]+)',lambda m:m.group(1)+_bk(c),guide(c),count=1)
+    c_+=h2('text','📜','原文全文',f'原文全文（逐字）')+f'<article class="lbody" lang="zh-CN"{_bk(c)}>{body(c)}</article>'
     c_+=('<nav class="pnx lpnx">'+(f'<a href="{pv["file"]}" class="pv"><small>← 上一篇</small><b>{pv["ic"]} {E(pv["title"])}</b></a>' if pv else '<a href="liu.html" class="pv"><small>← 返回</small><b>📖 全书目录</b></a>')
          +(f'<a href="{nx["file"]}" class="nx"><small>下一篇 →</small><b>{nx["ic"]} {E(nx["title"])}</b></a>' if nx else '<a href="liu.html" class="nx"><small>返回 →</small><b>📖 全书目录</b></a>')+'</nav>')
     c_+=f'<details class="dx lall"><summary>📚 全书篇目（{len(CH)} 篇）</summary><div class="in">{chip_nav(c)}</div></details>'
@@ -238,10 +240,10 @@ def toc_block():
     return o+('</div>' if '<div class="ltocg">' in o else '')
 def index_page():
     cv=BLK['cover']; tot=sum(c['chars'] for c in CH)
-    o=(f'<section class="hero lhero reveal"><div class="chips"><span class="chip g">📖 全文阅读版</span><span class="chip">{len(CH)} 篇</span><span class="chip">✍️ 约 {round(len(REF)/10000)} 万字</span><span class="chip">📄 原书 339 页</span><span class="chip">🔒 逐字核对 100%</span></div>'
+    o=(f'<section class="hero lhero reveal">'
        f'<div class="lcover"><h1 class="ltitle"{segattr(cv[:1])}>{E(cv[0]["t"])}</h1>'+''.join(f'<p class="lcv"{segattr([x])}>{E(x["t"])}</p>' for x in cv[1:])+'</div>'
-       f'<p class="lead">刘道顺牧师以<b class="k">救赎史</b>观点「登高远望」整本圣经：旧约的大主题是<mark class="hy">神应许差遣弥赛亚</mark>，新约的大主题是<mark class="hy">拿撒勒人耶稣就是那基督</mark>。本区收录全书 <b class="k">{len(CH)}</b> 篇全文，每篇开头附「重点导读」。</p>'
-       f'<p class="srcline">{ATTR} · <b>{LIC}</b>。正文按原书目录分篇，逐字照录（仅合并PDF换行、删去页码）；构建时自动与原书PDF逐字核对。笔记标注（加粗、底纹、下划线）只是样式，不改动文字。神学立场的校准见 <a href="panorama.html">📜 新旧约全景整合页</a>。</p></section>')
+       f'<p class="lead">刘道顺牧师以<b class="k">救赎史</b>观点「登高远望」整本圣经：旧约的大主题是<mark class="hy">神应许差遣弥赛亚</mark>，新约的大主题是<mark class="hy">拿撒勒人耶稣就是那基督</mark>。全书 <b class="k">{len(CH)}</b> 篇，每篇开头附「重点导读」。</p></section>'
+       f'<!--PV-->📖 全文阅读版：{len(CH)} 篇 · ✍️ 约 {round(len(REF)/10000)} 万字 · 📄 原书 339 页 · 🔒 逐字核对 100%。<!--/PV--><!--PV-->{ATTR} · <b>{LIC}</b>。正文按原书目录分篇，逐字照录（仅合并PDF换行、删去页码）；构建时自动与原书PDF逐字核对。笔记标注（加粗、底纹、下划线）只是样式，不改动文字。神学立场的校准见 <a href="panorama.html">📜 新旧约全景整合页</a>。<!--/PV-->')
     o+=legend_mini()
     o+=h2('how','🧭','怎样使用这部全文')
     o+=('<div class="grid g3 rv">'+''.join(f'<div class="card tile" style="--c:{col}"><div class="big">{ic}</div><h4>{t}</h4><p>{d}</p></div>' for ic,t,d,col in [

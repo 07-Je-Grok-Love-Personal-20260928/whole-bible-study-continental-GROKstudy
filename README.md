@@ -1,17 +1,17 @@
-# 整本圣经研读-20261122-v12.2-GROKstudy
+# 整本圣经研读-20261129-v13-GROKstudy
 
-> **主题**：整本《圣经》解读（欧陆改革宗 · 正统神学）｜**时间**：2026-11-22｜**版本号**：v12.2｜GROKstudy
+> **主题**：整本《圣经》解读（欧陆改革宗 · 正统神学）｜**时间**：2026-11-29｜**版本号**：v13｜GROKstudy
 
 66 卷书架与逐卷解读 · 全景总览 · **新旧约全景（刘道顺《新旧约圣经全景》要义整合 ＋ v12.1 经授权全文逐字阅读版 76 篇）** · 救赎故事 · 圣约神学 · 时间线 · **地理（19 幅地图：概念图＋讲解动画＋24 个全球实景源）· 历史文化 · 考古** · 基督生平 · 四福音对照 · 四福音合参（202 段，和合本）· 使徒行传与初代教会 · 五组文体对照 · 列王纪×历代志 · 跨卷连接网络 · 统计 · 三大信经与三项联合信条全文 · 记忆测验。
-信经与信条引文全部**逐字**取自 [ccifellowship.org](https://ccifellowship.org)（中国改革宗教会），构建时自动校验（184 处）；经文采用和合本；威斯敏斯特标准仅作补充参照。
+信经与信条引文全部**逐字**取自 [ccifellowship.org](https://ccifellowship.org)（中国改革宗教会），构建时自动校验（184 处）；页内经文采用和合本，**点按任一经文出处即弹出和合本修订版（RCUV 2010）经文**；威斯敏斯特标准仅作补充参照。
 
-## 🔗 在线访问（当前版本 v12.2）
+## 🔗 在线访问（当前版本 v13）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/whole-bible-study-continental-GROKstudy/ |
-| Surge | https://whole-bible-study-20261122-v12-2-grokstudy.surge.sh/ |
-| Netlify | https://whole-bible-study-20261122-v12-2-grokstudy.netlify.app/ |
+| Surge | https://whole-bible-study-20261129-v13-grokstudy.surge.sh/ |
+| Netlify | https://whole-bible-study-20261129-v13-grokstudy.netlify.app/ |
 | 源码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/whole-bible-study-continental-GROKstudy |
 
 ## 📑 页面结构（25 个主页面 · 7 组 ＋ 76 篇刘道顺全文章节页）
@@ -35,7 +35,7 @@
 | 2.5 | `covenant.html` | 🤝 圣约神学 | 三约·六约·两种施行 |
 | 2.6 | `timeline.html` | ⏳ 时间线·诸王 | 11时代·8钉子·42王 |
 | 2.7 | `geography.html` | 🗺️ 地理文化 | 19 幅地图 · 概念图＋讲解动画＋实景（24 源）· 地理弧线 · 历史与文化札记 |
-| 2.8 | `culture.html` | 🏺 文化与生活 | 历法转盘·会幕/圣殿·派别·罗马统治·度量衡·婚俗·考古与古代文献·世界观对照·帝国×以色列 |
+| 2.8 | `culture.html` | 🏺 文化与生活 | 历法转盘·会幕/圣殿·派别·罗马统治·度量衡·婚俗·考古与古代文献·世界观对照·帝国×以色列·**v13 圣经的传承（10 步动画）＋原文语言与抄本地图** |
 
 ### ③ ✝️ 基督与福音
 
@@ -85,6 +85,8 @@ python3 _build/build.py      # 生成全部 HTML；逐字引文校验；Mermaid 
 WIDTHS=320,360,390,414,768,1024,1280,1440,1920 python3 _build/check.py all   # 无头 Chromium：溢出、控制台错误、Mermaid、地图（THEMES=… 可指定主题）
 WIDTHS=390 python3 _build/check_ix.py all        # 展开/标签页/目录/主题/地图源等交互后再查溢出
 WIDTHS=390 ENGINE=webkit python3 _build/check_overlap.py all   # v11.1 排版质量：兄弟元素重叠、空框、文字被裁切、行内装饰碎片重叠、标签行乱换行
+PROFILES=wk390,a360,c1440 N=12 python3 _build/check_verse.py all   # v13 经文弹窗：贴边/表格/卡片/视口上下各处点开→不出屏、不遮出处、不位移；再点/Esc/点空白关闭；键盘可用（需 :8765 本地服务）
+python3 /workspace/wb/src/rcuv/fetch.py   # v13 和合本修订版经文缓存（bible.fhl.net qb.php version=rcuv gb=1；只取被引用到的章，原始 JSON 存 /workspace/wb/src/rcuv/raw/）
 PROFILES=wk375,wk390,wk390s,wk430,a360,a390,a412,c768,c1024,c1280,c1440,c1920 python3 _build/check_layout.py all  # v12.2 真机配置（WebKit iPhone + Edge iOS UA/工具栏高度、Edge Android UA、桌面）：窄列竖排塌陷、内容溢出卡片、打开全部面板（主题/下拉/目录/快捷导航/图例背诵）后重叠与裁切、顶栏隐藏态
 ```
 
@@ -94,6 +96,14 @@ PROFILES=wk375,wk390,wk390s,wk430,a360,a390,a412,c768,c1024,c1280,c1440,c1920 py
 - 信条数据：`_build/data/cci/*.json`。正文短引用以 `{{HC27|…}}` 标记，构建时必须是原文子串，否则构建失败。
 
 ## 📝 版本历史
+
+### v13 — 2026-11-29（tag `v13-20261129`，[Release](https://github.com/07-Je-Grok-Love-Personal-20260928/whole-bible-study-continental-GROKstudy/releases/tag/v13-20261129)）
+- 在线：Surge https://whole-bible-study-20261129-v13-grokstudy.surge.sh/ · Netlify https://whole-bible-study-20261129-v13-grokstudy.netlify.app/（site id `6fc49753-10d9-497a-81da-0302ea888730`）· GitHub Pages（main）
+- **📚 出处与说明统一移到页底**：全站转载/逐字/比对/PDF 转换/资料来源等说明，从页面顶部和正文中移到每页最后一节「📚 出处与说明」（可折叠，进入目录）。包括：新旧约全景页导言、全书目录页与 76 篇章节页的转载与逐字说明（顶部只留字数/时长小标签）、三大信经的出处与比对说明及「网站对此信经的介绍（逐字）」、三项联合信条导言、每段信条原文的“逐字引自”行（改为右下角小小的「原文 ↗」链接）、66 卷卡片的「要义转述自刘道顺…」行（保留「📖 读本卷全景原文 →」链接）、合参/使徒行传经文来源、统计来源、跨卷连接数据说明、文化页资料说明等。
+- **🔍 经文弹窗（和合本修订版）**：全站 12,000+ 处经文出处（罗9:11、罗 8:28、创3:15、2:8-10 范围、罗3:23；6:23 列表、加3:10,13、太5–7章、“哥林多前书第10章13节”、刘道顺全文中的（1：12）等）都可点按；弹出毛玻璃卡片（贴近出处、自动上下翻转不出屏；手机为底部抽屉），显示和合本修订版（2010，香港圣经公会，“上帝”版简体）经文、标题与“读全章 ↗”（YouVersion RCUVSS）；再点同一处、点空白、按 Esc 或 × 关闭；键盘可用（Tab＋Enter）。经文按卷拆成 65 个 JSON、首次点按才载入；只收录本站实际引用到的经节。刘道顺全文只加 span、不改字，逐字核对仍 100%。
+- **🗺️ 新增可视化**：文化页「圣经的传承：从原文到和合本修订版」10 步动画流程（原文→七十士→死海古卷→新约→西乃/梵蒂冈抄本→武加大→列宁格勒抄本→宗教改革→和合本→和合本修订版）＋ 原文语言比例条 ＋ 新地图「三种原文语言与抄本发现地」（概念图＋实景地图）。
+- **⚡ 流畅度**：找到首页/旧约页加载卡顿的根因（目录绑定时对每个标题遍历 66 张卡片模板，O(标题×卡片)），改为一次性索引：手机（390，CPU 4× 降速）加载期长任务：首页 454ms → 146ms、旧约页 492ms → 188ms（3 次中位数）；刘道顺章节页 77ms → 0ms；滚动 p95 16.7ms（≈60fps）、滚动中 0 长任务、0 卡顿帧。
+- 检查（103 页，0 问题）：构建逐字 76 篇 100%（200,000 字）· 引文 184 处 · 链接 18,298 个 0 失效；经文弹窗 12,140 处出处 / 4,196 个不同出处，需要经节 8,072 节、收录 8,066 节（6 节为和合本修订版无此节号）；check_verse（WebKit iPhone 390 Edge UA、Edge Android 360、桌面 1440，478 项：贴边/表格/卡片/视口上下各处点开→不出屏、不遮挡、不位移、再点/空白/Esc 关闭、键盘）0 问题；check_layout WebKit iPhone 375/390（Edge iOS UA）+ Edge Android 360 + 桌面 1440 × 101 页 0 问题；check_overlap Chromium 390/1440 + WebKit 390 全部 0；check.py 390/1440 206/206 行 0 溢出、0 控制台错误、目录不重叠；check_ix 390 逐页展开/点击 1,479 项 0 问题。
 
 ### v12.2 — 2026-11-22（tag `v12.2-20261122`，[Release](https://github.com/07-Je-Grok-Love-Personal-20260928/whole-bible-study-continental-GROKstudy/releases/tag/v12.2-20261122)）
 - 在线：Surge https://whole-bible-study-20261122-v12-2-grokstudy.surge.sh/ · Netlify https://whole-bible-study-20261122-v12-2-grokstudy.netlify.app/ · GitHub Pages（main）

@@ -14,7 +14,7 @@ def build():
     _dk.clear();_dn.clear()
     c=[]
     c.append('''<section class="hero reveal"><div class="chips"><span class="chip g">📚 三项联合信条</span><span class="chip">比利时信条 37 条</span><span class="chip">海德堡要理问答 52 主日 129 问</span><span class="chip">多特信经 4 部分（5 项教义）</span></div>
-<h1>三项联合信条：<em>欧陆改革宗的认信根基</em></h1><p class="lead">全文逐字引自 ccifellowship.org《赞美诗集·信条》栏目（中国改革宗教会），上标数字为原脚注序号，下方为经文出处。本页可作为整本圣经学习的“教义索引”：66 卷书页面中的“认信连接”都链接到这里的条目原文。</p></section>''')
+<h1>三项联合信条：<em>欧陆改革宗的认信根基</em></h1><!--PK:cci--><p class="lead">本页可作为整本圣经学习的“教义索引”：66 卷书页面中的“认信连接”都链接到这里的条目原文。</p></section>''')
     c.append(legend_box())
     c.append(h2('overview','🧭','三份信条总览'))
     c.append(h3('ov-table','📊 一览对照表'))
@@ -58,7 +58,7 @@ style G fill:#173f2f,stroke:#3ee0a1''','海德堡要理问答三部曲——与�
     for ld in HC['lordsdays']:
         if ld['number'] in parts: c.append(h3(f'hc-p{ld["number"]}',HC_PART[ld['number']]+' '+parts[ld['number']]))
         qs=''.join(f'<div class="conf" id="hc-q{q["q"]}"><p><b>{sup(q["question"])}</b></p>{paras(q["answer"])}{refs(q["refs"])}</div>' for q in ld['questions'])
-        c.append(f'<details class="dx" id="hc-ld{ld["number"]}"><summary><h4 class="h nonum" id="hc-l{ld["number"]}" data-toc="{HC_THEME[ld["number"]][0]} {E(ld["title"])}（{qr(ld)}）{HC_THEME[ld["number"]][1]}">{HC_THEME[ld["number"]][0]} {E(ld["title"])} · {HC_THEME[ld["number"]][1]}</h4> <span class="tag">{qr(ld)}</span></summary><div class="in"><div class="src srcline">逐字引自 <a href="{ld["url"]}" target="_blank" rel="noopener">{ld["url"]}</a></div>{qs}</div></details>')
+        c.append(f'<details class="dx" id="hc-ld{ld["number"]}"><summary><h4 class="h nonum" id="hc-l{ld["number"]}" data-toc="{HC_THEME[ld["number"]][0]} {E(ld["title"])}（{qr(ld)}）{HC_THEME[ld["number"]][1]}">{HC_THEME[ld["number"]][0]} {E(ld["title"])} · {HC_THEME[ld["number"]][1]}</h4> <span class="tag">{qr(ld)}</span></summary><div class="in"><!--PK:cci-->{qs}<p class="srcr"><a class="srcic" href="{ld["url"]}" target="_blank" rel="noopener" title="原文：{ld["url"]}">原文 ↗</a></p></div></details>')
     c.append('</div>')
     # Dort
     c.append(h2('dort','📕','多特信经（全文）'))
@@ -69,7 +69,7 @@ style G fill:#173f2f,stroke:#3ee0a1''','海德堡要理问答三部曲——与�
         _pi=paras(hd['intro']) if hd.get('intro') else ''
         if _pi: c.append(f'<div class="conf">{_pi}</div>')
         for a in hd['articles']:
-            c.append(f'<details class="dx"><summary><h4 class="h nonum" id="dt{i}-{dn(i)}">{dico(i,a)} {E(a["title"])}</h4></summary><div class="in"><div class="conf"><div class="src">逐字引自 <a href="{a["url"]}" target="_blank" rel="noopener">ccifellowship.org</a></div>{paras(a["text"])}{refs(a["refs"])}</div></div></details>')
+            c.append(f'<details class="dx"><summary><h4 class="h nonum" id="dt{i}-{dn(i)}">{dico(i,a)} {E(a["title"])}</h4></summary><div class="in"><div class="conf"><!--PK:cci--><a class="srcic" href="{a["url"]}" target="_blank" rel="noopener" title="原文：ccifellowship.org · 多特信经">原文 ↗</a>{paras(a["text"])}{refs(a["refs"])}</div></div></details>')
     c.append('</div>')
     c.append(note('ℹ️ 说明','<p>网站将多特信经呈现为四个页面（第三、四项教义合并），与传统一致；网站未单独提供序言与结语页面。个别脚注号与经文出处数量不一致之处（如海德堡第88、123问有脚注号但网站未列经文），照网站原样保留，详见 <a href="sources.html#verify">资料来源·核对报告</a>。</p>'))
     return page('forms.html','三项联合信条',''.join(c))

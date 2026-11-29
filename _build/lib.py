@@ -1,5 +1,5 @@
 import json,re,html
-V='v12.2'; DATE='2026-11-22'
+V='v13'; DATE='2026-11-29'
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 CCI=os.path.join(HERE,'data','cci')+'/'
@@ -13,13 +13,13 @@ def paras(t): return ''.join('<p>'+sup(p.strip()).replace('\n','<br>')+'</p>' fo
 def refs(r): return '<ol class="refs">'+''.join(f'<li>{E(x)}</li>' for x in r)+'</ol>' if r else ''
 def hc(n,open_=False,show_refs=True):
     q,ld=HCQ[n]
-    return f'<details class="dx conf-d"{" open" if open_ else ""}><summary>📘 海德堡要理问答 第{n}问 <span class="tag" style="color:var(--vio)">{E(ld["title"])}</span></summary><div class="in"><div class="conf"><div class="src">逐字引自 <a href="{ld["url"]}" target="_blank" rel="noopener">ccifellowship.org · {E(ld["title"])}</a></div><p><b>{sup(q["question"])}</b></p>{paras(q["answer"])}{refs(q["refs"]) if show_refs else ""}</div></div></details>'
+    return f'<details class="dx conf-d"{" open" if open_ else ""}><summary>📘 海德堡要理问答 第{n}问 <span class="tag" style="color:var(--vio)">{E(ld["title"])}</span></summary><div class="in"><div class="conf"><!--PK:cci--><a class="srcic" href="{ld["url"]}" target="_blank" rel="noopener" title="原文：ccifellowship.org · {E(ld["title"])}">原文 ↗</a><p><b>{sup(q["question"])}</b></p>{paras(q["answer"])}{refs(q["refs"]) if show_refs else ""}</div></div></details>'
 def bc(n,open_=False):
     a=BCA[n]
-    return f'<details class="dx conf-d"{" open" if open_ else ""}><summary>📗 比利时信条 {E(a["title"])}</summary><div class="in"><div class="conf"><div class="src">逐字引自 <a href="{a["url"]}" target="_blank" rel="noopener">ccifellowship.org · 比利时信条</a></div>{paras(a["text"])}{refs(a["refs"])}</div></div></details>'
+    return f'<details class="dx conf-d"{" open" if open_ else ""}><summary>📗 比利时信条 {E(a["title"])}</summary><div class="in"><div class="conf"><!--PK:cci--><a class="srcic" href="{a["url"]}" target="_blank" rel="noopener" title="原文：ccifellowship.org · 比利时信条">原文 ↗</a>{paras(a["text"])}{refs(a["refs"])}</div></div></details>'
 def dort(h,n,open_=False):
     hd=DT['heads'][h]; a=[x for x in hd['articles'] if x['number']==n][0]
-    return f'<details class="dx conf-d"{" open" if open_ else ""}><summary>📕 多特信经 · {E(hd["title"])} · {E(a["title"])}</summary><div class="in"><div class="conf"><div class="src">逐字引自 <a href="{a["url"]}" target="_blank" rel="noopener">ccifellowship.org · 多特信经</a></div>{paras(a["text"])}{refs(a["refs"])}</div></div></details>'
+    return f'<details class="dx conf-d"{" open" if open_ else ""}><summary>📕 多特信经 · {E(hd["title"])} · {E(a["title"])}</summary><div class="in"><div class="conf"><!--PK:cci--><a class="srcic" href="{a["url"]}" target="_blank" rel="noopener" title="原文：ccifellowship.org · 多特信经">原文 ↗</a>{paras(a["text"])}{refs(a["refs"])}</div></div></details>'
 def confref(spec):
     """spec like 'HC1,BC12,DT0.7' -> html"""
     out=[]
@@ -232,7 +232,19 @@ def fab(fn):
       f'<a class="fb" href="index.html" data-tip="首页 · 66卷书" aria-label="首页">{_svg("home")}</a>'
       +(('<i class="fsep" aria-hidden="true"></i>'+a(pv,'pv','上一页')+a(nx,'nx','下一页')) if (pv or nx) else '')+'<i class="fsep" aria-hidden="true"></i>'+bt('bot','到页底')+'</div>'
       '<button type="button" class="fabt" aria-expanded="false" aria-controls="fabm" aria-label="快捷导航（顶部/后退/前进/首页/上下页/底部）" data-tip="快捷导航"><svg class="fring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/></svg><span>✦</span></button></nav>')
+PROVN={'cci':'📘📗📕 三项联合信条与三大信经原文<b>逐字</b>引自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《赞美诗集·信条》</a>（中国改革宗教会）；构建时逐条与已存档的在线原文比对。每段原文右上角「原文 ↗」直达对应在线页面；上标数字为原脚注，其后为经文出处。',
+ 'liu':'📜 「全景要义」为 刘道顺 牧师《新旧约圣经全景》（房角石）的要义转述（经授权转载），引号内短语为原书用语；与三项联合信条需要校准之处以 🧭 标出。原文全文见 <a href="liu.html">📖 全景·原文全书</a>（76 篇逐字）。',
+ 'cuv':'📖 页内整段经文：《新标点和合本》简体（eBible.org cmn-cu89s，标注 Public Domain）。'}
+VNOTE='<div class="srci" data-vnote>🔍 点按带下划点线的经文出处即弹出经文：<b>和合本修订版</b>（RCUV 2010 · 香港圣经公会，“上帝”版·简体），经文数据取自信望爱站 <a href="https://bible.fhl.net" target="_blank" rel="noopener">bible.fhl.net</a>；“读全章 ↗”链接到 YouVersion RCUVSS。再点一次、点空白处或按 Esc 关闭。</div>'
+def prov(h): return f'<!--PV-->{h}<!--/PV-->'
+def provsec(content):
+    bl=[];[bl.append(x) for x in re.findall(r'<!--PV-->(.*?)<!--/PV-->',content,flags=re.S) if x not in bl]
+    ks=[];[ks.append(k) for k in re.findall(r'<!--PK:(\w+)-->',content) if k not in ks]
+    content=re.sub(r'<!--PV-->.*?<!--/PV-->','',content,flags=re.S); content=re.sub(r'<!--PK:\w+-->','',content)
+    items=[f'<div class="srci">{x}</div>' for x in bl]+[f'<div class="srci">{PROVN[k]}</div>' for k in ks]+[VNOTE]
+    return content+h2('srcnote','📚','出处与说明',f'出处与说明')+f'<details class="dx srcft"><summary>📚 本页出处、转载与方法说明 <span class="tag">{len(items)} 条</span></summary><div class="in srcl">{"".join(items)}</div></details>'
 def page(fn,title,content,extra_head='',scripts='',cv=True):
+    content=provsec(content)
     content=content.replace(' reveal"',' rv"').replace('"reveal ','"rv ').replace('class="reveal"','class="rv"')
     from v5extra import tldr
     t5=tldr(fn)
@@ -260,9 +272,9 @@ def page(fn,title,content,extra_head='',scripts='',cv=True):
 <div class="wrap"><aside class="toc" id="toc"><div class="toch"><b>📑 本页目录</b><button id="tocClose" title="隐藏目录" aria-label="隐藏目录">✕</button></div><div class="toclv" role="group" aria-label="目录展开层级"><span>展开到</span><button type="button" data-lv="1" title="只看一级（大标题）" aria-pressed="false">1级</button><button type="button" data-lv="2" title="展开到二级" aria-pressed="false">2级</button><button type="button" data-lv="3" title="展开到三级" aria-pressed="false">3级</button><button type="button" data-lv="9" id="tocAll" title="全部展开" aria-pressed="false">全部</button></div>
 <input id="tocq" placeholder="🔍 筛选目录…" aria-label="筛选目录"><div class="tocbody" data-lenis-prevent>{toctree(toc)}<div class="tocpages"><b>🧭 全站页面 · {len(GROUPS)} 组 {len(PAGES)} 页</b>{pages}</div></div><div class="rz" title="拖动调整目录宽度（双击复位）" role="separator" aria-orientation="vertical"><span class="rztip"></span></div><div class="rzhint" hidden>↔ 拖动右边缘调整目录宽度</div></aside><div class="scrim"></div>
 <main id="main">{cb[0]}{content}
-{cb[1]}<footer class="ft">📖 整本圣经 · 欧陆改革宗研读 — GROKstudy {V}（{DATE}）。信经与信条引文逐字取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>（中国改革宗教会）；经文采用和合本。本站为学习辅助，日期采用保守派（Thiele 式）年代学，个别年份学界有±1–2年差异。<br>{"<br>".join(f'<b>{GCIRC[int(g)-1]} {gn}</b>：'+" · ".join(f'<a href="{f}">{PNUM[f]} {t}</a>' for f,i,t,d in ps) for g,gn,gi,ps in GROUPS)}</footer></main></div>
+{cb[1]}<footer class="ft">📖 整本圣经 · 欧陆改革宗研读 — GROKstudy {V}（{DATE}）。信经与信条引文逐字取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>（中国改革宗教会）；页内经文采用和合本；点按经文出处弹出<b>和合本修订版</b>经文。本站为学习辅助，日期采用保守派（Thiele 式）年代学，个别年份学界有±1–2年差异。<br>{"<br>".join(f'<b>{GCIRC[int(g)-1]} {gn}</b>：'+" · ".join(f'<a href="{f}">{PNUM[f]} {t}</a>' for f,i,t,d in ps) for g,gn,gi,ps in GROUPS)}</footer></main></div>
 {fab(fn)}
-{scripts}<script src="assets/js/app.js?v={V}" defer></script></body></html>'''
+{scripts}<script src="assets/js/app.js?v={V}" defer></script><script src="assets/js/verse.js?v={V}" defer></script></body></html>'''
 def h4(id,t,num=None): return f'<h4 class="h" id="{id}"{f" data-num={chr(34)}{num}{chr(34)}" if num else ""}>{t}</h4>'
 def h2(id,ic,t,toc=None): return f'<h2 class="h reveal" id="{id}"{f" data-toc={chr(34)}{E(toc)}{chr(34)}" if toc else ""}><span class="ic">{ic}</span>{t}</h2>'
 def h3(id,t,toc=None): return f'<h3 class="h" id="{id}"{f" data-toc={chr(34)}{E(toc)}{chr(34)}" if toc else ""}>{t}</h3>'

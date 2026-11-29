@@ -1,0 +1,28 @@
+# v13 progress (branch v13-wip from main v12.2)
+- [ ] 1 provenance -> bottom '📚 出处与说明'
+- [ ] 5 verse popovers (src FHL bible.fhl.net qb.php version=rcuv gb=1 → simplified RCUV 和合本2010; cache /workspace/wb/src/rcuv/)
+- [ ] 2 visuals  - [ ] 3 perf  - [ ] 6 checks  - [ ] deploy
+- [x] vref.py parser; build wraps 11872 refs/4130 unique; data-bk ctx on book cards + liu chapters; fetch.py (FHL rcuv gb=1, UA header) running -> /workspace/wb/src/rcuv/raw
+- [x] 16:10 RCUV fetched 815 chapters (raw cached /workspace/wb/src/rcuv/raw); vdata.py -> assets/data/rcuv/*.json 65 books 929KB; 7844/7849 verses (5 = RCUV no such verse number)
+- [x] provenance: lib.provsec() collects <!--PV-->..<!--/PV--> blocks + <!--PK:cci|liu|cuv--> keys -> h2#srcnote 📚 出处与说明 + details.srcft at page bottom; conf src lines -> float 原文 ↗ chip (.srcic)
+- [x] verse.js popover tested chromium 1440 OK (toggle close works)
+- [x] 16:30 EARLY DEPLOY stage13 (commit 6229901): surge OK; netlify site 6fc49753-10d9-497a-81da-0302ea888730 created + deployed
+- [x] perf baseline v13_before.json (stage122): index loadLt 454, ot 491; scroll p95 16.7 lt 0 everywhere. Root cause of load LT: app.js findLazy O(ids×cards) in TOC bind -> cached map; index load LT now ~80ms
+- [x] new visual: culture.html #transmit 圣经的传承 (10-step animated flow) + 原文语言 bar
+- [x] check_verse.py (popover checker; reads PROF from check_layout via regex/exec — DON'T import check_layout, it runs on import)
+- [ ] NEXT: run check_verse all profiles; check_layout/check_overlap/check.py/check_ix; README; final deploy
+- [x] README v13 written (checks line to add at end)
+- [x] verse sheet: dock top if covering (no scroll); union rect
+- [x] class vr->bvr (collision gospels venn); notes stripping fixed; cv1 run (pre-fix) 478 checks 48 issues mostly sheet covering -> fixed; rerun /tmp/cv2.log
+- [x] 16:55 (worker2) killed stale cv2 (keyboard check bug: 'vr' class); RCUV parallel-passage markers (#太3:1-12|) stripped (385); check_verse walks page first (WebKit no scroll anchoring + content-visibility), waits animations
+- [x] provenance audit: liu chapter meta chips + 原书页 -> PV; liu.html stats chips -> PV; panorama CTA -> PV; overview ccifellowship clause -> PV; sources Liu row updated. Remaining in-body mentions = chart captions (creeds/forms counts) only
+- [x] 17:05 check_layout wk390 all 101p: 0. cv3: 478 checks 11 issues -> fixed sheet entry (sync reflow instead of rAF; was left translateY when rAF throttled), hover lift tolerance. rerun cv4 (/tmp/cv4.log) + check_overlap chromium 390,1440 (/tmp/ov13_c.log) running
+- [x] cv4 478 checks: 1 (panorama -12px shift = section.blk content-visibility containment toggling margin collapse) -> FIXED with display:flow-root (probe confirms 0 shift)
+- [x] check_overlap chromium 390+1440 all 103p: 0; webkit 390 all: 0 (before flow-root change)
+- [ ] running: check_layout wk390,a360 (/tmp/cl2_a.log) + c1440,wk375 (/tmp/cl2_b.log) after flow-root. TODO after: check.py 390/1440, check_ix 390, perf after, deploy, merge, tag, shots
+- [ ] 17:30 (worker3) running check.py 390,1440 (/tmp/v13_chk.log), check_ix 390 (/tmp/v13_ix.log) alongside cl2_a/b
+- [x] 17:44 check_layout (after flow-root) wk390 101p: 0, c1440 101p: 0; check.py 390+1440 103p each: 0 overflow/errs. a360,wk375 + check_ix running
+- [x] check_ix 390 all: 1479 checks, 0 problems
+- [x] check_layout after flow-root: wk390,a360,c1440,wk375 × 101p: TOTAL {} (0). NEXT perf after
+- [x] perf after m390x4 (REPS3): index loadLt 146, ot 188, liu-ot02 0; README checks line. NEXT deploy
+- [x] 18:00 deployed surge + netlify (stage13 from git archive). NEXT merge main, tag, release, verify, shots; cv5 running /tmp/cv5.log

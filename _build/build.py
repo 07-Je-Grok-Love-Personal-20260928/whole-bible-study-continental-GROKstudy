@@ -29,8 +29,13 @@ def _fix(v):
 for k,v in out.items():
     if k not in ('ot.html','nt.html'): v=_fix(v)
     v=_re.sub(r'style="color:(#[0-9a-fA-F]{3,8})',r'style="--ic:\1;color:var(--ic)',v)  # v10: light themes clamp inline colours
+    v=__import__('vref').wrap(v)
     open(S+k,'w').write(v); print(k,len(v))
 print('verified short quotes:',len(QUOTES))
+import vref,json as _j
+print('VREF refs wrapped:',vref.STATS['refs'],'unique refs:',len(vref.REFS))
+import vdata; vdata.run(S)
+_j.dump(sorted(vref.REFS),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','vrefs.json'),'w'))
 import merpre
 merpre.run(list(out.keys()))
 import subprocess,sys
