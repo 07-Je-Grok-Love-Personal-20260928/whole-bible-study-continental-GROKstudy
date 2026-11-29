@@ -47,7 +47,7 @@ def build(mid,title,legend,items,modes=None,story=None,note='',cols=None,ico='�
     mx=max(len(it['k']) for it in items)
     kw='<div class="mm-kws">'+''.join(f'<a class="mk w{it.get("w",1)}" href="{it["h"]}" data-k="{it["key"]}" style="--c:{legend[it["g"]][1]}" title="{E(it["f"])}"><b>{E(str(it.get("n","")))}</b>{E(it["k"])}</a>' if not it.get('r') else f'<button type="button" class="mk bvr w{it.get("w",1)}" data-r="{it["r"]}" data-k="{it["key"]}" style="--c:{legend[it["g"]][1]}" title="{E(it["f"])}"><b>{E(str(it.get("n","")))}</b>{E(it["k"])}</button>' for it in items)+'</div>'
     tpl=''.join(f'<template data-p="{p}">{h}</template>' for p,h in [('full',full),('parts',parts),('story',storyh),('kw',kw)])
-    hint=f'<p class="mm-n">👆 点图块{"看经文" if items[0].get("r") else "跳到该处"} · 切换上方 5 种模式{(" · "+note) if note else ""}</p>'
+    hint=f'<p class="mm-n">👆 {note} · 切换上方 5 种模式</p>' if note.startswith('点图块') else f'<p class="mm-n">👆 点图块{"看经文" if items[0].get("r") else "跳到该处"} · 切换上方 5 种模式{(" · "+note) if note else ""}</p>'
     STAT.append((fn,mid,title,n))
     h3=f'<h3 class="h mmh" id="mm-{mid}" data-toc="{ico} 记忆地图 · {E(title)}"><span class="mmi" aria-hidden="true">{ico}</span>图标记忆地图 · {E(title)}<small class="mmc">{n} 项</small></h3>'
     return h3+f'<div class="mm" data-mm="{mid}" style="--cols:{cols};--cols2:{max(3,cols-1)}">{leg}{tabs}{fit}{tpl}{hint}</div>'
