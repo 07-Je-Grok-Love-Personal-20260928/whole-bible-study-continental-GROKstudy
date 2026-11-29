@@ -7,3 +7,7 @@
 - [x] provenance: lib.provsec() collects <!--PV-->..<!--/PV--> blocks + <!--PK:cci|liu|cuv--> keys -> h2#srcnote 📚 出处与说明 + details.srcft at page bottom; conf src lines -> float 原文 ↗ chip (.srcic)
 - [x] verse.js popover tested chromium 1440 OK (toggle close works)
 - [x] 16:30 EARLY DEPLOY stage13 (commit 6229901): surge OK; netlify site 6fc49753-10d9-497a-81da-0302ea888730 created + deployed
+- [x] perf baseline v13_before.json (stage122): index loadLt 454, ot 491; scroll p95 16.7 lt 0 everywhere. Root cause of load LT: app.js findLazy O(ids×cards) in TOC bind -> cached map; index load LT now ~80ms
+- [x] new visual: culture.html #transmit 圣经的传承 (10-step animated flow) + 原文语言 bar
+- [x] check_verse.py (popover checker; reads PROF from check_layout via regex/exec — DON'T import check_layout, it runs on import)
+- [ ] NEXT: run check_verse all profiles; check_layout/check_overlap/check.py/check_ix; README; final deploy
