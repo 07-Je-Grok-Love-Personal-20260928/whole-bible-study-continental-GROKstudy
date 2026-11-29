@@ -21,7 +21,7 @@ def _tile(it,legend,cls='mt',lab='s',i=0):
     c=legend[it['g']][1]
     n=it.get('n','')
     inner=f'<i aria-hidden="true">{it["e"]}</i>'+(f'<b>{E(str(n))}</b>' if n!='' else '')+f'<span>{E(it[lab])}</span>'
-    tip=E(f'{n} {it["f"]}'.strip()+(f' · {it["k"]}' if it.get('k') and it['k'] not in it['f'] else ''))
+    tip=E((it['f'] if str(n) in it['f'] else f'{n} {it["f"]}'.strip())+(f' · {it["k"]}' if it.get('k') and it['k'] not in it['f'] else ''))
     st=f'--c:{c};--d:{min(i,48)*13}ms'
     if it.get('r'):
         _vr(it['r'])

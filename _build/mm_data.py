@@ -23,7 +23,7 @@ def _bookitems(sel=None,href='#b-'):
     BOOKS,CATS=books(); I=bic(); out=[]
     for b in BOOKS:
         if sel and b['id'] not in sel: continue
-        out.append(dict(e=I[b['id']],n=f"{b['ch']}章",s=b['name'],f=f"{b['n']}. {b['name']} · {b['ch']}章 · {kw1(b['one'])}",g=CATK.index(b['cat']),k=kw1(b['one']),h=f"{href}{b['id']}",key='b'+b['id'],bid=b['id']))
+        out.append(dict(e=I[b['id']],n=b['ch'],s=b['name'],f=f"{b['n']}. {b['name']} · {b['ch']}章 · {kw1(b['one'])}",g=CATK.index(b['cat']),k=kw1(b['one']),h=f"{href}{b['id']}",key='b'+b['id'],bid=b['id']))
     return out
 LEG_CAT=None
 def legcat():
@@ -32,7 +32,7 @@ def legcat():
 def m_books(fn):
     it=_bookitems(); ix={x['bid']:k for k,x in enumerate(it)}
     st=[(a,b,c,[ix[i] for i in ids]) for a,b,c,ids in ERA]
-    return build('books','66 卷',legcat(),it,['一屏图块','完整标题','十类文体','救赎史脉络','主题词谱'],st,'数字＝章数',cols=7,ico='📚',fn=fn)
+    return build('books','66 卷',legcat(),it,['一屏图块','完整标题','十类文体','救赎史脉络','主题词谱'],st,'数字＝章数',cols=6,ico='📚',fn=fn)
 # ---------- panorama: Liu 12 eras
 @reg('panorama.html',('after','flow'),'eras','救赎史十二段')
 def m_eras(fn):
@@ -58,7 +58,9 @@ def m_liu(fn):
         sub=re.sub(r'\*\*|==|%%|!!|\+\+','',sub)
         s=BN[bid]['name'] if bid else re.sub(r'^\d+[．.]\s*','',t).replace('圣经全景','').replace('全景','') or t
         s=s.replace('旧约序言','旧约序言').replace('新约序言','新约序言')
-        n=re.match(r'^(\d+)[．.]',t); n=n.group(1) if n else '·'
+        n=re.match(r'^(\d+)[．.]',t); n=n.group(1) if n else ''
+        SO={'ap1':'耶和华的军队','ap2':'讲道法方向','ap3':'讲道需改革','ap4':'讲道前准备'}
+        if c['key'] in SO: s=SO[c['key']]; n='附'+c['key'][2]
         it.append(dict(e=c['ic'],n=n,s=s,f=t+(f' · {sub}' if sub else ''),k=c.get('mn') or sub or s,g=g,h=c['file'],key='l'+c['key'],cat=(BN[bid]['cat'] if bid else None)))
     # story: by genre for book chapters
     from books import CATS
@@ -67,7 +69,7 @@ def m_liu(fn):
         ks=[k for k,x in enumerate(it) if x['cat']==c]
         if ks: st.append((CATS[c][0],CATSUB[c],BC_[c],ks))
     st.append(('附录','救赎史讲道法','#b78cff',[k for k,x in enumerate(it) if x['g']==3]))
-    return build('liu76','全书 76 篇',G,it,['一屏图块','完整标题','四部分','十类文体','口诀词谱'],st,'点图块打开该篇全文',cols=7,ico='📖',fn=fn)
+    return build('liu76','全书 76 篇',G,it,['一屏图块','完整标题','四部分','十类文体','口诀词谱'],st,'',cols=7,ico='📖',fn=fn)
 # ---------- overview: whole-site map
 @reg('overview.html',('after','path'),'site','全站 25 页')
 def m_site(fn):
@@ -228,7 +230,7 @@ def m_ep(fn):
     I=bic(); GO=['早期','大书信','监狱','教牧','希伯来','普通']
     SUB={'早期':'约48–51','大书信':'约55–57','监狱':'约60–62','教牧':'约62–67','希伯来':'约67前','普通':'约45–90'}
     G=[(g+('书信' if g in ('早期','监狱','教牧','普通') else ''),P.GC[g],SUB[g]) for g in GO]
-    it=[dict(e=I[b['id']],n=f"{b['ch']}章",s=b['name'],f=f"{b['name']} · {b['ch']}章 · {kw1(b['one'])}",k=kw1(b['one']),g=GO.index(P.GRP[b['id']]),h=f"index.html#b-{b['id']}",bid=b['id']) for b in BOOKS if b['id'] in P.GRP]
+    it=[dict(e=I[b['id']],n=b['ch'],s=b['name'],f=f"{b['name']} · {b['ch']}章 · {kw1(b['one'])}",k=kw1(b['one']),g=GO.index(P.GRP[b['id']]),h=f"index.html#b-{b['id']}",bid=b['id']) for b in BOOKS if b['id'] in P.GRP]
     ix={x['bid']:k for k,x in enumerate(it)}
     T=[('信心 · 称义','罗 · 加 · 来','#ffcb5c',['rom','gal','heb']),('教会 · 基督身体','林前后 · 弗 · 西 · 腓 · 门','#b78cff',['1co','2co','eph','col','php','phm']),('盼望 · 再来','帖前后 · 彼后 · 犹','#ff9f43',['1th','2th','2pe','jud']),('牧养 · 秩序','提前后 · 多','#2dd4bf',['1ti','2ti','tit']),('爱 · 行出信心','雅 · 彼前 · 约壹二三','#5cc8ff',['jas','1pe','1jn','2jn','3jn'])]
     st=[(a,b,c,[ix[i] for i in ids]) for a,b,c,ids in T]
