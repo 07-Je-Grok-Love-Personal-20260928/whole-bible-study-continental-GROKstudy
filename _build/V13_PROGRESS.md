@@ -20,3 +20,4 @@
 - [x] cv4 478 checks: 1 (panorama -12px shift = section.blk content-visibility containment toggling margin collapse) -> FIXED with display:flow-root (probe confirms 0 shift)
 - [x] check_overlap chromium 390+1440 all 103p: 0; webkit 390 all: 0 (before flow-root change)
 - [ ] running: check_layout wk390,a360 (/tmp/cl2_a.log) + c1440,wk375 (/tmp/cl2_b.log) after flow-root. TODO after: check.py 390/1440, check_ix 390, perf after, deploy, merge, tag, shots
+- [ ] 17:30 (worker3) running check.py 390,1440 (/tmp/v13_chk.log), check_ix 390 (/tmp/v13_ix.log) alongside cl2_a/b
