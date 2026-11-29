@@ -28,11 +28,15 @@ function place(){if(!cur||!pop||pop.hidden)return;const rs=cur.getClientRects();
   if(r.bottom<0||r.top>vh){close();return}
   const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topv'))||0;
   const sheet=vw<560;pop.classList.toggle('sheet',sheet);
-  if(sheet){pop.style.left='';pop.style.top='';pop.style.maxHeight='';
-    const h=pop.offsetHeight;/* keep ref visible above the sheet */const lim=vh-h-10;if(r.bottom>lim&&!pop._scrolled){pop._scrolled=1;scrollBy({top:r.bottom-lim+12,behavior:'smooth'})}return}
+  if(sheet){pop.style.left='';pop.style.maxHeight='';
+    /* bottom sheet; if the ref sits where the sheet would cover it, dock the sheet at the top instead (no page scroll, no shift) */
+    const h=pop.offsetHeight,u=cur.getBoundingClientRect();const dockTop=u.bottom>vh-h-14&&u.top>top+h+20;pop.classList.toggle('stop',dockTop);
+    pop.style.top=dockTop?(top+6)+'px':'';
+    if(!dockTop&&u.bottom>vh-h-14){pop.style.maxHeight=Math.max(150,vh-u.bottom-20)+'px'}
+    return}
   const w=pop.offsetWidth;let x=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8);
-  const below=vh-r.bottom-12,above=r.top-12-top;pop.style.maxHeight=Math.max(160,Math.min(420,Math.max(below,above)))+'px';const h=pop.offsetHeight;
-  let up=below<h&&above>below;let y=up?r.top-h-10:r.bottom+10;
+  const u=cur.getBoundingClientRect();const below=vh-u.bottom-12,above=u.top-12-top;pop.style.maxHeight=Math.max(160,Math.min(420,Math.max(below,above)))+'px';const h=pop.offsetHeight;
+  let up=below<h&&above>below;let y=up?u.top-h-10:u.bottom+10;
   pop.classList.toggle('up',up);pop.style.left=x+'px';pop.style.top=Math.max(top+4,Math.min(y,vh-h-6))+'px';
   pop.querySelector('.vpa').style.left=Math.min(w-18,Math.max(10,r.left+r.width/2-x-7))+'px'}
 async function open(el){const r=parse(el.dataset.r||'');if(!r)return;const p=ensure();if(cur)cur.classList.remove('on'),cur.setAttribute('aria-expanded','false');

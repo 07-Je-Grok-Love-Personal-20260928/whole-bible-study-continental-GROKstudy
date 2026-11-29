@@ -1462,8 +1462,8 @@ html.plain .vr{color:inherit}
 .vpl{font-size:13px;color:var(--rfc);text-decoration:none;padding:3px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--rfc) 35%,transparent)}
 .vpa{position:absolute;top:-7px;left:20px;width:14px;height:14px;transform:rotate(45deg);background:inherit;border-left:1px solid color-mix(in srgb,var(--rfc) 38%,transparent);border-top:1px solid color-mix(in srgb,var(--rfc) 38%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
 .vpop.up .vpa{top:auto;bottom:-7px;transform:rotate(225deg)}
-.vpop.sheet{left:6px!important;right:6px;top:auto!important;bottom:calc(6px + env(safe-area-inset-bottom,0px));width:auto;max-height:min(58vh,440px)!important;border-radius:18px 18px 14px 14px;transform:translateY(16px)}
-.vpop.sheet.in{transform:none}.vpop.sheet .vpa{display:none}
+.vpop.sheet{left:6px!important;right:6px;top:auto;bottom:calc(6px + env(safe-area-inset-bottom,0px));width:auto;max-height:min(58vh,440px);border-radius:18px 18px 14px 14px;transform:translateY(16px)}
+.vpop.sheet.stop{bottom:auto;border-radius:14px 14px 18px 18px;transform:translateY(-16px)}.vpop.sheet.in{transform:none}.vpop.sheet .vpa{display:none}
 .vpop.sheet header::before{content:"";position:absolute;left:50%;top:5px;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:color-mix(in srgb,var(--ink) 28%,transparent)}
 .vpop.sheet header{position:relative;padding-top:14px}
 @media (prefers-reduced-motion:reduce){.vpop{transition:none}}
