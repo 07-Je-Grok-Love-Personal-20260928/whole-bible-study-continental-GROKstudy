@@ -12,3 +12,4 @@
 - [x] check_verse.py (popover checker; reads PROF from check_layout via regex/exec — DON'T import check_layout, it runs on import)
 - [ ] NEXT: run check_verse all profiles; check_layout/check_overlap/check.py/check_ix; README; final deploy
 - [x] README v13 written (checks line to add at end)
+- [x] verse sheet: dock top if covering (no scroll); union rect
