@@ -43,7 +43,7 @@ function place(){if(!cur||!pop||pop.hidden)return;const rs=cur.getClientRects();
 async function open(el){const r=parse(el.dataset.r||'');if(!r)return;const p=ensure();if(cur)cur.classList.remove('on'),cur.setAttribute('aria-expanded','false');
   cur=el;el.classList.add('on');el.setAttribute('aria-expanded','true');el.setAttribute('aria-controls','vpop');p._scrolled=0;
   p.setAttribute('aria-label',title(r));p.querySelector('.vpt').textContent=title(r);p.querySelector('.vpl').href=url(r);
-  const bd=p.querySelector('.vpbd');bd.innerHTML='<p class="vpx vpld">载入经文…</p>';p.hidden=false;requestAnimationFrame(()=>{p.classList.add('in');place()});
+  const bd=p.querySelector('.vpbd');bd.innerHTML='<p class="vpx vpld">载入经文…</p>';p.classList.remove('in');p.hidden=false;place();void p.offsetWidth;p.classList.add('in');/* sync reflow, not rAF: the entry transition can't be left half-applied when rAF is throttled */
   const d=await load(r.b);if(cur!==el)return;bd.innerHTML=body(r,d);bd.scrollTop=0;place()}
 function close(focus){if(!pop||pop.hidden)return;pop.classList.remove('in');pop.hidden=true;if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false');if(focus)cur.focus({preventScroll:true})}cur=null}
 function act(el,e){e.preventDefault();e.stopPropagation();if(el===cur){close();return}el._px=e.clientX!=null&&e.detail?e.clientX:null;el._py=e.clientY;open(el)}

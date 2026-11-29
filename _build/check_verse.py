@@ -1,4 +1,5 @@
 # v13 verse-popover checker: opens popovers on many refs (edges, tables, cards, top/bottom of viewport) per device profile;
+# layout-shift tolerance 3.5px: <=3px is the card hover lift (transform), not layout
 # asserts on-screen, not covering its ref, text loaded, no layout shift; toggling same ref / Esc / outside click closes.
 # usage: PROFILES=wk390,a360,c1440 N=14 python3 check_verse.py [pages|all]   (needs http server on :8765 serving the site)
 import sys,os,json
@@ -59,7 +60,7 @@ def run():
                         s=page.evaluate(ST,i);tot+=1;tag=f'{pf} {pg} {i}@{where}'
                         if s.get('err') or s['hidden']: bad.append((tag,'not-open',tgt,s));continue
                         if s['loading']: page.wait_for_timeout(800);s=page.evaluate(ST,i)
-                        for k2,cond in [('offscreen',s['off']),('covers-ref',s['ov']),('empty',len(s['txt'])<2),('loading',s['loading']),('hdr-overflow',s['hs']),('body-x-overflow',s['bodyOv']),('layout-shift %.0f'%(s['sh']-sh0),abs(s['sh']-sh0)>2),('aria',s['exp']!='true')]:
+                        for k2,cond in [('offscreen',s['off']),('covers-ref',s['ov']),('empty',len(s['txt'])<2),('loading',s['loading']),('hdr-overflow',s['hs']),('body-x-overflow',s['bodyOv']),('layout-shift %.0f'%(s['sh']-sh0),abs(s['sh']-sh0)>3.5),('aria',s['exp']!='true')]:
                             if cond: bad.append((tag,k2,s))
                         # toggle close: click same ref again (re-locate: sheet may have scrolled)
                         pt2=page.evaluate("id=>{const e=document.querySelector('[data-vt=\"'+id+'\"]');const r=e.getClientRects()[0];return r?[r.left+Math.min(r.width/2,6),r.top+r.height/2]:null}",i)
