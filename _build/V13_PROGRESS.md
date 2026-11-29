@@ -13,3 +13,4 @@
 - [ ] NEXT: run check_verse all profiles; check_layout/check_overlap/check.py/check_ix; README; final deploy
 - [x] README v13 written (checks line to add at end)
 - [x] verse sheet: dock top if covering (no scroll); union rect
+- [x] class vr->bvr (collision gospels venn); notes stripping fixed; cv1 run (pre-fix) 478 checks 48 issues mostly sheet covering -> fixed; rerun /tmp/cv2.log

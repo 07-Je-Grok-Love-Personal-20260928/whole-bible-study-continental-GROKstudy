@@ -58,7 +58,7 @@ style G fill:#173f2f,stroke:#3ee0a1''','海德堡要理问答三部曲——与�
     for ld in HC['lordsdays']:
         if ld['number'] in parts: c.append(h3(f'hc-p{ld["number"]}',HC_PART[ld['number']]+' '+parts[ld['number']]))
         qs=''.join(f'<div class="conf" id="hc-q{q["q"]}"><p><b>{sup(q["question"])}</b></p>{paras(q["answer"])}{refs(q["refs"])}</div>' for q in ld['questions'])
-        c.append(f'<details class="dx" id="hc-ld{ld["number"]}"><summary><h4 class="h nonum" id="hc-l{ld["number"]}" data-toc="{HC_THEME[ld["number"]][0]} {E(ld["title"])}（{qr(ld)}）{HC_THEME[ld["number"]][1]}">{HC_THEME[ld["number"]][0]} {E(ld["title"])} · {HC_THEME[ld["number"]][1]}</h4> <span class="tag">{qr(ld)}</span></summary><div class="in"><div class="src srcline">逐字引自 <a href="{ld["url"]}" target="_blank" rel="noopener">{ld["url"]}</a></div>{qs}</div></details>')
+        c.append(f'<details class="dx" id="hc-ld{ld["number"]}"><summary><h4 class="h nonum" id="hc-l{ld["number"]}" data-toc="{HC_THEME[ld["number"]][0]} {E(ld["title"])}（{qr(ld)}）{HC_THEME[ld["number"]][1]}">{HC_THEME[ld["number"]][0]} {E(ld["title"])} · {HC_THEME[ld["number"]][1]}</h4> <span class="tag">{qr(ld)}</span></summary><div class="in"><!--PK:cci-->{qs}<p class="srcr"><a class="srcic" href="{ld["url"]}" target="_blank" rel="noopener" title="原文：{ld["url"]}">原文 ↗</a></p></div></details>')
     c.append('</div>')
     # Dort
     c.append(h2('dort','📕','多特信经（全文）'))

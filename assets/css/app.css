@@ -1495,3 +1495,4 @@ html.plain .bvr{color:inherit}
 .lgbar>span{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:0 8px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--ink)}
 .lgbar>span.ar{flex:0 0 auto;padding:0 6px;font-size:11px}
 @media (prefers-reduced-motion:reduce){.trans.run li{animation:none}}
+.srcr{display:flex;justify-content:flex-end;margin:4px 0 0}
