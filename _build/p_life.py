@@ -98,7 +98,7 @@ def build():
     up=['第三天从死里复活','他升天','坐在全能父神的右边','将来必从那里降临，审判活人死人']
     for x in down+up: assert x in CR['apostles']['text'],x
     steps=''.join(f'<div class="vst dn" style="--i:{i}"><span>{E(x)}</span></div>' for i,x in enumerate(down))+''.join(f'<div class="vst up" style="--i:{len(up)-1-i}"><span>{E(x)}</span></div>' for i,x in enumerate(up))
-    c.append(f'<div class="vline rv" role="img" aria-label="降卑与升高">{steps}</div><p class="srcline">每一级的文字均逐字取自 <a href="{CR["apostles"]["url"]}" target="_blank" rel="noopener">ccifellowship.org · 使徒信经</a>（构建时校验）。参：腓2:6–11；海德堡要理问答第35–52问；威斯敏斯特小要理问答第27–28问。</p>')
+    c.append(f'<div class="vline rv" role="img" aria-label="降卑与升高">{steps}</div><p class="srcline">参：腓2:6–11；海德堡要理问答第35–52问；威斯敏斯特小要理问答第27–28问。</p><!--PV-->“降卑与升高”阶梯每一级的文字均逐字取自 <a href="{CR["apostles"]["url"]}" target="_blank" rel="noopener">ccifellowship.org · 使徒信经</a>（构建时校验）。<!--/PV-->')
     c.append(h4('states-44','📘 “降在阴间”（第44问）'))
     c.append(hc(44))
     c.append(co('trap','<p>'+rich('!!“降在阴间”不是说基督到地狱再受一次苦或给死人第二次机会!!。海德堡第44问把它解释为基督在一切苦难中，{{HC44|尤其是在十字架上所忍受的}}==无法言表的痛苦==，使我确知主{{HC44|已经拯救我脱离了地狱的痛苦和折磨}}。',False)+'</p>','易错'))

@@ -69,7 +69,7 @@ def build():
     c.append(co('mnc','<p class="mn">'+rich('**王·仆·人·神；狮·牛·人·鹰**——太“应验”、可“立刻”、路“救恩”、约“信”。',False)+'</p>','口诀'))
     c.append(h3('west','重叠与独有：一图看比例'))
     c.append('<div class="hbar rv">'+''.join(f'<div><span>{G[k][2]} {G[k][0]}</span><div class="t"><span style="--v:{u/100:.2f};--c:{G[k][1]}"></span></div><b>独有约{u}%</b></div>' for k,u,s in WEST)+'</div>')
-    c.append('<p class="srcline">📐 比例为近似值：B. F. Westcott《福音书研究导论》（1860）对各卷“独有材料”的经典估计（马可约7%、马太约42%、路加约59%、约翰约92%），各家统计口径略有不同。</p>')
+    c.append('<p class="srcline">📐 比例为近似值（马可约7%、马太约42%、路加约59%、约翰约92%），各家统计口径略有不同。</p><!--PV-->“独有材料”比例：B. F. Westcott《福音书研究导论》（1860）的经典估计。<!--/PV-->')
     c.append(co('core','<p>'+rich('**符类福音**（太、可、路）＝“用同一眼光看”：大量共同材料、相近次序。**约翰**约九成是独有材料——==他不重复，而是加深==。',False)+'</p>'))
     # ---------------- horizontal
     c.append(h2('horiz','↔️','横向：同一事件，四卷怎样记'))

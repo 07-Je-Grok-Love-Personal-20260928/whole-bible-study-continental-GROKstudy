@@ -149,7 +149,7 @@ def liubox(b):
     return (f'<div class="box span2 liu"><h4 class="h" id="b-{i}-liu">📜 全景要义 · 刘道顺</h4>'
             f'<p class="lth"><mark class="hy">{qmark(L["t"],False)}</mark></p><div class="lst">{st}</div><ol class="lps">{ps}</ol>'
             f'{q}{co("xc","<p>"+AR(qmark(xx,False))+"</p>","见证基督")}{r}'
-            f'<p class="srcline lread">要义转述自 刘道顺《新旧约圣经全景》（{"经授权转载"}） · <a class="lrd" href="{liufile(b)}">📖 读本卷全景原文（逐字全文）→</a> · <a href="panorama.html">全景页 →</a></p></div>')
+            f'<p class="srcline lread"><!--PK:liu--><a class="lrd" href="{liufile(b)}">📖 读本卷全景原文 →</a> · <a href="panorama.html">全景页 →</a></p></div>')
 def liufile(b):
     """v12.1: 66 books -> 刘道顺全文阅读页 (ot02–ot23, [ot24 先知书序论], ot25–ot41; nt01–nt05, [nt06 书信序论], nt07–nt28)"""
     n=b['n']
@@ -191,7 +191,7 @@ def card(b):
 <div class="box">{H('key','🧠 核心三要点 · 记忆口诀')}{co('core','<ol>'+keys+'</ol>','核心三要点')}{co('mnc',mnp(b['mn']),'记忆口诀')}</div>
 <div class="box">{H('rel','🔗 相关书卷 · 跨卷连接')}{_XF.chips(i) or '<p class="srcline">（本数据集暂无）</p>'}<p class="srcline">全部 {len(_XF.XR)} 条精选连接与弧线图 → <a href="compare.html#xref">跨卷连接网络</a></p></div>
 </div>
-<details class="dx" style="margin-top:10px"><summary>📚 认信连接（三项联合信条原文，逐字引自 ccifellowship.org）{chips}</summary><div class="in">{confref(b['cf'])}</div></details>
+<details class="dx" style="margin-top:10px"><summary>📚 认信连接 · 三项联合信条原文{chips}</summary><div class="in">{confref(b['cf'])}</div></details>
 </template></div></article>'''
 def canon_grid(sel=None):
     out=[]

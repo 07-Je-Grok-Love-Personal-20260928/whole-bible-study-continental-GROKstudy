@@ -81,7 +81,7 @@ def build():
              +'<div>'+'<div class="hbar rv">'+''.join(f'<div><span>{a}</span><div class="t"><span style="--v:{n/4105:.3f};--c:{col}"></span></div><b>{n:,}</b></div>' for a,n,col in [('Nicole：引用',295,'var(--gold)'),('C. H. Toy：引用＋明确暗引',613,'var(--sky)'),('W. Dittmar',1640,'var(--vio)'),('E. Hühn：所有“令人想起”的经文',4105,'var(--rose)')])+'</div><p class="srcline">计数口径越宽，数字越大：从严格引用到一切暗引。</p></div></div>')
     c.append(co('core','<p>'+rich('Nicole 指出：新约**没有一次明确引用旧约次经**；在希伯来正典 22 卷（合并计）中只有六卷（士—得、歌、传、斯、拉—尼、代）未被明确引用。==新约作者把旧约当作神的话来引用==，从未质疑。',False)+'</p>','观察'))
     c.append(h4('nic-ref','🔗 来源'))
-    c.append(f'<p class="srcline">来源：Roger Nicole, “New Testament Use of the Old Testament,” in Carl F. H. Henry ed., <i>Revelation and the Bible</i> (Grand Rapids: Baker, 1958), pp. 137–151；网络版：<a href="{SRC_N}" target="_blank" rel="noopener">thirdmill.org</a>。</p>')
+    c.append(f'<!--PV-->引用统计来源：Roger Nicole, “New Testament Use of the Old Testament,” in Carl F. H. Henry ed., <i>Revelation and the Bible</i> (Grand Rapids: Baker, 1958), pp. 137–151；网络版：<a href="{SRC_N}" target="_blank" rel="noopener">thirdmill.org</a>。<!--/PV-->')
     # kings stats
     c.append(h2('kst','👑','诸王统计'))
     c.append(h3('k-num','数字速览'))

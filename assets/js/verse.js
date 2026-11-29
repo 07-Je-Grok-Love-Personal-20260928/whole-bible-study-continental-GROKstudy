@@ -17,7 +17,7 @@ function body(r,d){
   for(let c=r.c1;c<=r.c2;c++){const ch=(d.v||{})[c]||{};const a=c===r.c1?r.v1:1,b=c===r.c2?r.v2:(d.m||{})[c]||176;
     for(let v=a;v<=b;v++){tot++;if(n>=20)continue;const t=ch[v];if(t==null){if(!(d.m&&(d.m[c]||0)<v))miss++;continue}n++;
       o+='<span class="vpv"><sup>'+(r.c2!==r.c1?c+':':'')+v+'</sup>'+esc(t).replace(/\n/g,'<br>')+'</span>'}}
-  if(!n)return'<p class="vpx">本处经文未收录，请点下方链接在线阅读。</p>';
+  if(!n)return'<p class="vpx">和合本修订版此处没有这一节编号（版本分节不同或属抄本异文，见该译本脚注），请点下方链接读全章。</p>';
   if(tot>n)o+='<p class="vpx">… 共 '+tot+' 节，余下请读全章。</p>';
   return o}
 function ensure(){if(pop)return pop;pop=document.createElement('div');pop.id='vpop';pop.className='vpop';pop.setAttribute('role','dialog');pop.hidden=true;

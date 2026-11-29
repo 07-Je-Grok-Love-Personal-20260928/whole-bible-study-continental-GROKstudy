@@ -78,7 +78,7 @@ p{margin:.45em 0}
 .prog{position:fixed;top:var(--topv);left:0;height:3px;width:100%;z-index:61;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--rose),var(--vio),var(--sky),var(--emer));will-change:transform}
 /* layout */
 .wrap{display:flex;padding-top:var(--top);min-width:0}
-.toc{position:sticky;top:var(--topv);height:calc(100vh - var(--topv));width:var(--toc);flex:none;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--tocbg);transition:margin-left .3s var(--ease),transform .3s var(--ease);z-index:40;contain:layout paint}
+.toc{position:sticky;top:var(--topv);height:calc(100vh - var(--topv));width:var(--toc);flex:none;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--tocbg);transition:margin-left .3s var(--ease),transform .3s var(--ease);z-index:40;contain:layout}
 body.tochide .toc{margin-left:calc(-1 * var(--toc) - 2px)}
 .toch{display:flex;align-items:center;gap:6px;padding:10px 10px 6px}
 .toch b{font-size:13px;letter-spacing:.1em;color:var(--gold);flex:1}
@@ -797,7 +797,7 @@ html[data-theme=amber]{--cm-sea:#bfdcea;--cm-sea2:#9ec8e0;--cm-land:#fcf0d2;--cm
 html[data-theme=sakura]{--cm-sea:#c9dcf0;--cm-sea2:#a9c6e8;--cm-land:#fdf4e8;--cm-coast:#8a5a5a}
 html[data-theme=sepia]{--cm-sea:#c8d4cc;--cm-sea2:#a8bcb2;--cm-land:#f8efd9;--cm-coast:#6b5530}
 html[data-theme=contrast]{--cm-sea:#000;--cm-sea2:#3a3a3a;--cm-land:#fff6dc;--cm-coast:#000;--cm-ink:#000;--cm-halo:#fff;--cm-reg:.34}
-.mapx{margin:10px 0 14px;border-radius:18px;border:1px solid var(--line);background:var(--card2);padding:6px;contain:layout paint}
+.mapx{margin:10px 0 14px;border-radius:18px;border:1px solid var(--line);background:var(--card2);padding:6px;contain:layout}
 .mxt{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:2px 2px 6px}
 .mxt [role=tab]{font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer;transition:background .2s,color .2s}
 .mxt [role=tab][aria-selected=true]{background:linear-gradient(135deg,var(--gold),var(--rose));color:var(--on);font-weight:800;border-color:transparent;box-shadow:0 2px 10px rgba(0,0,0,.18)}
@@ -1445,7 +1445,7 @@ html.plain .vr{color:inherit}
 .vpop{position:fixed;z-index:9500;left:8px;top:80px;width:min(430px,calc(100vw - 16px));max-height:420px;display:flex;flex-direction:column;border-radius:16px;
  border:1px solid color-mix(in srgb,var(--rfc) 38%,var(--line2,rgba(255,255,255,.18)));background:color-mix(in srgb,var(--panel,#0d1430) 88%,transparent);
  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 18px 48px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.04) inset;
- color:var(--ink);font-size:15px;line-height:1.75;opacity:0;transform:translateY(4px) scale(.985);transition:opacity .16s ease,transform .18s cubic-bezier(.2,.8,.2,1);contain:layout paint}
+ color:var(--ink);font-size:15px;line-height:1.75;opacity:0;transform:translateY(4px) scale(.985);transition:opacity .16s ease,transform .18s cubic-bezier(.2,.8,.2,1);contain:layout}
 .vpop.in{opacity:1;transform:none}.vpop.up{transform-origin:bottom center}
 .vpop[hidden]{display:none}
 .vpop header{display:flex;align-items:center;gap:8px;padding:10px 10px 6px 14px;border-bottom:1px solid color-mix(in srgb,var(--rfc) 20%,transparent)}
@@ -1467,3 +1467,10 @@ html.plain .vr{color:inherit}
 .vpop.sheet header::before{content:"";position:absolute;left:50%;top:5px;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:color-mix(in srgb,var(--ink) 28%,transparent)}
 .vpop.sheet header{position:relative;padding-top:14px}
 @media (prefers-reduced-motion:reduce){.vpop{transition:none}}
+/* v13 provenance footer + tiny source links */
+.srcic{float:right;margin:0 0 4px 10px;font:600 11px/1.6 var(--sans);padding:0 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--vio) 40%,transparent);color:var(--vio);text-decoration:none;opacity:.85}
+.srcic:hover{opacity:1;background:color-mix(in srgb,var(--vio) 14%,transparent)}
+.srcft{margin-top:6px}.srcft>summary .tag{margin-left:6px}
+.srcl{display:grid;gap:8px}
+.srci{font-size:13.5px;line-height:1.75;color:var(--ink2,var(--ink));padding:8px 12px;border-radius:12px;border-left:3px solid color-mix(in srgb,var(--vio) 55%,transparent);background:color-mix(in srgb,var(--vio) 6%,transparent);overflow-wrap:anywhere}
+.srci .dx{margin:6px 0 0}
