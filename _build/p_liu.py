@@ -39,8 +39,7 @@ def build():
     I=LIU_INTRO
     c=[f'''<section class="hero reveal"><div class="chips"><span class="chip g">📜 新旧约全景</span><span class="chip">刘道顺 牧师</span><span class="chip">救赎史观点</span><span class="chip">66卷一卷一句</span></div>
 <h1>登高远望：<em>先见森林，再看树木</em></h1><p class="lead">{qmark(I["one"],False)}</p>
-<!--PV-->本页为 {SRC_LIU} 全书（序言、序论、66卷全景、先知书序论、书信序论、附录）的要义转述与可视化；引号内短语为原书用语。凡与三项联合信条需要校准之处，均以 🧭 标出。<!--/PV-->
-<p class="lcta"><a class="btn pri" href="liu.html">📖 阅读全书原文 · 76 篇</a><a class="btn" href="liu-ot00.html">🏔️ 从旧约序言读起</a><a class="btn" href="liu-nt00.html">🪨 从新约序言读起</a></p></section>''']
+<!--PV-->本页为 {SRC_LIU} 全书（序言、序论、66卷全景、先知书序论、书信序论、附录）的要义转述与可视化；引号内短语为原书用语。凡与三项联合信条需要校准之处，均以 🧭 标出。<!--/PV--><!--PV--><span class="lcta"><a class="btn pri" href="liu.html">📖 阅读全书原文 · 76 篇（经授权转载）</a><a class="btn" href="liu-ot00.html">🏔️ 从旧约序言读起</a><a class="btn" href="liu-nt00.html">🪨 从新约序言读起</a></span><!--/PV--></section>''']
     c.append(legend_box())
     c.append(h2('method','🔭','读经法：远观→微观'))
     c.append(h3('far','登高远望：从整体到部分'))
