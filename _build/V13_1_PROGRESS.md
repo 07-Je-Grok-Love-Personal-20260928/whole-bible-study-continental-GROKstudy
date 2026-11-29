@@ -5,3 +5,4 @@
 - [x] check_mm.py (every map × 5 modes ×2 rounds; waits finite animations); forms+index wk390 0 problems; books 66 fits 390x664 at 6 cols, liu76 at 7 cols
 - [ ] TODO: check_mm all profiles (crash-safe), fix prophets -14px verse-sheet shift (parent), rerun check_verse prophets wk390 + a360/c1440, other checkers, deploy
 - [x] 19:30 EARLY DEPLOY (commit b179cad): surge v13-1 OK; netlify site cdc0e2fd-b2dd-4277-8174-6bd88b7f3985 created+deployed. 24 maps. prophets cv wk390 rerun on staging: 0
+- [ ] 19:30 final checks running on repo build: check_mm 4 profiles (/tmp/v131_mm.log; wk390+a360 0), check.py 390/1440 103p 0 (/tmp/v131_chk.log), check_ix 390 (/tmp/v131_ix.log), check_layout 25 main pages wk390,a360 (/tmp/v131_cla.log) c1440,wk375 (/tmp/v131_clb.log), then check_overlap c390/1440+wk390, check_verse prophets wk390 + a360,c1440 all. shots in /workspace/wb/shots/v13_1 (regen acts after title fix). NEXT: perf, merge main, tag, release, redeploy
