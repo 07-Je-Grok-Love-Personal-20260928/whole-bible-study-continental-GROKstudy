@@ -25,7 +25,7 @@ def creedmatrix():
     ('复活·永生','AP|我相信身体复活','NI|我们盼望从死里复活，以及完全被更新的世界的到来','AT|行善者必得永生，作恶者必入永火')]
     cell=lambda x:'<span class="srcline">—（未单列）</span>' if not x else rich('{{'+x+'}}',False)
     n=sum(1 for r in R for x in r[1:] if x)
-    return table(['教义','🌱 使徒信经','🔥 尼西亚信经','🔺 亚他那修信经'],[[f'<b class="k">{a}</b>',cell(p),cell(q),cell(r)] for a,p,q,r in R],'cmp')+f'<p class="srcline">共 {n} 处逐字短语，构建时自动核对必须是 ccifellowship.org 原文子串。读法：横向看同一教义在三份信经中“分辨率”的提升。</p>'
+    return table(['教义','🌱 使徒信经','🔥 尼西亚信经','🔺 亚他那修信经'],[[f'<b class="k">{a}</b>',cell(p),cell(q),cell(r)] for a,p,q,r in R],'cmp')+f'<p class="srcline">读法：横向看同一教义在三份信经中“分辨率”的提升。</p><!--PV-->信经对照表共 {n} 处逐字短语，构建时自动核对必须是 ccifellowship.org 原文子串。<!--/PV-->'
 VC={'good':'kg','evil':'ke','mix':'km'}
 def kcheat():
     def chip(k,i): return f'<span class="kc {VC[k[5]]}" title="{E(k[9])}"><i>{i}</i>{E(k[0])}<small>{k[2]}{"–"+str(k[3]) if k[3]!=k[2] else ""}</small></span>'

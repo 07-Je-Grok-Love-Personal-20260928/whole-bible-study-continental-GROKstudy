@@ -133,7 +133,11 @@ def wrap(h):
             if skip or not re.search(r'\d',part): out.append(part); continue
             ctx=next((x[2] for x in reversed(stack) if x[2]),None)
             out.append(wrap_text(part,ctx))
-    return h[:s]+''.join(out)+h[e:]
+    r=h[:s]+''.join(out)+h[e:]
+    if 'class="vr"' not in r[s:]:
+        r=re.sub(r'<div class="srci" data-vnote>.*?</div>','',r,count=1,flags=re.S)
+        r=re.sub(r'(<details class="dx srcft">.*?<span class="tag">)(\d+)( 条)',lambda m:m.group(1)+str(int(m.group(2))-1)+m.group(3),r,count=1,flags=re.S)
+    return r
 def code_of(name):
     name=re.sub(r'^\d+．','',name)
     for n in sorted(FULLN,key=len,reverse=True):
