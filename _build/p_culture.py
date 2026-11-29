@@ -1,6 +1,6 @@
 """v9: 文化与生活 — calendar & feasts, tabernacle/temple, sects, Roman rule, weights/money/measures,
 houses/agriculture/marriage, empires × Israel timeline. Core points only; charts are build-time SVG."""
-import math
+import math,os
 from lib import *
 from v6lib import hero,stats,donut
 from genre import R,htable,flowsteps,kbox,mnem,rtable,grid,card,spans
@@ -114,5 +114,9 @@ def build():
           ('族长',-2091,-1876,'#ffd27a','亚伯拉罕—雅各'),('在埃及',-1876,-1446,'#ffb34d','430年（出12:40）'),('旷野·得地·士师',-1446,-1050,'#3ee0a1','约书亚、士师'),('联合王国',-1050,-931,'#ffcb5c','扫罗·大卫·所罗门'),('北国以色列',-931,-722,'#ff6fa5','19王'),('南国犹大',-931,-586,'#4f8bff','20王'),('被掳与归回',-605,-430,'#9aa3c7','但以理、以斯拉、尼希米'),('两约之间',-430,-5,'#8e7bff','“沉默的400年”'),('基督与使徒',-5,96,'#ff6b6b','福音与教会')]
     c.append(spans(rows,-2100,140,[-2000,-1500,-1000,-500,0],'上7行＝周边帝国；下9行＝以色列（保守派年代，约数）。',bands=[('族长',-2091,-1876,'#ffd27a'),('王国',-1050,-586,'#4f8bff'),('新约',-5,96,'#ff6b6b')],rowh=26,lw=170))
     c.append(co('core','<p>'+R('读先知书与历史书时，先问“**此时谁是霸主**”：亚述（以赛亚、约拿、那鸿）、巴比伦（耶利米、哈巴谷、但以理）、波斯（以斯拉、尼希米、以斯帖、哈该、撒迦利亚）。==列国兴衰都在神的护理之下==（但2:21），为要预备“日期满足”时弥赛亚的来临。')+'</p>','读经用法'))
-    c.append(note('🧩 资料说明','<p>度量衡为学界常用近似值（肘按45厘米计）；货币换算以新约时代为准。年代采用保守派（Thiele 式）框架，个别年份有±1–2年差异。会幕平面按出埃及记尺寸示意。</p>'))
+    c.append(h2('transmit','📜','圣经的传承：从原文到和合本修订版'))
+    c.append('<p class="lead2">神默示的是<b class="k">原文</b>；神护理的是<b class="k">传承</b>；教会认信：今天手中忠实翻译的圣经<b class="k">就是神的话</b>（比利时信条第3–7条）。</p>')
+    c.append(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','trans.html'),encoding='utf-8').read())
+    c.append(co('core','<p>'+R('**为什么要知道传承？** ① 抄本越多、越早，原文越可确定——新约希腊文抄本逾 5800 份，远超任何古典文献；② 死海古卷显示旧约在千年传抄中==实质无改==；③ 译本是原文的仆人：难解处回到原文、对照多种译本（威斯敏斯特信条 1.8）。')+'</p>'))
+    c.append('<!--PV-->🧩 资料说明：度量衡为学界常用近似值（肘按45厘米计）；货币换算以新约时代为准。年代采用保守派（Thiele 式）框架，个别年份有±1–2年差异。会幕平面按出埃及记尺寸示意。抄本年代与数量为学界通行约数。<!--/PV-->')
     return page('culture.html','文化与生活',''.join(c))

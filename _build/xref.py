@@ -41,7 +41,7 @@ def section():
     c.append('<div class="xfil" role="group" aria-label="连接类型"><button class="on" data-xk="all">全部</button>'+''.join(f'<button data-xk="{k}" style="--c:{v[1]}">{v[2]} {v[0]} <small>{cnt[k]}</small></button>' for k,v in KIND.items())+'</div>')
     c.append(arcs())
     c.append(f'<div class="xinfo" id="xinfo" aria-live="polite"><b>👆 点击或聚焦任一书卷</b>，只显示它的连接并列出出处。弧越高＝两卷在正典中相距越远；圆点越大＝连接越多。</div>')
-    c.append(co('info','<p>'+rich(f'**数据说明（诚实标注）**：这是本站==编辑精选的 {len(XR)} 条代表性连接==，不是穷尽统计。“新约引用旧约”只收明确引文（多据新约经文自己的引用语如“经上记着说”），“预表”“主题呼应”属解经判断。学者估计新约直接引用旧约约 250–350 处（视引文标准而定），暗引更多。',False)+'</p>','数据来源'))
+    c.append('<!--PV-->跨卷连接 · 数据说明：'+rich(f'这是本站==编辑精选的 {len(XR)} 条代表性连接==，不是穷尽统计。“新约引用旧约”只收明确引文（多据新约经文自己的引用语如“经上记着说”），“预表”“主题呼应”属解经判断。学者估计新约直接引用旧约约 250–350 处（视引文标准而定），暗引更多。',False)+'<!--/PV-->')
     deg=collections.Counter(x for t in XR for x in t[:2])
     c.append(h3('xref-top','谁被连得最多？'))
     c.append(hbar([(f'{BN[b]}',v,CATS[BOOKS[BI[b]]['cat']][1]) for b,v in deg.most_common(12)],' 条','按本数据集统计。诗篇、以赛亚、创世记是新约最常引用的三卷旧约书——与学界的引文统计方向一致。'))
