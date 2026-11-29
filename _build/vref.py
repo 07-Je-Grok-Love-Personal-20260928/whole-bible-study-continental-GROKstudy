@@ -38,7 +38,7 @@ RX=re.compile(
  rf'(?P<A>(?P<ab>{BN})\s?(?P<ac>{N}){COL}(?P<av>{N})(?:\s?{D}\s?(?P<ae>{N})(?:{COL}(?P<aev>{N}))?)?)'
  rf'|(?P<B>(?P<bb>{BN})\s?第?\s?(?P<bc>{N})(?:\s?{D}\s?(?P<bce>{N}))?\s?[章篇](?:\s?第?\s?(?P<bv>{N})(?:\s?{D}\s?(?P<bve>{N}))?\s?节)?)'
  rf'|(?P<C>第\s?(?P<cc>{N})\s?章(?:\s?第?\s?(?P<cv>{N})(?:\s?{D}\s?(?P<cve>{N}))?\s?节)?)'
- rf'|(?P<P>(?<=[（(])(?P<pc>{N}){COL}(?P<pv>{N})(?:\s?{D}\s?(?P<pe>{N})(?:{COL}(?P<pev>{N}))?)?(?=[）)；;，,、\s]))'
+ rf'|(?P<P>(?<![\d:：.A-Za-z/\-–—~～])(?P<pc>{N}){COL}(?P<pv>{N})(?:\s?{D}\s?(?P<pe>{N})(?:{COL}(?P<pev>{N}))?)?(?![\d:：%]))'
 )
 CONT=re.compile(rf'(?P<sep>\s?[；;]\s?|\s?[，,、]\s?)(?:(?P<b>{BN})\s?)?(?P<c>{N}){COL}(?P<v>{N})(?:\s?{D}\s?(?P<e>{N})(?:{COL}(?P<ev>{N}))?)?(?![\d:：])')
 VLIST=re.compile(rf'(?P<sep>[，,、])(?P<v>{N})(?:\s?{D}\s?(?P<e>{N}))?(?![\d:：章节篇年月日岁个人次条问%])')
@@ -57,7 +57,8 @@ def _rng(code,c,v,e,ev):
     else: c2,v2=c,v
     if not ok(code,c,v) or not ok(code,c2,v2) or (c2,v2)<(c,v): return None
     return c,v,c2,v2
-def wrap_text(t,ctx):
+BCH=set(''.join(NAME))
+def wrap_text(t,ctx,prev=''):
     """t: raw text segment (may contain entities); ctx: default book code or None"""
     out=[];i=0;last=None
     for m in RX.finditer(t):
@@ -83,6 +84,8 @@ def wrap_text(t,ctx):
                 if ok(ctx,c1,v1) and ok(ctx,c1,v2) and v2>=v1: seg=(ctx,c1,v1,c1,v2)
             elif ok(ctx,c1): seg=(ctx,c1,0,c1,0)
         elif g['P'] and ctx:
+            pc=t[m.start()-1] if m.start()>0 else prev
+            if pc in BCH or pc in '-–—~～': continue
             r=_rng(ctx,g['pc'],g['pv'],g['pe'],g['pev'])
             if r: seg=(ctx,)+r
         if not seg: continue
@@ -111,7 +114,7 @@ SKIPC=re.compile(r'class="[^"]*\b(mersvg|mer|map|quiz|vv|toc|crumb|pnx|fab|tpane
 def wrap(h):
     s=h.find('<main'); e=h.rfind('</main>')
     if s<0: return h
-    body=h[s:e]; out=[]; stack=[]; skip=0
+    body=h[s:e]; out=[]; stack=[]; skip=0; lastc=''
     for part in TAGRE.split(body):
         if not part: continue
         if part.startswith('<'):
@@ -132,7 +135,10 @@ def wrap(h):
         else:
             if skip or not re.search(r'\d',part): out.append(part); continue
             ctx=next((x[2] for x in reversed(stack) if x[2]),None)
-            out.append(wrap_text(part,ctx))
+            out.append(wrap_text(part,ctx,lastc))
+        if not part.startswith('<'):
+            tt=re.sub(r'\s+$','',part)
+            if tt: lastc=tt[-1]
     r=h[:s]+''.join(out)+h[e:]
     if 'class="vr"' not in r[s:]:
         r=re.sub(r'<div class="srci" data-vnote>.*?</div>','',r,count=1,flags=re.S)
