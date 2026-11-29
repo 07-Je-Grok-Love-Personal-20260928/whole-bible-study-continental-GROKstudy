@@ -1,4 +1,4 @@
-/* v13 verse popovers — tap a scripture ref (.vr[data-r]) to show 和合本修订版 (RCUV 2010) text; tap again / outside / Esc / × closes.
+/* v13 verse popovers — tap a scripture ref (.bvr[data-r]) to show 和合本修订版 (RCUV 2010) text; tap again / outside / Esc / × closes.
    Data: assets/data/rcuv/<BOOK>.json, lazy-loaded per book on first tap. */
 (function(){'use strict';
 const BN={GEN:'创世记',EXO:'出埃及记',LEV:'利未记',NUM:'民数记',DEU:'申命记',JOS:'约书亚记',JDG:'士师记',RUT:'路得记','1SA':'撒母耳记上','2SA':'撒母耳记下','1KI':'列王纪上','2KI':'列王纪下','1CH':'历代志上','2CH':'历代志下',EZR:'以斯拉记',NEH:'尼希米记',EST:'以斯帖记',JOB:'约伯记',PSA:'诗篇',PRO:'箴言',ECC:'传道书',SNG:'雅歌',ISA:'以赛亚书',JER:'耶利米书',LAM:'耶利米哀歌',EZK:'以西结书',DAN:'但以理书',HOS:'何西阿书',JOL:'约珥书',AMO:'阿摩司书',OBA:'俄巴底亚书',JON:'约拿书',MIC:'弥迦书',NAM:'那鸿书',HAB:'哈巴谷书',ZEP:'西番雅书',HAG:'哈该书',ZEC:'撒迦利亚书',MAL:'玛拉基书',MAT:'马太福音',MRK:'马可福音',LUK:'路加福音',JHN:'约翰福音',ACT:'使徒行传',ROM:'罗马书','1CO':'哥林多前书','2CO':'哥林多后书',GAL:'加拉太书',EPH:'以弗所书',PHP:'腓立比书',COL:'歌罗西书','1TH':'帖撒罗尼迦前书','2TH':'帖撒罗尼迦后书','1TI':'提摩太前书','2TI':'提摩太后书',TIT:'提多书',PHM:'腓利门书',HEB:'希伯来书',JAS:'雅各书','1PE':'彼得前书','2PE':'彼得后书','1JN':'约翰一书','2JN':'约翰二书','3JN':'约翰三书',JUD:'犹大书',REV:'启示录'};
@@ -47,13 +47,13 @@ async function open(el){const r=parse(el.dataset.r||'');if(!r)return;const p=ens
   const d=await load(r.b);if(cur!==el)return;bd.innerHTML=body(r,d);bd.scrollTop=0;place()}
 function close(focus){if(!pop||pop.hidden)return;pop.classList.remove('in');pop.hidden=true;if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false');if(focus)cur.focus({preventScroll:true})}cur=null}
 function act(el,e){e.preventDefault();e.stopPropagation();if(el===cur){close();return}el._px=e.clientX!=null&&e.detail?e.clientX:null;el._py=e.clientY;open(el)}
-document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.vr[data-r]');if(el){act(el,e);return}if(pop&&!pop.hidden&&!pop.contains(e.target))close()},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){close(true);return}const el=e.target.closest&&e.target.closest('.vr[data-r]');if(el&&(e.key==='Enter'||e.key===' ')){act(el,e)}});
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.bvr[data-r]');if(el){act(el,e);return}if(pop&&!pop.hidden&&!pop.contains(e.target))close()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){close(true);return}const el=e.target.closest&&e.target.closest('.bvr[data-r]');if(el&&(e.key==='Enter'||e.key===' ')){act(el,e)}});
 addEventListener('scroll',()=>{if(!cur||raf)return;raf=requestAnimationFrame(()=>{raf=0;place()})},{passive:true});
 addEventListener('resize',()=>{if(cur)place()},{passive:true});
 /* tabindex/role are added here (not in the HTML) to keep pages small; hydrated book cards are armed via MutationObserver */
 const ric=window.requestIdleCallback||(f=>setTimeout(f,60));let armQ=false;
-function arm(){armQ=false;const l=document.querySelectorAll('.vr:not([tabindex])');for(let i=0;i<l.length;i++){l[i].tabIndex=0;l[i].setAttribute('role','button')}}
+function arm(){armQ=false;const l=document.querySelectorAll('.bvr:not([tabindex])');for(let i=0;i<l.length;i++){l[i].tabIndex=0;l[i].setAttribute('role','button')}}
 function qarm(){if(!armQ){armQ=true;ric(arm,{timeout:600})}}
 qarm();try{new MutationObserver(ms=>{for(const m of ms){if(m.addedNodes.length){qarm();break}}}).observe(document.getElementById('main')||document.body,{childList:true,subtree:true})}catch(e){}
 window.__verse={open:el=>open(el),close:()=>close(),get cur(){return cur}};

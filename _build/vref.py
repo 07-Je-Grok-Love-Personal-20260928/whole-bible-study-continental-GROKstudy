@@ -1,5 +1,5 @@
 """v13: scripture reference parser + wrapper (verse popovers, RCUV 和合本修订版).
-wrap(html) wraps every recognised ref in <span class="vr" data-r="BOOK.c.v-c.v"> without changing text."""
+wrap(html) wraps every recognised ref in <span class="bvr" data-r="BOOK.c.v-c.v"> without changing text."""
 import re,os,json,html as _h
 HERE=os.path.dirname(os.path.abspath(__file__))
 B=[('GEN','创','创世记',''),('EXO','出','出埃及记',''),('LEV','利','利未记',''),('NUM','民','民数记',''),('DEU','申','申命记',''),
@@ -49,7 +49,7 @@ REFS=set()   # (code,c1,v1,c2,v2)
 def _key(code,c1,v1,c2,v2): return f'{code}.{c1}.{v1}'+(f'-{c2}.{v2}' if (c2,v2)!=(c1,v1) else '')
 def _span(txt,code,c1,v1,c2,v2):
     REFS.add((code,c1,v1,c2,v2)); STATS['refs']+=1
-    return f'<span class="vr" data-r="{_key(code,c1,v1,c2,v2)}">{txt}</span>'
+    return f'<span class="bvr" data-r="{_key(code,c1,v1,c2,v2)}">{txt}</span>'
 def _rng(code,c,v,e,ev):
     c=int(c); v=int(v)
     if ev: c2=int(e); v2=int(ev)
@@ -110,7 +110,7 @@ def wrap_text(t,ctx,prev=''):
 TAGRE=re.compile(r'(<!--.*?-->|<[^>]+>)',re.S)
 VOID={'br','img','input','meta','link','hr','wbr','source','col','area'}
 SKIPT={'a','svg','script','style','textarea','button','code','pre','title','sup','select','option','label','input','head','nav','aside','header','footer'}
-SKIPC=re.compile(r'class="[^"]*\b(mersvg|mer|map|quiz|vv|toc|crumb|pnx|fab|tpanel|chips|navtab|vr|leg|legend-em)\b')
+SKIPC=re.compile(r'class="[^"]*\b(mersvg|mer|map|quiz|vv|toc|crumb|pnx|fab|tpanel|chips|navtab|bvr|leg|legend-em)\b')
 def wrap(h):
     s=h.find('<main'); e=h.rfind('</main>')
     if s<0: return h
@@ -140,7 +140,7 @@ def wrap(h):
             tt=re.sub(r'\s+$','',part)
             if tt: lastc=tt[-1]
     r=h[:s]+''.join(out)+h[e:]
-    if 'class="vr"' not in r[s:]:
+    if 'class="bvr"' not in r[s:]:
         r=re.sub(r'<div class="srci" data-vnote>.*?</div>','',r,count=1,flags=re.S)
         r=re.sub(r'(<details class="dx srcft">.*?<span class="tag">)(\d+)( 条)',lambda m:m.group(1)+str(int(m.group(2))-1)+m.group(3),r,count=1,flags=re.S)
     return r

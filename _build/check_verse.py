@@ -10,7 +10,7 @@ SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF='index.html,forms.html,harmony.html,liu-ot02.html,liu-nt10.html,panorama.html,creeds.html,culture.html,kings-chronicles.html,compare.html,gospels.html,epistles.html,timeline.html,acts.html'
 pages=(sys.argv[1] if len(sys.argv)>1 and sys.argv[1]!='all' else DEF).split(',') if not (len(sys.argv)>1 and sys.argv[1]=='all') else [f for f in sorted(os.listdir(SITE)) if f.endswith('.html') and f not in('nt.html','ot.html')]
 N=int(os.environ.get('N','14'))
-PICK=r"""async n=>{const a=[...document.querySelectorAll('.vr')];const vw=document.documentElement.clientWidth;const cand=[];
+PICK=r"""async n=>{const a=[...document.querySelectorAll('.bvr')];const vw=document.documentElement.clientWidth;const cand=[];
  for(const e of a){const r=e.getClientRects();if(!r.length)continue;cand.push(e)}
  // spread: edges, tables, cards, plus evenly spaced
  const pick=new Set();const add=e=>{if(e&&pick.size<n)pick.add(e)};
@@ -54,7 +54,7 @@ def run():
                         pt=page.evaluate(GO,[i,where])
                         if not isinstance(pt,list): continue
                         sh0=page.evaluate("id=>{const e=document.querySelector('[data-vt=\"'+id+'\"]');return e.getBoundingClientRect().top+scrollY}",i)
-                        tgt=page.evaluate("([x,y])=>{const t=document.elementFromPoint(x,y);return t?t.tagName+'.'+t.className+'|'+(t.closest('.vr')?1:0):'null'}",pt)
+                        tgt=page.evaluate("([x,y])=>{const t=document.elementFromPoint(x,y);return t?t.tagName+'.'+t.className+'|'+(t.closest('.bvr')?1:0):'null'}",pt)
                         page.mouse.click(pt[0],pt[1]);page.wait_for_timeout(450)
                         s=page.evaluate(ST,i);tot+=1;tag=f'{pf} {pg} {i}@{where}'
                         if s.get('err') or s['hidden']: bad.append((tag,'not-open',tgt,s));continue
@@ -73,7 +73,7 @@ def run():
                             if not page.evaluate("document.getElementById('vpop').hidden"):
                                 page.keyboard.press('Escape')
                     # keyboard: focus first vr, Enter opens, Esc closes
-                    ok=page.evaluate("()=>{const e=[...document.querySelectorAll('.vr')].find(x=>x.getClientRects().length);if(!e)return null;scrollTo({top:scrollY+e.getBoundingClientRect().top-innerHeight/2,behavior:'instant'});e.focus({preventScroll:true});return true}")
+                    ok=page.evaluate("()=>{const e=[...document.querySelectorAll('.bvr')].find(x=>x.getClientRects().length);if(!e)return null;scrollTo({top:scrollY+e.getBoundingClientRect().top-innerHeight/2,behavior:'instant'});e.focus({preventScroll:true});return true}")
                     if ok:
                         page.wait_for_timeout(200);page.keyboard.press('Enter');page.wait_for_timeout(400);o=page.evaluate("!document.getElementById('vpop').hidden");page.keyboard.press('Escape');page.wait_for_timeout(200)
                         c=page.evaluate("document.getElementById('vpop').hidden&&document.activeElement.classList.contains('vr')");tot+=1
