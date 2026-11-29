@@ -6,3 +6,4 @@
 - [x] 16:10 RCUV fetched 815 chapters (raw cached /workspace/wb/src/rcuv/raw); vdata.py -> assets/data/rcuv/*.json 65 books 929KB; 7844/7849 verses (5 = RCUV no such verse number)
 - [x] provenance: lib.provsec() collects <!--PV-->..<!--/PV--> blocks + <!--PK:cci|liu|cuv--> keys -> h2#srcnote 📚 出处与说明 + details.srcft at page bottom; conf src lines -> float 原文 ↗ chip (.srcic)
 - [x] verse.js popover tested chromium 1440 OK (toggle close works)
+- [x] 16:30 EARLY DEPLOY stage13 (commit 6229901): surge OK; netlify site 6fc49753-10d9-497a-81da-0302ea888730 created + deployed
