@@ -25,7 +25,7 @@ GO=r"""async ([id,where])=>{const e=document.querySelector('[data-vt="'+id+'"]')
  scrollTo({top:Math.max(0,y),behavior:'instant'});let last=-1;for(let i=0;i<12;i++){await new Promise(r=>setTimeout(r,120));const q=e.getBoundingClientRect().top;if(Math.abs(q-last)<0.5)break;last=q;const d=q-r0.top;}
  const r=e.getClientRects()[0];if(!r)return 'norect';const t=document.elementFromPoint(r.left+Math.min(r.width/2,6),r.top+r.height/2);
  if(!(t&&(t===e||e.contains(t))))return 'covered:'+(t?t.tagName+'.'+t.className:'null');return [r.left+Math.min(r.width/2,6),r.top+r.height/2]}"""
-ST=r"""(id)=>{const e=document.querySelector('[data-vt="'+id+'"]');const p=document.getElementById('vpop');if(!p)return {err:'nopop'};
+ST=r"""async (id)=>{const e=document.querySelector('[data-vt="'+id+'"]');const p=document.getElementById('vpop');if(!p)return {err:'nopop'};await Promise.all(p.getAnimations().map(a=>a.finished.catch(()=>0)));
  const vw=document.documentElement.clientWidth,vh=innerHeight;const r=p.getBoundingClientRect();const er=e.getBoundingClientRect();
  const ov=!(er.right<=r.left+1||er.left>=r.right-1||er.bottom<=r.top+1||er.top>=r.bottom-1);
  const bd=p.querySelector('.vpbd');const tx=bd.textContent.trim();
@@ -46,8 +46,8 @@ def run():
                 page=ctx.new_page();errs=[];page.on('pageerror',lambda e:errs.append(str(e)[:120]));page.set_default_timeout(20000)
                 try:
                     page.goto('http://127.0.0.1:8765/'+pg,wait_until='load');page.wait_for_timeout(700)
-                    for fr in (0.12,0.3,0.5,0.7,0.9,0.05):
-                        page.evaluate("f=>scrollTo({top:(document.documentElement.scrollHeight-innerHeight)*f,behavior:'instant'})",fr);page.wait_for_timeout(260)
+                    # walk the whole page once so content-visibility:auto sections remember their real size (WebKit has no scroll anchoring)
+                    page.evaluate("async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=innerHeight*1.2){scrollTo({top:y,behavior:'instant'});await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,25)))}scrollTo({top:0,behavior:'instant'})}");page.wait_for_timeout(300)
                     ids,nall=page.evaluate(PICK,N)
                     for k,i in enumerate(ids):
                         where=['mid','top','bot'][k%3]
@@ -59,7 +59,7 @@ def run():
                         s=page.evaluate(ST,i);tot+=1;tag=f'{pf} {pg} {i}@{where}'
                         if s.get('err') or s['hidden']: bad.append((tag,'not-open',tgt,s));continue
                         if s['loading']: page.wait_for_timeout(800);s=page.evaluate(ST,i)
-                        for k2,cond in [('offscreen',s['off']),('covers-ref',s['ov']),('empty',len(s['txt'])<2),('loading',s['loading']),('hdr-overflow',s['hs']),('body-x-overflow',s['bodyOv']),('layout-shift',abs(s['sh']-sh0)>2),('aria',s['exp']!='true')]:
+                        for k2,cond in [('offscreen',s['off']),('covers-ref',s['ov']),('empty',len(s['txt'])<2),('loading',s['loading']),('hdr-overflow',s['hs']),('body-x-overflow',s['bodyOv']),('layout-shift %.0f'%(s['sh']-sh0),abs(s['sh']-sh0)>2),('aria',s['exp']!='true')]:
                             if cond: bad.append((tag,k2,s))
                         # toggle close: click same ref again (re-locate: sheet may have scrolled)
                         pt2=page.evaluate("id=>{const e=document.querySelector('[data-vt=\"'+id+'\"]');const r=e.getClientRects()[0];return r?[r.left+Math.min(r.width/2,6),r.top+r.height/2]:null}",i)
@@ -76,7 +76,7 @@ def run():
                     ok=page.evaluate("()=>{const e=[...document.querySelectorAll('.bvr')].find(x=>x.getClientRects().length);if(!e)return null;scrollTo({top:scrollY+e.getBoundingClientRect().top-innerHeight/2,behavior:'instant'});e.focus({preventScroll:true});return true}")
                     if ok:
                         page.wait_for_timeout(200);page.keyboard.press('Enter');page.wait_for_timeout(400);o=page.evaluate("!document.getElementById('vpop').hidden");page.keyboard.press('Escape');page.wait_for_timeout(200)
-                        c=page.evaluate("document.getElementById('vpop').hidden&&document.activeElement.classList.contains('vr')");tot+=1
+                        c=page.evaluate("document.getElementById('vpop').hidden&&document.activeElement.classList.contains('bvr')");tot+=1
                         if not(o and c): bad.append((f'{pf} {pg}','keyboard',[o,c]))
                     if errs: bad.append((f'{pf} {pg}','pageerror',errs))
                     print(pf,pg,'refs',nall,'tested',len(ids),'bad so far',len(bad),flush=True)

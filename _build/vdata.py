@@ -23,6 +23,7 @@ def clean(t,depth=0):
     t=re.sub(r'<[^>]+>',lambda m:m.group(0) if m.group(0).startswith('<br') else '',t)
     t=re.sub(r'\(v\s*\d+\s*\(v\s*\*','',t)
     t,depth=notes(t,depth)
+    t=re.sub(r'[(（]#[^)）]*[)）]','',t)  # parallel-passage markers (#太3:1-12|)
     t=re.sub(r'<br\s*/?>','\n',t); t=re.sub(r'<[^>]+>','',t)
     t=re.sub(r'[ \t\u3000]+','',t); t=re.sub(r'\n+','\n',t).strip()
     return t.translate(T2S),[re.sub(r'<[^>]+>','',h).strip().translate(T2S) for h in hs],depth
