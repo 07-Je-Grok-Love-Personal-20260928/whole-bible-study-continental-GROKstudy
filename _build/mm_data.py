@@ -185,7 +185,7 @@ def m_act(fn):
         c,v=r.split('.'); g=0 if k<7 else 1 if k<12 else 2
         it.append(dict(e=e,n=k+1,s=s,f=f'徒{k+1}章 · {s} · 钥节 {c}:{v}',k=KW[k],g=g,r=f'ACT.{c}.{v}'))
     st=[('彼得 · 向犹太人','1–12章','#ffcb5c',list(range(12))),('保罗旅程①②③','13–21章','#5cc8ff',list(range(12,21))),('保罗受审 · 到罗马','22–28章','#b78cff',list(range(21,28)))]
-    return build('act28','28 章 · 使徒行传',G,it,['一屏图块','完整标题','徒1:8 三圈','彼得→保罗','钥词谱'],st,'点图块看本章钥节（和合本修订版）',cols=6,ico='🕊️',fn=fn)
+    return build('act28','28 章 · 使徒行传',G,it,['一屏图块','完整标题','1:8 三圈','彼得→保罗','钥词谱'],st,'点图块看本章钥节（和合本修订版）',cols=6,ico='🕊️',fn=fn)
 # ---------- judges 12
 @reg('history.html',('after','h-jdg'),'jdg12','十二士师')
 def m_jdg(fn):
