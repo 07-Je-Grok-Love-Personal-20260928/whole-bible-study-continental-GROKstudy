@@ -134,7 +134,7 @@ h3.h{font-size:clamp(17px,1.85vw,21px);margin:22px 0 8px;color:var(--h3c);font-f
 h4.h{font-size:15.5px;margin:14px 0 6px;color:var(--sky);display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 .sn{font-family:var(--sans);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;flex:none}
 h3.h .sn{color:var(--rose)}h4.h .sn{color:var(--sky);font-size:.9em}
-section.blk{content-visibility:auto;contain-intrinsic-size:auto 900px}
+section.blk{content-visibility:auto;contain-intrinsic-size:auto 900px;display:flow-root}
 /* cards & grids (no backdrop-filter) */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(12px,1.4vw,18px);box-shadow:var(--sh);min-width:0}
 .card+.card{margin-top:12px}
