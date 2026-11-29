@@ -1476,7 +1476,7 @@ html.plain .vr{color:inherit}
 .srci .dx{margin:6px 0 0}
 /* v13 transmission flow + language bar */
 .lead2{font-size:16.5px;line-height:1.85;margin:6px 0 12px}
-.trans{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px;counter-reset:tr;position:relative}
+.trans{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:tr;position:relative}
 .trans li{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:10px;row-gap:2px;padding:12px 12px 12px 12px;border-radius:14px;
  border:1px solid color-mix(in srgb,var(--c) 42%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 15%,transparent),color-mix(in srgb,var(--c) 4%,transparent));min-width:0}
 .trans li{counter-increment:tr}.trans li::after{content:counter(tr);position:absolute;right:8px;top:8px;font:700 11px/18px var(--sans);width:18px;height:18px;text-align:center;border-radius:50%;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);opacity:.85}
@@ -1486,6 +1486,7 @@ html.plain .vr{color:inherit}
 .trans .trt{font-size:15px;line-height:1.4}
 .trans .trd{font-size:13px;line-height:1.6;color:var(--ink2,var(--ink));grid-column:2}
 .trans.run li{animation:trin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 90ms)}
+@media (min-width:1560px){.trans{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @keyframes trin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .trans li:last-child{box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 50%,transparent),0 0 22px color-mix(in srgb,var(--c) 30%,transparent)}
 @media (max-width:560px){.trans{grid-template-columns:1fr;gap:10px;padding-left:16px}.trans::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:2px;border-radius:2px;background:linear-gradient(#ffcb5c,#4fc3ff,#ff6b6b,#3dffb0)}
