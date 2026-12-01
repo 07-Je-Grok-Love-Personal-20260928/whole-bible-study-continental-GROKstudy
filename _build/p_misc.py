@@ -111,11 +111,12 @@ def sources():
     c.append(table(['文献','本站处理','用在'],[['刘道顺 牧师著《新旧约圣经全景》（房角石；用户附件 PDF，339 页；旧约序言 1995 年）','全书逐章（序言·序论·66卷·先知书序论·书信序论·附录救赎史讲道法）要义转述与可视化；另经授权逐字转载全书 76 篇（构建时与原书 PDF 逐字核对）；与三项联合信条需校准处以 🧭 标出','<a href="panorama.html">新旧约全景页</a>；<a href="liu.html">全景·原文全书</a>；66 卷卡片「📜 全景要义」']]))
     R=[('https://ccifellowship.org','中国改革宗教会（CCI）','信经、信条、海德堡讲道（52主日）、经文证道、疑难解答'),('https://www.ccreformed.org','洛杉矶改革宗·恩约教会','中文改革宗讲道与教导'),('https://www.reformedbeginner.net','改革宗初学者','入门文章与信条导读'),('https://canrc.org','Canadian Reformed Churches','欧陆改革宗（荷兰解放派传统），Book of Praise'),('https://www.urcna.org','United Reformed Churches in North America','三项联合信条'),('https://heritagereformed.com','Heritage Reformed Congregations','荷兰第二次改教（Nadere Reformatie）传统'),('https://www.prca.org','Protestant Reformed Churches in America','三项联合信条；圣约论述'),('https://opc.org','Orthodox Presbyterian Church','威斯敏斯特信仰准则（opc.org/wcf.html 等）'),('https://canadianreformedseminary.ca','Canadian Reformed Theological Seminary','欧陆改革宗神学教育'),('https://crts.edu','CRTS','神学院资源'),('https://www.wts.edu','Westminster Theological Seminary','霍志恒圣经神学传统')]
     c.append('<div class="grid g3">'+''.join(f'<a class="card tile" href="{u}" target="_blank" rel="noopener"><div class="big">🔗</div><h4>{n}</h4><p>{d}<br><small>{u}</small></p></a>' for u,n,d in R)+'</div>')
-    import json as _js,os as _os
-    try: _vs=_js.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'data','vstats.json')))
-    except Exception: _vs={'refs':0,'unique_refs':0,'embedded':0,'needed':0}
-    c.append(h2('v13src','🔍','v13 新增：经文弹窗（和合本修订版）'))
-    c.append(table(['用途','来源','本站处理'],[['点按经文出处弹出经文','<a href="https://bible.fhl.net" target="_blank" rel="noopener">信望爱站 bible.fhl.net</a> 的 qb.php 接口，版本 rcuv（和合本2010＝和合本修订版，香港圣经公会；简体输出）',f'只收录本站实际引用到的经节（每处最多 20 节）：{_vs["unique_refs"]:,} 处不同出处、{_vs["embedded"]:,} 节；去掉小标题与译注，按卷分文件、首次点按时才载入'],['“读全章 ↗”','<a href="https://www.bible.com/versions/140" target="_blank" rel="noopener">YouVersion · RCUVSS</a>','链接到对应章'],['出处识别','本站构建脚本 vref.py','66 卷全称/简称、章:节、范围、列表、“第N章M节”；无书名的（1:12）只在卷书页/篇章内按本卷识别；只包一层 span，不改动文字']]))
+    c.append(h2('v13src','🔍','和合本修订版经文弹层'))
+    c.append(table(['用途','来源','本站处理'],[
+        ['页内经节','<a href="https://bible.fhl.net" target="_blank" rel="noopener">信望爱站</a> · 香港圣经公会《和合本修订版2010》上帝版（简体）','既有经文片段按卷分文件。无本地经节时，弹层按所引章与节打开信望爱阅读页。'],
+        ['阅读全章','<a href="https://www.bible.com/versions/140" target="_blank" rel="noopener">YouVersion · RCUVSS</a>','链接到对应章。'],
+        ['经节编号','<a href="https://ebible.org/cmn-cu89s/" target="_blank" rel="noopener">eBible 公版《新标点和合本》</a>的 VPL 编号','构建只用卷、章、节号来识别。正文与 CCI 引文维持原字，只包裹出处。'],
+    ]))
     c.append(h2('v8src','📖','v8 新增：和合本经文与跨卷数据'))
     c.append(table(['用途','来源','本站处理'],[
       ['《四福音合参》与使徒行传页的经文（逐字）','<a href="https://ebible.org/find/details.php?id=cmn-cu89s" target="_blank" rel="noopener">eBible.org cmn-cu89s：新标点和合本（简体），标注为公有领域</a>；VPL 文件 2021-10-15 版，2026-10-23 下载','构建时逐节取用；<code>[ ]</code> 内的译者补字以斜体显示；个别合并/缺节照原文件（如约7:53 并入 8:1、太18:11 等）'],

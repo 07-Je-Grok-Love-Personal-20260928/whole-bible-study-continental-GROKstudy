@@ -154,3 +154,12 @@ html.plain .personal-mark {background:none!important;color:inherit!important;tex
 .mm[data-mm="reading-route"] .mt>span {font-size:clamp(.68rem,1.25vw,.87rem)}
 .mm[data-mm="reading-route"] .mt {min-height:45px}
 .vpf {display:block;width:100%;height:clamp(110px,25dvh,212px);border:0;border-radius:8px;background:#fff}
+/* Let short topic rows use the same width as the reading surface. */
+.doc-entries {display:flex;flex-wrap:wrap}
+.doc-entries>.doc-entry {flex:1 1 min(100%,16.5rem)}
+@media(min-width:720px) {
+  .mm-g {grid-template-columns:repeat(auto-fit,minmax(5.6rem,1fr))}
+  .mm-full {grid-template-columns:repeat(auto-fit,minmax(9.2rem,1fr))!important}
+  .mm[data-mm="five-solas"] .mt,.mm[data-mm="dort-recall"] .mt,
+  .mm[data-mm="law-uses"] .mt,.mm[data-mm="saved-map"] .mt {padding:8px 9px}
+}
