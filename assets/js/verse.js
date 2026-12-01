@@ -21,6 +21,23 @@ function body(r,d){
   if(!n)return'<p class="vpx">和合本修订版此处没有这一节编号（版本分节不同或属抄本异文，见该译本脚注），请点下方链接读全章。</p>';
   if(tot>n)o+='<p class="vpx">… 共 '+tot+' 节，余下请读全章。</p>';
   return o}
+const SHORT=['创','出','利','民','申','书','士','得','撒上','撒下','王上','王下','代上','代下','拉','尼','斯','伯','诗','箴','传','歌','赛','耶','哀','结','但','何','珥','摩','俄','拿','弥','鸿','哈','番','该','亚','玛','太','可','路','约','徒','罗','林前','林后','加','弗','腓','西','帖前','帖后','提前','提后','多','门','来','雅','彼前','彼后','约一','约二','约三','犹','启'];
+function embedded(r){
+  const book=SHORT[Object.keys(BN).indexOf(r.b)];
+  if(!book)return null;
+  const q=new URLSearchParams({VERSION1:'rcuv',strongflag:'0',chineses:book,chap:r.c1});
+  if(r.v1){
+    if(r.c1===r.c2)q.set('sec',r.v1===r.v2?r.v1:r.v1+'-'+r.v2);
+    else {q.set('sec',r.v1);q.set('chap2',r.c2);q.set('sec2',r.v2)}
+  }
+  const frame=document.createElement('iframe');
+  frame.title=title(r)+' · 信望爱简体和合本修订版';
+  frame.className='vpf';
+  frame.sandbox='allow-same-origin';
+  frame.referrerPolicy='no-referrer';
+  frame.src='https://bible.fhl.net/gbdoc/new/read.php?'+q+'#'+r.c1+':'+(r.v1||1);
+  return frame;
+}
 function ensure(){if(pop)return pop;pop=document.createElement('div');pop.id='vpop';pop.className='vpop';pop.setAttribute('role','dialog');pop.hidden=true;
   pop.innerHTML='<div class="vpa" aria-hidden="true"></div><header><b class="vpt"></b><span class="vpb">和合本修订版</span><button type="button" class="vpc" aria-label="关闭经文">✕</button></header><div class="vpbd" tabindex="-1"></div><footer><a class="vpl" target="_blank" rel="noopener">📖 读全章 ↗</a></footer>';
   document.body.appendChild(pop);pop.querySelector('.vpc').addEventListener('click',()=>close(true));return pop}
@@ -44,8 +61,16 @@ async function open(el){const r=parse(el.dataset.r||'');if(!r)return;const p=ens
   cur=el;el.classList.add('on');el.setAttribute('aria-expanded','true');el.setAttribute('aria-controls','vpop');p._scrolled=0;
   p.setAttribute('aria-label',title(r));p.querySelector('.vpt').textContent=title(r);p.querySelector('.vpl').href=url(r);
   const bd=p.querySelector('.vpbd');bd.innerHTML='<p class="vpx vpld">载入经文…</p>';p.classList.remove('in');p.hidden=false;place();void p.offsetWidth;p.classList.add('in');/* sync reflow, not rAF: the entry transition can't be left half-applied when rAF is throttled */
-  const d=await load(r.b);if(cur!==el)return;bd.innerHTML=body(r,d);bd.scrollTop=0;place()}
-function close(focus){if(!pop||pop.hidden)return;pop.classList.remove('in');pop.hidden=true;if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false');if(focus)cur.focus({preventScroll:true})}cur=null}
+  const d=await load(r.b);if(cur!==el)return;
+  const text=body(r,d);
+  if(!text.includes('class="vpv"')){
+    const frame=embedded(r);
+    if(frame)bd.replaceChildren(frame);
+    else bd.innerHTML=text;
+  }else bd.innerHTML=text;
+  bd.scrollTop=0;place()}
+
+function close(focus){if(!pop||pop.hidden)return;pop.classList.remove('in');pop.hidden=true;pop.querySelector('iframe')?.remove();if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false');if(focus)cur.focus({preventScroll:true})}cur=null}
 function act(el,e){e.preventDefault();e.stopPropagation();if(el===cur){close();return}el._px=e.clientX!=null&&e.detail?e.clientX:null;el._py=e.clientY;open(el)}
 document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.bvr[data-r]');if(el){act(el,e);return}if(pop&&!pop.hidden&&!pop.contains(e.target))close()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){close(true);return}const el=e.target.closest&&e.target.closest('.bvr[data-r]');if(el&&(e.key==='Enter'||e.key===' ')){act(el,e)}});

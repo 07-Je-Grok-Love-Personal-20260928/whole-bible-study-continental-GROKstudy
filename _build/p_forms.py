@@ -43,7 +43,7 @@ style G fill:#173f2f,stroke:#3ee0a1''','海德堡要理问答三部曲——与�
     c.append(note('🧠 口诀','<p><span class="mn">“比37、海129、多4（5）”</span>；海德堡三部曲 <span class="mn">“罪—救—谢”</span>；多特五点 <span class="mn">“全无限不圣”</span>（全然败坏、无条件拣选、限定的救赎（特定救赎）、不可抗拒的恩典、圣徒蒙保守；英文 TULIP 依多特原顺序则为 U-L-T/I-P）。</p>','gold'))
     # Belgic
     c.append(h2('belgic','📗','比利时信条（全文）'))
-    c.append(f'<details class="dx"><summary>📖 网站介绍（逐字）</summary><div class="in"><div class="conf">{ipar(BC["intro"])}</div></div></details>')
+    c.append(prov(f'<details class="dx"><summary>📖 比利时信条 · CCI 网站介绍（逐字）</summary><div class="in"><div class="conf">{ipar(BC["intro"])}</div></div></details>'))
     groups=[('神与圣经',1,7),('三位一体',8,11),('创造、护理与罪',12,15),('拣选与拯救：基督',16,21),('称义与成圣',22,26),('教会',27,32),('圣礼',33,35),('政府与末世',36,37)]
     c.append('<div style="margin:8px 0"><button class="btn" data-expand="#belgic-wrap details">全部展开</button></div><div id="belgic-wrap">')
     for g,a,b in groups:
@@ -52,7 +52,7 @@ style G fill:#173f2f,stroke:#3ee0a1''','海德堡要理问答三部曲——与�
     c.append('</div>')
     # HC
     c.append(h2('heidelberg','📘','海德堡要理问答（全文，52 主日）'))
-    c.append(f'<details class="dx"><summary>📖 网站介绍（逐字）</summary><div class="in"><div class="conf">{ipar(HC["intro"])}</div></div></details>')
+    c.append(prov(f'<details class="dx"><summary>📖 海德堡要理问答 · CCI 网站介绍（逐字）</summary><div class="in"><div class="conf">{ipar(HC["intro"])}</div></div></details>'))
     parts={1:'引言：唯一的安慰',2:'第一部分：人的罪恶和愁苦',5:'第二部分：人的得救',32:'第三部分：人的感恩'}
     c.append('<div style="margin:8px 0"><button class="btn" data-expand="#hc-wrap details">全部展开</button></div><div id="hc-wrap">')
     for ld in HC['lordsdays']:
@@ -62,7 +62,7 @@ style G fill:#173f2f,stroke:#3ee0a1''','海德堡要理问答三部曲——与�
     c.append('</div>')
     # Dort
     c.append(h2('dort','📕','多特信经（全文）'))
-    c.append(f'<details class="dx"><summary>📖 网站介绍（逐字）</summary><div class="in"><div class="conf">{ipar(DT["intro"])}</div></div></details>')
+    c.append(prov(f'<details class="dx"><summary>📖 多特信经 · CCI 网站介绍（逐字）</summary><div class="in"><div class="conf">{ipar(DT["intro"])}</div></div></details>'))
     c.append('<div style="margin:8px 0"><button class="btn" data-expand="#dort-wrap details">全部展开</button></div><div id="dort-wrap">')
     for i,hd in enumerate(DT['heads']):
         c.append(h3(f'dt-h{i}',DT_HEAD[i]+' '+hd['title']));k=0

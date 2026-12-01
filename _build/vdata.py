@@ -1,7 +1,7 @@
 """v13: build per-book RCUV JSON for exactly the verses the site references (cap 20 verses per ref)."""
 import json,os,re
 import vref
-RAW='/workspace/wb/src/rcuv/raw/'
+RAW=os.environ.get('WB_RCUV_SOURCE')
 T2S=str.maketrans({'裏':'里','羣':'群','徵':'征','鈎':'钩','摺':'折'})
 def notes(t,depth=0):
     """remove translator notes '([v.v] ...)' (may nest '(v56(v*' markers or run into the next verse); returns (text, open_depth)"""
@@ -28,6 +28,8 @@ def clean(t,depth=0):
     t=re.sub(r'[ \t\u3000]+','',t); t=re.sub(r'\n+','\n',t).strip()
     return t.translate(T2S),[re.sub(r'<[^>]+>','',h).strip().translate(T2S) for h in hs],depth
 def run(site):
+    if not RAW or not os.path.isdir(RAW):
+        raise ValueError('WB_RCUV_SOURCE must name the archive directory')
     need={};heads=set();miss=[];tot=0
     for code,c1,v1,c2,v2 in vref.REFS:
         if v1==0:
@@ -42,7 +44,7 @@ def run(site):
     chs={(b,c) for b,s in need.items() for c,_ in s}|heads
     raw={}
     for b,c in chs:
-        f=f'{RAW}{b}.{c}.json'
+        f=os.path.join(RAW,f'{b}.{c}.json')
         if os.path.exists(f):
             d={}
             dp=0

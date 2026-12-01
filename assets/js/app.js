@@ -7,8 +7,11 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, MOB=()=>innerWi
 const THEMES=[],LIGHT={},TC={};$$('.tsw button').forEach(b=>{const k=b.dataset.theme;THEMES.push(k);if(b.dataset.light)LIGHT[k]=1;TC[k]=b.dataset.bg});if(!THEMES.length)THEMES.push('night');
 const tp=$('#tpanel'),tpb=$('#tpBtn');
 function markTheme(){const t=root.dataset.theme||'night';$$('.tsw button').forEach(b=>b.classList.toggle('on',b.dataset.theme===t));const m=$('meta[name=theme-color]');m&&m.setAttribute('content',TC[t]||TC.night)}
-function setTheme(t){if(!THEMES.includes(t))t='night';const ap=()=>{root.dataset.theme=t;root.classList.toggle('light',!!LIGHT[t]);markTheme()};LS.s('wb-theme',t);
-  if(document.startViewTransition&&!RM){if(window.__vt)try{window.__vt.skipTransition()}catch(e){}const v=window.__vt=document.startViewTransition(ap);[v.ready,v.finished,v.updateCallbackDone].forEach(x=>x&&x.catch(()=>{}))}else ap()}
+function setTheme(t){
+  if(!THEMES.includes(t))t='dawn';
+  root.dataset.theme=t;root.classList.toggle('light',!!LIGHT[t]);markTheme();
+  LS.s('wb-theme',t)
+}
 markTheme();
 $$('.tsw button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.theme)));
 tpb&&tpb.addEventListener('click',e=>{e.stopPropagation();tp.hidden=!tp.hidden;tpb.setAttribute('aria-expanded',String(!tp.hidden))});
@@ -123,7 +126,7 @@ if(tree){
     lvBtns.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.lv===n)));if(save)LS.s('wb-toclv',n);if(cur){clearTimeout(syncT);syncT=setTimeout(sync,60)}};
   lvBtns.forEach(b=>b.addEventListener('click',()=>setLv(+b.dataset.lv,true)));
   const lv0=+LS.g('wb-toclv')||0;
-  if(lv0)setLv(lv0,false);else{const big=!!tree.querySelector('template.tl');lvBtns.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.lv===(big?2:9))))}
+  setLv([1,2,3,9].includes(lv0)?lv0:2,false);
   const q=$('#tocq');q&&q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(v)matAll();
     $$('li',tree).forEach(li=>{li.classList.remove('hidden')});if(!v)return;
     $$('li',tree).forEach(li=>{const own=li.querySelector(':scope>.row>a').textContent.toLowerCase().includes(v);const sub=[...li.querySelectorAll('a')].some(a=>a.textContent.toLowerCase().includes(v));li.classList.toggle('hidden',!sub);if(sub&&!own)li.classList.remove('closed');if(own)li.classList.remove('closed')})});
@@ -169,7 +172,7 @@ const fab=$('.fab');if(fab){const t=fab.querySelector('.fabt');let sT=0,sc=false
   document.addEventListener('click',e=>{if(fab.classList.contains('open')&&!fab.contains(e.target))set(false)});
   fab.addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);t.focus();return}
     if(e.key==='ArrowUp'||e.key==='ArrowDown'){const L=items().filter(x=>!x.disabled);const i=L.indexOf(document.activeElement);if(i<0&&e.target!==t)return;e.preventDefault();const n=e.target===t?L.length-1:(i+(e.key==='ArrowDown'?1:-1)+L.length)%L.length;L[n].focus()}});
-  const go=y=>lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'});
+  const go=y=>lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:RM?'instant':'smooth'});
   fab.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
     if(a==='back'){if(canBack())history.back();else location.href='index.html'}else if(a==='fwd')history.forward();else if(a==='top')go(0);else if(a==='bot'){measure();go(root.scrollHeight)}
     if(MOB())setTimeout(()=>set(false),250)});
@@ -319,7 +322,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.fb[data-a=nav]'
 top.addEventListener('focusin',()=>{if(hid)setHid(false)});
 document.getElementById('tocBtn')&&document.getElementById('tocBtn').addEventListener('click',()=>setHid(false,true));
 addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=scrollY,d=y-ly;ly=y;if(performance.now()<lock){acc=0;return}
-  if(y<70){if(mode!=='hide'&&hid)setHid(false);acc=0;return}
+  if(y<70){if(hid)setHid(false);acc=0;return}
   if(mode==='pin'){if(hid)setHid(false);return}
   const mx=R.scrollHeight-innerHeight;if(y>=mx-2)return; /* iOS bottom bounce */
   if((d>0)!==(acc>0))acc=0;acc+=d;

@@ -52,6 +52,17 @@ def build(mid,title,legend,items,modes=None,story=None,note='',cols=None,ico='�
     STAT.append((fn,mid,title,n))
     h3=f'<h3 class="h mmh" id="mm-{mid}" data-toc="{ico} 记忆地图 · {E(title)}"><span class="mmi" aria-hidden="true">{ico}</span>图标记忆地图 · {E(title)}<small class="mmc">{n} 项</small></h3>'
     return h3+f'<div class="mm" data-mm="{mid}" style="--cols:{cols};--cols2:{max(3,cols-1)};--coln:{coln}">{leg}{tabs}{fit}{tpl}{hint}</div>'
+def route(fn, headings):
+    """Compact reading map for pages without a custom topic map."""
+    icons=['▤','◇','⌖','⚖','♧','✧','◉','↔']
+    groups=[('进入与定位','#739c92','先找到主题和读法'),('对读与回忆','#b98973','用证据和复述检验理解')]
+    items=[
+        dict(e=icons[i % len(icons)], n=i+1, s=title, f=title, k=title.split('·')[0].strip(),
+             g=min(i//max(2,(len(headings)+1)//2),1), h='#'+anchor)
+        for i,(anchor,title) in enumerate(headings)
+    ]
+    return build('reading-route','本页研读路线',groups,items,cols=min(5,len(items)),ico='◇',fn=fn)
+
 def inject(fn,content):
     for where,mid,title,f in REG.get(fn,[]):
         h=f(fn)

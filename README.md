@@ -1,20 +1,24 @@
-# 整本圣经研读-20261129-v13.1-GROKstudy
+# 整本圣经研读-20261201-v14-GROKstudy
 
-> **主题**：整本《圣经》解读（欧陆改革宗 · 正统神学）｜**时间**：2026-11-29｜**版本号**：v13.1｜GROKstudy
+欧陆改革宗整本圣经研读 · 2026-12-01 · v14
 
-66 卷书架与逐卷解读 · 全景总览 · **新旧约全景（刘道顺《新旧约圣经全景》要义整合 ＋ v12.1 经授权全文逐字阅读版 76 篇）** · 救赎故事 · 圣约神学 · 时间线 · **地理（19 幅地图：概念图＋讲解动画＋24 个全球实景源）· 历史文化 · 考古** · 基督生平 · 四福音对照 · 四福音合参（202 段，和合本）· 使徒行传与初代教会 · 五组文体对照 · 列王纪×历代志 · 跨卷连接网络 · 统计 · 三大信经与三项联合信条全文 · 记忆测验。
-信经与信条引文全部**逐字**取自 [ccifellowship.org](https://ccifellowship.org)（中国改革宗教会），构建时自动校验（184 处）；页内经文采用和合本，**点按任一经文出处即弹出和合本修订版（RCUV 2010）经文**；威斯敏斯特标准仅作补充参照。
-
-## 🔗 在线访问（当前版本 v13.1）
-
-| 平台 | 链接 |
+| 平台 | 公开地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/whole-bible-study-continental-GROKstudy/ |
-| Surge | https://whole-bible-study-20261129-v13-1-grokstudy.surge.sh/ |
-| Netlify | https://whole-bible-study-20261129-v13-1-grokstudy.netlify.app/ |
-| 源码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/whole-bible-study-continental-GROKstudy |
+| Surge | https://whole-bible-study-20261201-v14-grokstudy.surge.sh/ |
+| Netlify | https://whole-bible-study-20261201-v14-grokstudy.netlify.app/ |
+| GitHub 源码 | https://github.com/07-Je-Grok-Love-Personal-20260928/whole-bible-study-continental-GROKstudy |
 
-## 📑 页面结构（25 个主页面 · 7 组 ＋ 76 篇刘道顺全文章节页）
+## v14 更新 · 2026-12-01
+
+- 新增「律法与救恩」。五大唯独、多特五要点及原书顺序、律法的用法、救恩与恩典、称义与成圣、善工的果子均提供逐段对读、易混点与主动回忆题。
+- 四个改教地点带时间、文化背景、现代位置链接及站内示意。可逐站浏览、播放演示或看 16 秒无声字幕短片。圣经地理页加入三条历史走廊对读。
+- 五种记忆地图模式延伸到专题页和原文阅读页。右下快捷键纵向排列。顶栏可收成一条细线，目录默认显示两级并允许单枝或按层展开。重调五套主题，去除全站预渲染。
+- 正文可选字并保存六种个人标记，支持跳回及删除。标记保存在当前设备。来源与转载说明在各页的「出处与说明」内。
+- 保留 CCI 存档信经和信条正文。旧版页内经文包继续按需读取，新引用缺少本地短节时在弹层打开信望爱简体修订版。章与节的编号来自 eBible 公版新标点和合本的索引。
+- [更新前恢复点 v13.1](https://github.com/07-Je-Grok-Love-Personal-20260928/whole-bible-study-continental-GROKstudy/releases/tag/v13.1-20261201-before-v14)。
+
+## 📑 页面结构（26 个主页面 · 7 组 ＋ 76 篇刘道顺全文章节页）
 
 导航栏与目录“全站页面”区按同一套编号分组（①–⑦）；`ot.html` / `nt.html` 保留为跳转页（→ `index.html#ot` / `#nt`），旧链接继续可用。
 
@@ -60,9 +64,10 @@
 
 | # | 文件 | 页面 | 要点 |
 |---|---|---|---|
-| 5.1 | `kings-chronicles.html` | 👑 列王纪×历代志 | 42王逐王对照 |
-| 5.2 | `compare.html` | 🔗 跨卷对照 | 134条跨卷连接弧线网络·10组对照 |
-| 5.3 | `stats.html` | 📊 圣经统计 | 章节·类别·引用 |
+| 5.1 | `doctrine.html` | ⚖️ 律法与救恩 | 五大唯独·多特五点·称义与成圣 |
+| 5.2 | `kings-chronicles.html` | 👑 列王纪×历代志 | 42王逐王对照 |
+| 5.3 | `compare.html` | 🔗 跨卷对照 | 134条跨卷连接弧线网络·10组对照 |
+| 5.4 | `stats.html` | 📊 圣经统计 | 章节·类别·引用 |
 
 ### ⑥ 🕊️ 信条
 
@@ -81,7 +86,7 @@
 ## 🛠️ 开发
 
 ```bash
-python3 _build/build.py      # 生成全部 HTML；逐字引文校验；Mermaid 预渲染；内部链接/锚点/资源检查（_build/links.py）
+python3.13 -X utf8 _build/build.py      # 生成全部 HTML；逐字引文校验；Mermaid 预渲染；内部链接/锚点/资源检查（_build/links.py）
 WIDTHS=320,360,390,414,768,1024,1280,1440,1920 python3 _build/check.py all   # 无头 Chromium：溢出、控制台错误、Mermaid、地图（THEMES=… 可指定主题）
 WIDTHS=390 python3 _build/check_ix.py all        # 展开/标签页/目录/主题/地图源等交互后再查溢出
 WIDTHS=390 ENGINE=webkit python3 _build/check_overlap.py all   # v11.1 排版质量：兄弟元素重叠、空框、文字被裁切、行内装饰碎片重叠、标签行乱换行
