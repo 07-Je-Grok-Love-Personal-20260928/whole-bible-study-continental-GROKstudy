@@ -4,7 +4,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const maps=[...document.querySelectorAll('.mm')];if(!maps.length)return;
 function pane(m,p){let el=m.querySelector(':scope>.mm-pane[data-p="'+p+'"]');if(el)return el;const t=m.querySelector(':scope>template[data-p="'+p+'"]');if(!t)return null;
   el=document.createElement('div');el.className='mm-pane';el.dataset.p=p;el.setAttribute('role','tabpanel');el.hidden=true;el.appendChild(t.content.cloneNode(true));t.replaceWith(el);return el}
-function rects(el){const o=new Map();if(!el)return o;for(const t of el.querySelectorAll('[data-k]')){const r=t.getBoundingClientRect();if(r.width&&r.bottom>=-30&&r.top<=innerHeight+30)o.set(t.dataset.k,r)}return o}
+function rects(el){const o=new Map();if(!el)return o;for(const t of el.querySelectorAll('[data-k]')){const r=t.getBoundingClientRect();if(r.width)o.set(t.dataset.k,r)}return o}
 function show(m,p){const cur=m.querySelector(':scope>.mm-pane:not([hidden])');if(cur&&cur.dataset.p===p)return;
   const nx=pane(m,p);if(!nx)return;
   const before=(!RM&&cur)?rects(cur):null;const h0=m.offsetHeight;
@@ -15,7 +15,7 @@ function show(m,p){const cur=m.querySelector(':scope>.mm-pane:not([hidden])');if
   let n=0;const anims=[];
   for(const t of nx.querySelectorAll('[data-k]')){const a=before.get(t.dataset.k);if(!a)continue;const b=t.getBoundingClientRect();if(!b.width)continue;
     const dx=a.left-b.left,dy=a.top-b.top;if(Math.abs(dx)<1&&Math.abs(dy)<1)continue;
-    if(n++>=36)break;
+    if(n++>140)break;
     if(Math.abs(dy)>innerHeight*1.5)continue;
     anims.push([t,dx,dy,a.width/b.width])}
   for(const [t,dx,dy,s] of anims){try{t.animate([{transform:`translate(${dx}px,${dy}px) scale(${Math.min(1.6,Math.max(.6,s))})`,opacity:.55},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}}

@@ -1,5 +1,6 @@
 """Pre-render Mermaid diagrams to inline SVG (dark + light) so no Mermaid runtime is needed in the browser."""
 import re,json,hashlib,html,os
+from playwright.sync_api import sync_playwright
 HERE=os.path.dirname(os.path.abspath(__file__)); SITE=os.path.dirname(HERE)
 CACHE=os.path.join(HERE,'data','mercache.json')
 FONT='"Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'
@@ -12,12 +13,8 @@ def run(files):
         for m in PRE.finditer(open(os.path.join(SITE,f)).read()): srcs[hashlib.sha1(m.group(1).encode()).hexdigest()[:12]]=html.unescape(m.group(1))
     todo=[h for h in srcs if h not in cache]
     if todo:
-        from playwright.sync_api import sync_playwright
-        from shutil import which
-        edge=os.path.join(os.getenv('PROGRAMFILES(X86)',''), 'Microsoft/Edge/Application/msedge.exe')
-        browser=os.getenv('WB_CHROMIUM') or which('google-chrome') or (edge if os.path.isfile(edge) else None)
         with sync_playwright() as p:
-            b=p.chromium.launch(executable_path=browser,args=['--no-sandbox'])
+            b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
             pg=b.new_page(viewport={'width':1200,'height':900})
             pg.set_content('<html><body style="width:1100px"><div id="x"></div></body></html>')
             pg.add_script_tag(path=os.path.join(SITE,'assets/vendor/mermaid.min.js'))

@@ -21,9 +21,12 @@ NAME={}
 for c,s,f,a in B:
     for n in [s,f]+[x for x in a.split('|') if x]: NAME[n]=c
 FULLN={n:c for n,c in NAME.items() if len(n)>=2 and n not in('撒上','撒下','王上','王下','代上','代下','林前','林后','帖前','帖后','提前','提后','彼前','彼后','约壹','约贰','约叁','约一','约二','约三')}
-# Verse numbering only, from eBible's public-domain cmn-cu89s VPL.
-with open(os.path.join(HERE,'data','verse-counts.json'),encoding='utf-8') as source:
-    VC={book:{int(ch):last for ch,last in chapters.items()} for book,chapters in json.load(source).items()}
+_CUV={'SOL':'SNG','EZE':'EZK','JOE':'JOL','NAH':'NAM','MAR':'MRK','JOH':'JHN','PHI':'PHP','JAM':'JAS','1JO':'1JN','2JO':'2JN','3JO':'3JN'}
+VC={}  # code -> {ch: maxverse}
+for l in open('/workspace/wb/cuv/cmn-cu89s_vpl.txt',encoding='utf-8'):
+    m=re.match(r'(\w+) (\d+):(\d+)',l)
+    if m:
+        c=_CUV.get(m.group(1),m.group(1)); d=VC.setdefault(c,{}); ch=int(m.group(2)); d[ch]=max(d.get(ch,0),int(m.group(3)))
 def ok(c,ch,v=0):
     return c in VC and ch in VC[c] and (v==0 or 1<=v<=VC[c][ch]+1)
 BN='|'.join(sorted(NAME,key=len,reverse=True))

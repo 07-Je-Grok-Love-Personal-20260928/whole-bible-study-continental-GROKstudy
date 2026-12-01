@@ -34,7 +34,7 @@ TOOLS='<div class="ctool" data-for="#{id}"><button class="btn" data-act="hide">�
 def creedcard(k,ic,sub):
     c=CR[k]; f={'apostles':lines_ap,'nicene':lines_ni,'athanasian':lines_at}[k]
     return f'''<div class="card reveal">{TOOLS.replace('{id}','cr-'+k)}<div class="creed" id="cr-{k}">{render(k,f(c['text']))}</div>
-</div><!--PV--><p>{sub}</p><b>{c.get('title',k)}</b>：全文逐字引自 <a href="{c['url']}" target="_blank" rel="noopener">{c['url']}</a>（2026-10-20 已与在线页面重新比对，段落 100% 一致）。<details class="dx"><summary>📖 ccifellowship.org 对此信经的介绍（逐字）</summary><div class="in"><div class="conf">{''.join('<p>'+E(x)+'</p>' for x in c['intro_text'])}</div></div></details><!--/PV-->'''
+<p class="srcline crsub">{sub}</p></div><!--PV--><b>{c.get('title',k)}</b>：全文逐字引自 <a href="{c['url']}" target="_blank" rel="noopener">{c['url']}</a>（2026-10-20 已与在线页面重新比对，段落 100% 一致）。<details class="dx"><summary>📖 ccifellowship.org 对此信经的介绍（逐字）</summary><div class="in"><div class="conf">{''.join('<p>'+E(x)+'</p>' for x in c['intro_text'])}</div></div></details><!--/PV-->'''
 def build():
     c=[]
     c.append('''<section class="hero reveal"><div class="chips"><span class="chip g">🕊️ 三大普世信经</span><span class="chip">干净版 · 背诵版</span><span class="chip">深度对比</span><span class="chip">与三项联合信条的关系</span></div>

@@ -84,7 +84,7 @@ def build():
     c.append(_c11.arc())
     c.append(h3('land-regions','应许之地的地形五带（自西向东）'))
     c.append('<div class="steps reveal">'+''.join(f'<div style="--c:{col}"><span class="e">{i}</span><b>{t}</b><span>{d}</span></div>' for i,t,d,col in [('🌊','沿海平原','非利士城、沙仑平原；“沿海的路”（Via Maris）国际商道','#5ec8ff'),('🌾','示非拉（低丘）','犹大与非利士的缓冲地带；大卫战歌利亚（以拉谷）','#b6f36b'),('⛰️','中央山地','耶路撒冷、伯利恒、示剑、撒玛利亚；族长与诸王的主要舞台','#ffb34d'),('🏜️','约旦裂谷','加利利海（海拔−212米）、约旦河、死海（−430米，地表最低）','#ff7aa8'),('🐑','外约旦高原','基列、摩押、以东；“王道”（King’s Highway）','#b18cff')])+'</div>')
-    c.append(table(['地区','特点','新约意义'],[['加利利','肥沃、湖边渔村、外邦人杂居（“外邦人的加利利”赛9:1）','耶稣主要事工区；门徒多为渔夫'],['撒玛利亚','群体起源复杂，基利心山与耶路撒冷形成不同的敬拜中心（约4:20）','好撒玛利亚人；叙加妇人；徒8福音入撒玛利亚'],['犹太','耶路撒冷圣殿、宗教中心；旷野','受难与复活；教会诞生'],['低加波利','十座希腊化城市','格拉森被鬼附者成为宣教者（可5:20）']]))
+    c.append(table(['地区','特点','新约意义'],[['加利利','肥沃、湖边渔村、外邦人杂居（“外邦人的加利利”赛9:1）','耶稣主要事工区；门徒多为渔夫'],['撒玛利亚','混血与分裂的宗教（基利心山）','好撒玛利亚人；叙加妇人；徒8福音入撒玛利亚'],['犹太','耶路撒冷圣殿、宗教中心；旷野','受难与复活；教会诞生'],['低加波利','十座希腊化城市','格拉森被鬼附者成为宣教者（可5:20）']]))
     c.append(h3('feasts','以色列的一年：节期 × 农事 × 基督'))
     c.append(feasts())
     c.append(h3('daily','日常生活与文化：读经必备的 8 个背景'))
@@ -97,15 +97,6 @@ def build():
     ['赫人·安纳托利亚','赫梯语','“千神之国”','宗主条约体系','申命记的约的形式（序言—历史—条款—祝福咒诅）'],
     ['波斯','古波斯语；亚兰文为帝国通用语','琐罗亚斯德教色彩','行省制、驿道、宽容政策','归回；以斯拉记部分用亚兰文写成'],
     ['希腊罗马','希腊语（通用）、拉丁语','哲学（柏拉图、斯多亚、伊壁鸠鲁）、帝王崇拜、神秘宗教','罗马和平、公民权、奴隶制','新约的世界：亚略巴古、皇帝崇拜（启示录）']]))
-    c.append(h3('geo-corridors','三条走廊，三种故事压力'))
-    cases=[
-      ('#map-exodus','埃及三角洲 → 西奈旷野','摩西叙事 · 路线与纪年有争议','从灌溉农业到季节性水源。先读出16:1–8的粮食危机，再读出19:3–6如何以拯救为立约的前提。'),
-      ('#map-empires','耶路撒冷 → 巴比伦 → 归回','约前587/586至波斯时期','巴比伦城破以后，被掳者面对长期定居问题（耶29:4–14）。古列征服巴比伦改变执政者，归回与重建开始（拉1:1–8）。'),
-      ('#map-paul','安提阿 → 爱琴海 → 罗马','主后1世纪中叶','海港、道路、会堂便于消息跨城传播。徒13:1–5与徒28:16–31前后连读，看教会差派与被囚见证如何接续。'),
-    ]
-    c.append('<div class="doc-entries">'+''.join(f'<article class="doc-entry"><span class="doc-icon" aria-hidden="true">⌖</span><div><h4>{t}</h4><p class="doc-era">{era}</p><p>{rich(d,False)}</p><a href="{href}">打开对应地图 ↗</a></div></article>' for href,t,era,d in cases)+'</div>')
-    c.append(prov('波斯时期背景参 <a href="https://www.metmuseum.org/essays/the-achaemenid-persian-empire-550-330-b-c">大都会艺术博物馆 · 阿契美尼德波斯帝国</a>。路线由经文叙述串联，具体古道及争议年代以对应地图说明为准。'))
-    c.append('<p><a href="doctrine.html#reformation-map">⌖ 从圣经地理转读改教四站 →</a></p>')
     c.append(mapindex())
     for grp,(gid,gic,gt) in GROUPS:
         c.append(h2(gid,gic,gt))
@@ -121,5 +112,5 @@ def build():
     c.append(h2('map-src','🛰️','实景地图的 24 个来源'))
     c.append(co('info','<p>'+rich('右上角先选**类别**（示意/地形/卫星/街道/素图），再在“源”下拉框中**手选来源**；默认“自动”：某源 4.5 秒无响应或连续报错即自动换下一源，**全部失败则显示内置离线底图**。右下状态灯：🟢 已连接（显示首块瓦片耗时）、🟡 连接中、🔴 全部不可达。')+'</p>','怎么用'))
     c.append(_c11.srctable())
-    c.append(prov('<p>离线底图：Natural Earth 1:10m 陆地、湖泊、河流中心线（公有领域，naturalearthdata.com）经裁剪简化；在线底图共 24 个免密钥全球源（Esri 多主机、OpenTopoMap、EOX、CyclOSM、NASA GIBS、USGS、OpenStreetMap 多镜像、高德等），右上角可手选来源，自动模式下失败即换源。概念图为示意，不按真实比例绘制疆界。古代疆界与路线多为学界大致重建（尤其出埃及路线、西奈山位置有多种观点），本站取保守传统观点并作标注。</p>'))
+    c.append(note('🧩 地图说明','<p>离线底图：Natural Earth 1:10m 陆地、湖泊、河流中心线（公有领域，naturalearthdata.com）经裁剪简化；在线底图共 24 个免密钥全球源（Esri 多主机、OpenTopoMap、EOX、CyclOSM、NASA GIBS、USGS、OpenStreetMap 多镜像、高德等），右上角可手选来源，自动模式下失败即换源。概念图为示意，不按真实比例绘制疆界。古代疆界与路线多为学界大致重建（尤其出埃及路线、西奈山位置有多种观点），本站取保守传统观点并作标注。</p>'))
     return page('geography.html','地理文化',''.join(c),extra_head='',scripts='<script src="assets/data/maps.js" defer></script><script src="assets/js/maps.js?v='+V+'" defer></script><script src="assets/js/journey.js?v='+V+'" defer></script>')

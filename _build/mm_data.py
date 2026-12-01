@@ -79,19 +79,8 @@ def m_site(fn):
     it=[];
     for k,(g,gn,gi,ps) in enumerate(GROUPS):
         for j,(f,i,t,d) in enumerate(ps): it.append(dict(e=i,n=f'{g}.{j+1}',s=t,f=f'{t} · {d}',k=d.split('·')[0],g=k,h=f))
-    # The story sequence follows page identities, so additions do not shift other stages.
-    positions={item['h']:i for i,item in enumerate(it)}
-    def take(names): return [positions[name+'.html'] for name in names.split()]
-    st=[
-        ('先整体','书架 · 全景 · 大故事',COL[0],take('index overview panorama story')),
-        ('再骨架','圣约 · 时间 · 地理 · 文化',COL[1],take('covenant timeline geography culture')),
-        ('看基督','生平 · 福音 · 行传',COL[2],take('life-of-christ gospels harmony acts')),
-        ('比文体','五经到书信',COL[3],take('pentateuch history poetry prophets epistles')),
-        ('深专题','律法与救恩 · 王 · 跨卷 · 原文',COL[4],take('doctrine kings-chronicles compare stats liu')),
-        ('守信条','信经 · 信条 · 记忆 · 来源',COL[5],take('creeds forms memory sources')),
-    ]
-    return build('site',f'全站 {len(it)} 页',G,it,['一屏图块','完整标题','七组','学习路线','要点词谱'],st,'点图块进入该页',cols=5,ico='🗺️',fn=fn)
-
+    st=[('先整体','书架 · 全景 · 大故事','#ffcb5c',[0,1,2,4]),('再骨架','圣约 · 时间 · 地理 · 文化','#ff9f43',[5,6,7,8]),('看基督','生平 · 福音 · 行传','#ffd27a',[9,10,11,12]),('比文体','五经—书信','#ff6fa5',[13,14,15,16,17]),('深专题','王 · 跨卷 · 统计 · 原文','#b78cff',[18,19,20,3]),('守信条','信经 · 信条 · 记忆 · 来源','#5cc8ff',[21,22,23,24])]
+    return build('site','全站 25 页',G,it,['一屏图块','完整标题','七组','学习路线','要点词谱'],st,'点图块进入该页',cols=5,ico='🗺️',fn=fn)
 # ---------- covenant chain
 @reg('covenant.html',('after','hist'),'cov','圣约链')
 def m_cov(fn):

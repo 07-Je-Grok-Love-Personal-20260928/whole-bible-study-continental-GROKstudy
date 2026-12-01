@@ -21,8 +21,6 @@ import p_liu
 out['panorama.html']=p_liu.build()
 import p_reader
 out.update(p_reader.build())
-import p_doctrine
-out['doctrine.html']=p_doctrine.build()
 out['sources.html']=p_misc.sources()  # last: counts every verified quote (harmony/acts add some)
 import re as _re
 def _fix(v):
@@ -36,8 +34,7 @@ for k,v in out.items():
 print('verified short quotes:',len(QUOTES))
 import vref,json as _j
 print('VREF refs wrapped:',vref.STATS['refs'],'unique refs:',len(vref.REFS))
-if os.getenv('WB_RCUV_SOURCE'):
-    import vdata; vdata.run(S)
+import vdata; vdata.run(S)
 _j.dump(sorted(vref.REFS),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','vrefs.json'),'w'))
 import merpre
 merpre.run(list(out.keys()))
