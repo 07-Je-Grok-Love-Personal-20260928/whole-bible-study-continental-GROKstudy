@@ -113,7 +113,7 @@ def sources():
     c.append('<div class="grid g3">'+''.join(f'<a class="card tile" href="{u}" target="_blank" rel="noopener"><div class="big">🔗</div><h4>{n}</h4><p>{d}<br><small>{u}</small></p></a>' for u,n,d in R)+'</div>')
     c.append(h2('v13src','🔍','和合本修订版经文弹层'))
     c.append(table(['用途','来源','本站处理'],[
-        ['页内经节','<a href="https://bible.fhl.net" target="_blank" rel="noopener">信望爱站</a> · 香港圣经公会《和合本修订版2010》上帝版（简体）','既有经文片段按卷分文件。无本地经节时，弹层按所引章与节打开信望爱阅读页。'],
+        ['页内经节','<a href="https://bible.fhl.net" target="_blank" rel="noopener">信望爱站</a> · 香港圣经公会《和合本修订版2010》上帝版（简体）','既有经文片段按卷分文件。无本地经节或引文覆盖不全时，弹层按所引章与节打开信望爱阅读页。'],
         ['阅读全章','<a href="https://www.bible.com/versions/140" target="_blank" rel="noopener">YouVersion · RCUVSS</a>','链接到对应章。'],
         ['经节编号','<a href="https://ebible.org/cmn-cu89s/" target="_blank" rel="noopener">eBible 公版《新标点和合本》</a>的 VPL 编号','构建只用卷、章、节号来识别。正文与 CCI 引文维持原字，只包裹出处。'],
     ]))
