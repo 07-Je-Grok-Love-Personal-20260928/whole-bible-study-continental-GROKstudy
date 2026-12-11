@@ -71,16 +71,21 @@ def m_liu(fn):
     st.append(('附录','救赎史讲道法','#b78cff',[k for k,x in enumerate(it) if x['g']==3]))
     return build('liu76','全书 76 篇',G,it,['一屏图块','完整标题','四部分','十类文体','口诀词谱'],st,'',cols=7,ico='📖',fn=fn)
 # ---------- overview: whole-site map
-@reg('overview.html',('after','path'),'site','全站 25 页')
+@reg('overview.html',('after','path'),'site','全站导航')
 def m_site(fn):
     from lib import GROUPS
     COL=['#ffcb5c','#ff9f43','#ffd27a','#ff6fa5','#b78cff','#5cc8ff','#3ee0a1']
-    G=[(gn,COL[k],f'{len(ps)} 页') for k,(g,gn,gi,ps) in enumerate(GROUPS)]
-    it=[];
+    G=[(gn,COL[k%7],f'{len(ps)} 页') for k,(g,gn,gi,ps) in enumerate(GROUPS)]
+    it=[]; idx=[]
     for k,(g,gn,gi,ps) in enumerate(GROUPS):
-        for j,(f,i,t,d) in enumerate(ps): it.append(dict(e=i,n=f'{g}.{j+1}',s=t,f=f'{t} · {d}',k=d.split('·')[0],g=k,h=f))
-    st=[('先整体','书架 · 全景 · 大故事','#ffcb5c',[0,1,2,4]),('再骨架','圣约 · 时间 · 地理 · 文化','#ff9f43',[5,6,7,8]),('看基督','生平 · 福音 · 行传','#ffd27a',[9,10,11,12]),('比文体','五经—书信','#ff6fa5',[13,14,15,16,17]),('深专题','王 · 跨卷 · 统计 · 原文','#b78cff',[18,19,20,3]),('守信条','信经 · 信条 · 记忆 · 来源','#5cc8ff',[21,22,23,24])]
-    return build('site','全站 25 页',G,it,['一屏图块','完整标题','七组','学习路线','要点词谱'],st,'点图块进入该页',cols=5,ico='🗺️',fn=fn)
+        ks=[]
+        for j,(f,i,t,d) in enumerate(ps):
+            ks.append(len(it)); it.append(dict(e=i,n=f'{g}.{j+1}',s=t[:6],f=f'{t} · {d}',k=d.split('·')[0],g=k,h=f))
+        idx.append(ks)
+    # learning-path story covering every tile
+    st=[(GROUPS[k][1],f'{len(idx[k])} 页',COL[k%7],idx[k]) for k in range(len(GROUPS))]
+    n=len(it)
+    return build('site',f'全站 {n} 页',G,it,['一屏图块','完整标题','七组','学习路线','要点词谱'],st,'点图块进入该页',cols=6,ico='🗺️',fn=fn)
 # ---------- covenant chain
 @reg('covenant.html',('after','hist'),'cov','圣约链')
 def m_cov(fn):
@@ -330,3 +335,32 @@ def m_tol(fn):
     it=[dict(e=e,n=k+1,s=n,f=f'创{r.replace(".",":")} · 这是{n}的后代 · {d}',k=d,g=g,r=f'GEN.{r}') for k,(r,n,e,d,g) in enumerate(T)]
     st=[('全人类','天地 → 亚当 → 挪亚 → 万国','#5cc8ff',[0,1,2,3]),('收窄','闪 → 他拉（亚伯拉罕）','#ff9f43',[4,5]),('拣选与落选','以实玛利 / 以撒 · 以扫 / 雅各','#ffcb5c',[6,7,8,9])]
     return build('tol10','十个托勒多',G,it,['一屏图块','完整标题','三类','拣选线收窄','钥词谱'],st,'点图块看经文：“这是……的后代”',cols=5,ico='🧬',fn=fn)
+
+
+# ---------- v14 topics hub: 27 topics
+@reg('topics.html',('after','how'),'topics27','27 专题')
+def m_topics(fn):
+    from topics_data import GROUPS as TG, TOPICS
+    COL=['#ffcb5c','#ff9f43','#3ee0a1','#5cc8ff','#b78cff','#ff6fa5','#fbbf24','#2dd4bf']
+    G=[(t,COL[i],d) for i,(_,_,ic,t,d,_) in enumerate(TG)]
+    it=[]; st=[]
+    for gi,(_g,f,_ic,_t,_d,tids) in enumerate(TG):
+        ks=[]
+        for tid in tids:
+            T=TOPICS[tid]; ks.append(len(it))
+            it.append(dict(e=T['ic'],n=len(it)+1,s=T['title'][:6],f=T['title']+' · '+T['mn'],k=T['mn'][:8],g=gi,h=f'{f}#{tid}',key=tid))
+        st.append((TG[gi][3],TG[gi][4],COL[gi],ks))
+    return build('topics27','27 专题',G,it,['一屏图块','完整标题','八组结构','圣约脉络','口诀词谱'],st,'八组',cols=7,ico='🗂️',fn=fn)
+
+@reg('topics-contrast.html',('after','tocmini'),'contrast14','二分 14 对')
+def m_contrast(fn):
+    pairs=[('该隐∥塞特','两条线','#ff6b6b'),('以实∥以撒','两条线','#ff6b6b'),('以扫∥雅各','两条线','#ff6b6b'),
+           ('行为∥恩典','两约','#ffcb5c'),('旧约∥新约','两约','#ffcb5c'),('律法∥福音','信息','#ff9f43'),
+           ('两座城','城','#b78cff'),('两个亚当','元首','#5cc8ff'),('两条路','道路','#3ee0a1'),
+           ('两种智慧','智慧','#fbbf24'),('税吏∥法利赛','人心','#ff6fa5'),('两国度','国','#2dd4bf'),
+           ('肉体∥圣灵','生活','#8b9cff'),('西奈∥锡安','山','#ffd27a')]
+    G=[('后裔与约','#ff6b6b','6'),('城·亚当·路','#5cc8ff','4'),('其他对照','#b78cff','4')]
+    gi=[0,0,0,0,0,0,1,1,1,2,2,2,2,1]
+    it=[dict(e='⚖️',n=k+1,s=a,f=a+' · '+b,k=b,g=gi[k],h='#contrast',key='c'+str(k)) for k,(a,b,col) in enumerate(pairs)]
+    st=[('后裔与约','三条线·两约·律法福音','#ff6b6b',[0,1,2,3,4,5]),('城亚当路智','城·亚当·路·智慧','#5cc8ff',[6,7,8,9]),('人心国度灵山','税吏·国度·肉体·锡安','#b78cff',[10,11,12,13])]
+    return build('contrast14','二分 14 对',G,it,['一屏图块','完整标题','三部结构','圣约脉络','关键词谱'],st,'',cols=7,ico='⚖️',fn=fn)
