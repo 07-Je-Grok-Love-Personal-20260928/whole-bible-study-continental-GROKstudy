@@ -1,7 +1,7 @@
 import sys
 import os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import p_timeline,p_geo,p_creeds,p_forms,p_cov,p_story,p_books,p_misc,p_gospels,p_life,p_kc,p_compare,p_stats,p_pent,p_hist,p_poet,p_proph,p_epis
+import p_timeline,p_geo,p_creeds,p_forms,p_cov,p_story,p_books,p_misc,p_gospels,p_life,p_kc,p_compare,p_stats,p_pent,p_hist,p_poet,p_proph,p_epis,p_topics
 from books import QUOTES
 from lib import SITE as S
 out={'timeline.html':p_timeline.build(),'geography.html':p_geo.build(),'creeds.html':p_creeds.build(),'forms.html':p_forms.build(),'covenant.html':p_cov.build(),'story.html':p_story.build(),'index.html':p_books.books(),'overview.html':p_misc.index(),'ot.html':p_books.stub('ot.html','ot','旧约39卷'),'nt.html':p_books.stub('nt.html','nt','新约27卷'),'memory.html':p_misc.memory()}
@@ -21,6 +21,7 @@ import p_liu
 out['panorama.html']=p_liu.build()
 import p_reader
 out.update(p_reader.build())
+out.update(p_topics.build_all())
 out['sources.html']=p_misc.sources()  # last: counts every verified quote (harmony/acts add some)
 import re as _re
 def _fix(v):
