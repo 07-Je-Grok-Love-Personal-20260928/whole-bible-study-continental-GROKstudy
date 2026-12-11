@@ -18,5 +18,5 @@ Parent: v14-20261211 (tag stays). User t31u: 专题太薄 → 深度挖掘，本
 - [x] check_verse wk390/a360/c1440 × 9 pages: 363 checks, 0 problems
 - [x] check_mm wk375/a360/c1440 TOTAL {}; one-screen fit ✓
 - [x] perf9 m390 topics/redemptive/people ~60fps, jank 0 (redemptive script 1 jank / 72ms)
-- [ ] Commit, push, redeploy surge + Netlify, move tag v14.1-20261211
+- [x] Commit dda15da, push, redeploy surge + Netlify, moved tag v14.1-20261211 → dda15da; release kept
 - [x] Screenshots topics-people / topics-comfort in /workspace/wb/shots/v14_1/
