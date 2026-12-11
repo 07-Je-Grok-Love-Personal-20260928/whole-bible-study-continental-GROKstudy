@@ -596,7 +596,7 @@ html[data-theme=violet]{--g-mt:#ffc76b;--g-mk:#ff8fa3;--g-lk:#8ec9ff;--g-jn:#d4b
 .ngb:hover,.ng.open .ngb{background:var(--card2);color:var(--ink)}
 .ng.on .ngb{background:linear-gradient(135deg,rgba(255,203,92,.26),rgba(255,111,165,.22));color:var(--ink);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
 .ng.open .ngb i{transform:rotate(180deg)}
-.ndd{display:none;position:fixed;top:calc(var(--top) - 4px);left:var(--ddx,10px);z-index:80;min-width:250px;max-width:min(330px,94vw);padding:8px;border-radius:16px;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg) 97%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.35);grid-template-columns:1fr;gap:3px;transform-origin:top left}
+.ndd{display:none;position:fixed;top:calc(var(--top) - 4px);left:var(--ddx,10px);z-index:80;min-width:250px;max-width:min(330px,94vw);max-height:min(70vh,calc(100dvh - var(--top) - 16px));overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px;border-radius:16px;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg) 97%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.35);grid-template-columns:1fr;gap:3px;transform-origin:top left}
 .ng.open>.ndd{display:grid;animation:ddin .18s var(--ease) both}
 @keyframes ddin{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
 .ndh{font-size:12px;color:var(--mut);padding:2px 8px 4px;letter-spacing:.08em}

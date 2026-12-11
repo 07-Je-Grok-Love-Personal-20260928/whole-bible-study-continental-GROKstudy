@@ -17,7 +17,7 @@ def _topic_block(tid):
     c.append('<ul class="bul">'+''.join(f'<li>{rich(p,False)}</li>' for p in t['points'])+'</ul>')
     c.append(co('mnc',f'<p class="mn" style="font-size:18px">{E(t["mn"])}</p>','口诀'))
     c.append(h3(f'{tid}-memo','速记清单'))
-    c.append('<div class="chips">'+''.join(f'<span class="chip g">{E(x)}</span>' for x in t['memo'])+'</div>')
+    c.append('<ul class="bul memo">'+''.join(f'<li><span class="chip g">{E(x)}</span></li>' for x in t['memo'])+'</ul>')
     if t.get('rows'):
         head,rows=t['rows']
         c.append(h3(f'{tid}-tbl','对照表'))
