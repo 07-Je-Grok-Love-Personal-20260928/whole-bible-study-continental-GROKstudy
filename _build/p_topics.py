@@ -1,6 +1,9 @@
 """v14.1 topic pages: hub + 8 group pages; deep 27 topics (本质核心 + 有血有肉)."""
 from lib import *
 from topics_data import GROUPS as TGROUPS, TOPICS
+from topics_deep import DEEP, PROFILES
+for _k,_d in DEEP.items():
+    TOPICS[_k].update(_d)
 
 def _chip(t):
     return f'<span class="chip">{t}</span>'
@@ -37,6 +40,33 @@ def _list_block(tid, sid, title, items, ic='•'):
     return (h3(f'{tid}-{sid}', title)
             + '<ul class="bul">'+''.join(f'<li>{rich(p,False)}</li>' for p in items)+'</ul>')
 
+
+PC=['var(--gold)','var(--sky)','var(--emer)','var(--rose)','var(--vio)','var(--teal)','var(--orange)']
+def _deep_block(tid):
+    t=TOPICS[tid]; c=[]
+    if t.get('deep'):
+        c.append(h3(f'{tid}-deep','🔎 深度挖掘 · 本质与全本展开'))
+        for i,(title,body) in enumerate(t['deep']):
+            c.append(f'<div class="card deep-card rv" style="--c:{PC[i%len(PC)]};border-left:4px solid var(--c);margin:0 0 10px"><h4 style="color:var(--c)">{E(title)}</h4><div class="prose">{rich(body,False)}</div></div>')
+    if t.get('profiles'):
+        c.append(h3(f'{tid}-profiles','👤 人物逐一档案（时代 · 圣约 · 故事 · 失败与信心 · 指向基督）'))
+        cards=[]
+        for i,(nm,ic,era,cov,story,ff,xc,refs) in enumerate(PROFILES):
+            cards.append(f'<details class="dx prof-d" style="--c:{PC[i%len(PC)]}"><summary>{ic} <b>{E(nm)}</b> <span class="chip g">{E(era)}</span></summary><div class="in prose">'
+                f'<p><b class="k">🤝 圣约位置：</b>{rich(cov,False)}</p><p><b class="k">📖 关键故事：</b>{rich(story,False)}</p>'
+                f'<p><b class="k">⚖️ 失败与信心：</b>{rich(ff,False)}</p><p><b class="k">✝️ 指向基督：</b>{rich(xc,False)}</p>'
+                f'<p><span class="chip">📜 {rich(refs,False)}</span></p></div></details>')
+        c.append(''.join(cards))
+    if t.get('deep_stories'):
+        c.append(h3(f'{tid}-stories2','🩸 更多故事'))
+        for title,body in t['deep_stories']:
+            c.append(f'<details class="dx story-d"><summary>🩸 {E(title)}</summary><div class="in prose">{rich(body,False)}</div></details>')
+    if t.get('deep_rows'):
+        head,rows=t['deep_rows']
+        c.append(h3(f'{tid}-tbl3', '📊 '+t.get('deep_rows_title','深挖对照表')))
+        c.append(table(head,[[rich(str(x),False) for x in r] for r in rows]))
+    return ''.join(c)
+
 def _topic_block(tid):
     t=TOPICS[tid]; c=[]
     c.append(h2(tid,t['ic'],t['title']))
@@ -49,6 +79,8 @@ def _topic_block(tid):
     c.append(_stage_block(tid, t.get('stages') or []))
     # vivid stories
     c.append(_stories_block(tid, t.get('stories') or []))
+    # v14.1 second pass: deep dive
+    c.append(_deep_block(tid))
     # culture
     if t.get('culture'):
         c.append(note('🏺 历史·文化背景', f'<div class="prose">{rich(t["culture"],False)}</div>','teal'))
