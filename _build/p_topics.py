@@ -1,4 +1,4 @@
-"""v14 topic pages: hub + 8 group pages covering all 27 topics."""
+"""v14.1 topic pages: hub + 8 group pages; deep 27 topics (本质核心 + 有血有肉)."""
 from lib import *
 from topics_data import GROUPS as TGROUPS, TOPICS
 
@@ -9,48 +9,108 @@ def _hero(ic, title, lead, chips):
     return (f'<section class="hero rv"><div class="chips">{"".join(_chip(x) for x in chips)}</div>'
             f'<h1>{ic} <em>{E(title)}</em></h1><p class="lead">{lead}</p></section>')
 
+def _stage_block(tid, stages):
+    if not stages: return ''
+    parts=[]
+    for i,(era,title,body) in enumerate(stages,1):
+        parts.append(
+            f'<div class="card stage" style="--i:{i}">'
+            f'<div class="chips"><span class="chip g">{E(era)}</span>'
+            f'<span class="chip">第{i}站</span></div>'
+            f'<h4>{E(title)}</h4><div class="prose">{rich(body,False)}</div></div>'
+        )
+    return (h3(f'{tid}-arc','📖 圣经脉络（逐站）')
+            + f'<div class="grid g1 rv stages-grid">{"".join(parts)}</div>')
+
+def _stories_block(tid, stories):
+    if not stories: return ''
+    parts=[]
+    for title,body in stories:
+        parts.append(
+            f'<details class="dx story-d"><summary>🩸 {E(title)}</summary>'
+            f'<div class="in prose">{rich(body,False)}</div></details>'
+        )
+    return h3(f'{tid}-stories','有血有肉 · 关键故事') + ''.join(parts)
+
+def _list_block(tid, sid, title, items, ic='•'):
+    if not items: return ''
+    return (h3(f'{tid}-{sid}', title)
+            + '<ul class="bul">'+''.join(f'<li>{rich(p,False)}</li>' for p in items)+'</ul>')
+
 def _topic_block(tid):
     t=TOPICS[tid]; c=[]
     c.append(h2(tid,t['ic'],t['title']))
-    c.append(note('💎 一句话核心',f'<p class="key" style="font-size:17px;font-family:var(--serif)">{E(t["core"])}</p>','gold'))
-    c.append(h3(f'{tid}-pts','要点'))
+    c.append(note('💎 一句话核心',
+        f'<p class="key" style="font-size:17px;font-family:var(--serif)">{E(t["core"])}</p>','gold'))
+    # essence points
+    c.append(h3(f'{tid}-pts','要点（本质）'))
     c.append('<ul class="bul">'+''.join(f'<li>{rich(p,False)}</li>' for p in t['points'])+'</ul>')
+    # deep arc
+    c.append(_stage_block(tid, t.get('stages') or []))
+    # vivid stories
+    c.append(_stories_block(tid, t.get('stories') or []))
+    # culture
+    if t.get('culture'):
+        c.append(note('🏺 历史·文化背景', f'<div class="prose">{rich(t["culture"],False)}</div>','teal'))
+    # christ
+    if t.get('christ'):
+        c.append(note('✝️ 基督中心成全', f'<div class="prose">{rich(t["christ"],False)}</div>','gold'))
+    # hard points
+    c.append(_list_block(tid,'hard','⚠️ 难点与常见误解', t.get('hard') or []))
+    # apply guilt-grace-gratitude
+    if t.get('apply'):
+        c.append(note('🙏 罪·救赎·感恩（应用）', f'<div class="prose">{rich(t["apply"],False)}</div>','vio'))
+    # memory
     c.append(co('mnc',f'<p class="mn" style="font-size:18px">{E(t["mn"])}</p>','口诀'))
     c.append(h3(f'{tid}-memo','速记清单'))
     c.append('<ul class="bul memo">'+''.join(f'<li><span class="chip g">{E(x)}</span></li>' for x in t['memo'])+'</ul>')
+    # tables
     if t.get('rows'):
         head,rows=t['rows']
         c.append(h3(f'{tid}-tbl','对照表'))
         c.append(table(head,[[rich(str(x),False) for x in r] for r in rows]))
+    if t.get('rows2'):
+        head,rows=t['rows2']
+        c.append(h3(f'{tid}-tbl2', t.get('rows2_title') or '进阶对照'))
+        c.append(table(head,[[rich(str(x),False) for x in r] for r in rows]))
+    # mermaid visuals
     if t.get('mer'):
         c.append(mer(t['mer'],'可视化：'+t['title']))
+    if t.get('mer2'):
+        c.append(mer(t['mer2'], t.get('mer2_cap') or ('可视化二：'+t['title'])))
+    # confessional anchors
     if t.get('conf'):
         c.append(h3(f'{tid}-conf','信条锚点（原文出自 ccifellowship.org）'))
         c.append(confref(t['conf']))
+    # optional westminster supplement note (not verbatim assert)
+    if t.get('wcf'):
+        c.append(note('📎 威斯敏斯特补充（非本站信条原文校验范围）',
+                      f'<p class="srcline">{rich(t["wcf"],False)}</p>'))
     if t.get('links'):
         c.append(note('🔗 互链', '<p>'+' · '.join(f'<a href="{h}">{E(lab)}</a>' for h,lab in t['links'])+'</p>'))
-    return '\n'.join(c)
+    return chr(10).join(c)
 
 def hub():
     c=[]
     c.append(_hero('🗂️','圣经专题总览',
-        '八组 · <span class="key">27 个贯穿全本的专题</span>：救赎史主线、应许传递、地与国、敬拜同在、对立选择、苦难安慰、记号象征、人物图谱。'
-        '每题一句话核心 + 要点 + 口诀 + 速记清单；欧陆改革宗圣约与救赎史收束。',
-        ['专题','圣约神学','圣经神学','记忆地图']))
+        '八组 · <span class="key">27 个贯穿全本的专题</span>（v14.1 深挖）：每题含核心·圣经脉络·故事血肉·文化·基督成全·难点·罪救赎感恩·口诀·图谱。'
+        '欧陆改革宗圣约与救赎史收束。',
+        ['专题','圣约神学','圣经神学','记忆地图','v14.1']))
     c.append(legend_box())
     c.append(h2('how','🧭','怎么用这组专题'))
     c.append(co('core','<p>'+rich('先看**总览记忆地图**（五种模式），再进各组细页。'
         '==血脉≠家族==：谱系收窄 vs 家中传承。'
-        '二分页收录全部对照。与 <a href="story.html">救赎大故事</a>、<a href="covenant.html">圣约神学</a>交叉阅读。',False)+'</p>','读法'))
-    # 8 group cards
+        '二分页收录全部对照。与 <a href="story.html">救赎大故事</a>、<a href="covenant.html">圣约神学</a>交叉阅读。'
+        '每题先抓住==一句话核心==，再展开脉络与故事。',False)+'</p>','读法'))
+    # 8 group cards — icon-only chips to avoid multi-row wrap overflow
     c.append(h2('groups','八','八组入口'))
     cards=[]
     for gid,fn,ic,title,desc,tids in TGROUPS:
         n=len(tids)
-        chips=''.join(f'<span class="chip">{TOPICS[t]["ic"]} {E(TOPICS[t]["title"][:6])}</span>' for t in tids[:5])
-        if n>5: chips+=f'<span class="chip">+{n-5}</span>'
+        chips=''.join(f'<span class="chip" title="{E(TOPICS[t]["title"])}">{TOPICS[t]["ic"]}</span>' for t in tids)
         cards.append(f'<a class="card tile" href="{fn}"><div class="big">{ic}</div><h4>{E(title)}</h4>'
-                     f'<p>{E(desc)} · <b>{n}</b> 题</p><div class="chips" style="margin-top:6px">{chips}</div></a>')
+                     f'<p>{E(desc)} · <b>{n}</b> 题</p>'
+                     f'<div class="chips card-chips" style="margin-top:6px">{chips}</div></a>')
     c.append('<div class="grid g3 rv">'+''.join(cards)+'</div>')
     # full index table
     c.append(h2('index','📋','27 题完整索引'))
@@ -58,7 +118,9 @@ def hub():
     for i,(gid,fn,ic,title,_,tids) in enumerate(TGROUPS,1):
         for j,tid in enumerate(tids,1):
             t=TOPICS[tid]
-            rows.append([f'{i}.{j}',f'{t["ic"]} <a href="{fn}#{tid}">{E(t["title"])}</a>',E(t['core'][:42]+'…'),E(t['mn'])])
+            core=t['core']
+            short=core if len(core)<=48 else core[:46]+'…'
+            rows.append([f'{i}.{j}',f'{t["ic"]} <a href="{fn}#{tid}">{E(t["title"])}</a>',E(short),E(t['mn'])])
     c.append(table(['#','专题','核心（摘）','口诀'],rows))
     c.append(h2('extra','✨','可继续延伸（本版卡片）'))
     c.append('<div class="grid g2">'+''.join(
@@ -70,7 +132,7 @@ def hub():
     c.append(note('➡️ 开始','<p><a class="btn on" href="topics-redemptive.html">🌊 从救赎史主线开始</a> · '
                   '<a class="btn" href="topics-contrast.html">⚖️ 二分全表</a> · '
                   '<a class="btn" href="story.html">🧭 救赎大故事</a></p>'))
-    c.append(prov('专题内容为欧陆改革宗圣经神学整理；信条引文逐字自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>；'
+    c.append(prov('专题内容为欧陆改革宗圣经神学整理（v14.1 深挖）；信条引文逐字自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>；'
                   '并参考 ccreformed.org、reformedbeginner.net、canrc.org、urcna.org、wts.edu、canadianreformedseminary.ca 等公开教学传统。威斯敏斯特标准仅作补充参照。'))
     return page('topics.html','圣经专题总览',''.join(c))
 
@@ -78,10 +140,11 @@ def group_page(gid):
     meta=[g for g in TGROUPS if g[0]==gid][0]
     _gid,fn,ic,title,desc,tids=meta
     c=[]
-    chips=['专题',title,'欧陆改革宗','GROKstudy']
-    c.append(_hero(ic,title,f'{E(desc)}。本组 <b>{len(tids)}</b> 题，每题含核心·要点·口诀·速记·可视化与信条锚点。',chips))
+    chips=['专题',title,'欧陆改革宗','v14.1']
+    c.append(_hero(ic,title,
+        f'{E(desc)}。本组 <b>{len(tids)}</b> 题：每题含核心·圣经脉络·故事·文化·基督成全·难点·应用·口诀·可视化与信条锚点。',
+        chips))
     c.append(legend_box())
-    # mini nav among 8 groups
     c.append('<div class="gsw" role="navigation" aria-label="专题组切换"><b>🗂️ 专题组：</b>'+
              ''.join(f'<a href="{f}" class="{"on" if f==fn else ""}">{i} {E(t)}</a>' for g,f,i,t,_d,_ts in TGROUPS)+'</div>')
     c.append(h2('tocmini','📑',f'{title} · 本组目录'))
@@ -91,12 +154,11 @@ def group_page(gid):
                      f'<span>{E(TOPICS[tid]["mn"])}</span></a>' for tid in tids)+'</div>')
     for tid in tids:
         c.append(_topic_block(tid))
-    # cross group links
     others=[(f,i,t) for g,f,i,t,_d,_ts in TGROUPS if f!=fn]
     c.append(h2('more','➡️','其他专题组'))
     c.append('<div class="chips">'+''.join(f'<a class="btn" href="{f}">{i} {E(t)}</a>' for f,i,t in others)+
              '<a class="btn on" href="topics.html">🗂️ 返回总览</a></div>')
-    c.append(prov('本组专题为欧陆改革宗圣经/圣约神学整理；信条原文见各「信条锚点」折叠块（ccifellowship.org）。'))
+    c.append(prov('本组专题为欧陆改革宗圣经/圣约神学整理（v14.1）；信条原文见各「信条锚点」折叠块（ccifellowship.org）。'))
     return page(fn,title,''.join(c))
 
 def build_all():

@@ -125,6 +125,11 @@ main{flex:1;min-width:0;padding:16px clamp(10px,1.8vw,28px) 70px}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--rose),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{font-size:clamp(14.5px,1.45vw,18px);color:var(--ink2);max-width:1100px;margin:0 0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.card-chips{flex-wrap:nowrap;overflow:hidden;max-width:100%;scrollbar-width:none}
+.card-chips::-webkit-scrollbar{display:none}
+.stages-grid .card.stage{padding:12px 14px}
+.stages-grid .card.stage h4{margin:6px 0 4px;font-size:15px}
+.story-d>summary{cursor:pointer;font-weight:600}
 .chip{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);font-size:12.5px;color:var(--ink2);max-width:100%}
 .chip.g{border-color:rgba(255,203,92,.6);color:var(--gold2)}
 /* headings */
