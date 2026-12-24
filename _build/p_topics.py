@@ -1,7 +1,7 @@
-"""v14.1 topic pages: hub + 8 group pages; deep 27 topics (本质核心 + 有血有肉)."""
+"""v14.2 topic pages: hub + 8 group pages; deep 27 topics (本质核心 + 有血有肉)."""
 from lib import *
 from topics_data import GROUPS as TGROUPS, TOPICS
-from topics_deep import DEEP, PROFILES
+from topics_deep import DEEP, PROFILES, PROFILES_V142
 for _k,_d in DEEP.items():
     TOPICS[_k].update(_d)
 
@@ -48,14 +48,35 @@ def _deep_block(tid):
         c.append(h3(f'{tid}-deep','🔎 深度挖掘 · 本质与全本展开'))
         for i,(title,body) in enumerate(t['deep']):
             c.append(f'<div class="card deep-card rv" style="--c:{PC[i%len(PC)]};border-left:4px solid var(--c);margin:0 0 10px"><h4 style="color:var(--c)">{E(title)}</h4><div class="prose">{rich(body,False)}</div></div>')
-    if t.get('profiles'):
-        c.append(h3(f'{tid}-profiles','👤 人物逐一档案（时代 · 圣约 · 故事 · 失败与信心 · 指向基督）'))
+    if t.get('contrast_14'):
+        c.append(h3(f'{tid}-c14','⚖️ 十四组二分 · 逐一深挖（正典 · 圣约 · 基督 · 误解 · 应用）'))
         cards=[]
-        for i,(nm,ic,era,cov,story,ff,xc,refs) in enumerate(PROFILES):
-            cards.append(f'<details class="dx prof-d" style="--c:{PC[i%len(PC)]}"><summary>{ic} <b>{E(nm)}</b> <span class="chip g">{E(era)}</span></summary><div class="in prose">'
-                f'<p><b class="k">🤝 圣约位置：</b>{rich(cov,False)}</p><p><b class="k">📖 关键故事：</b>{rich(story,False)}</p>'
-                f'<p><b class="k">⚖️ 失败与信心：</b>{rich(ff,False)}</p><p><b class="k">✝️ 指向基督：</b>{rich(xc,False)}</p>'
-                f'<p><span class="chip">📜 {rich(refs,False)}</span></p></div></details>')
+        for i,(title,body) in enumerate(t['contrast_14']):
+            paras=''.join(f'<p>{rich(ln,False)}</p>' for ln in body.split('\n') if ln.strip())
+            cards.append(f'<details class="dx prof-d" style="--c:{PC[i%len(PC)]}"><summary>⚖️ <b>{E(title)}</b></summary><div class="in prose">{paras}</div></details>')
+        c.append(''.join(cards))
+    if t.get('people_timeline_mer'):
+        c.append(mer(t['people_timeline_mer'],'可视化：40 位重要人物救赎史脉络时间轴'))
+    if t.get('profiles'):
+        c.append(h3(f'{tid}-profiles',f'👤 {len(PROFILES_V142)} 位重要人物完整档案（背景呼召 · 叙事脉络 · 关系 · 失败信心 · 圣约 · 基督 · 应用 · 口诀）'))
+        cards=[]
+        for i,p in enumerate(PROFILES_V142):
+            cards.append(
+                f'<details class="dx prof-d" style="--c:{PC[i%len(PC)]}">'
+                f'<summary>{p["ic"]} <b>{i+1}. {E(p["nm"])}</b> <span class="chip g">{E(p["era"])}</span></summary>'
+                f'<div class="in prose">'
+                f'<p><b class="k">📍 时代与地点：</b>{E(p["era"])} · {E(p["place"])}</p>'
+                f'<p><b class="k">📣 背景与呼召：</b>{rich(p["calling"],False)}</p>'
+                f'<p><b class="k">📖 关键事件：</b>{rich(p["events"],False)}</p>'
+                f'<p><b class="k">👥 重要关系：</b>{rich(p["relations"],False)}</p>'
+                f'<p><b class="k">⚖️ 失败与信心：</b>{rich(p["ff"],False)}</p>'
+                f'<p><b class="k">🤝 圣约位置：</b>{rich(p["cov"],False)}</p>'
+                f'<p><b class="k">✝️ 预表与指向基督：</b>{rich(p["xc"],False)}</p>'
+                f'<p><b class="k">🙏 属灵功课：</b>{rich(p["lessons"],False)}</p>'
+                f'<p><b class="k">🎵 速记口诀：</b><span class="mn">{E(p["mn"])}</span></p>'
+                f'<p><span class="chip">📜 核心经文：{rich(p["refs"],False)}</span></p>'
+                f'</div></details>'
+            )
         c.append(''.join(cards))
     if t.get('deep_stories'):
         c.append(h3(f'{tid}-stories2','🩸 更多故事'))
@@ -79,7 +100,7 @@ def _topic_block(tid):
     c.append(_stage_block(tid, t.get('stages') or []))
     # vivid stories
     c.append(_stories_block(tid, t.get('stories') or []))
-    # v14.1 second pass: deep dive
+    # v14.2 second pass: deep dive
     c.append(_deep_block(tid))
     # culture
     if t.get('culture'):
@@ -125,9 +146,9 @@ def _topic_block(tid):
 def hub():
     c=[]
     c.append(_hero('🗂️','圣经专题总览',
-        '八组 · <span class="key">27 个贯穿全本的专题</span>（v14.1 深挖）：每题含核心·圣经脉络·故事血肉·文化·基督成全·难点·罪救赎感恩·口诀·图谱。'
+        '八组 · <span class="key">27 个贯穿全本的专题</span>（v14.2 深挖）：每题含核心·圣经脉络·故事血肉·文化·基督成全·难点·罪救赎感恩·口诀·图谱。'
         '欧陆改革宗圣约与救赎史收束。',
-        ['专题','圣约神学','圣经神学','记忆地图','v14.1']))
+        ['专题','圣约神学','圣经神学','记忆地图','v14.2']))
     c.append(legend_box())
     c.append(h2('how','🧭','怎么用这组专题'))
     c.append(co('core','<p>'+rich('先看**总览记忆地图**（五种模式），再进各组细页。'
@@ -164,7 +185,7 @@ def hub():
     c.append(note('➡️ 开始','<p><a class="btn on" href="topics-redemptive.html">🌊 从救赎史主线开始</a> · '
                   '<a class="btn" href="topics-contrast.html">⚖️ 二分全表</a> · '
                   '<a class="btn" href="story.html">🧭 救赎大故事</a></p>'))
-    c.append(prov('专题内容为欧陆改革宗圣经神学整理（v14.1 深挖）；信条引文逐字自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>；'
+    c.append(prov('专题内容为欧陆改革宗圣经神学整理（v14.2 深挖）；信条引文逐字自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>；'
                   '并参考 ccreformed.org、reformedbeginner.net、canrc.org、urcna.org、wts.edu、canadianreformedseminary.ca 等公开教学传统。威斯敏斯特标准仅作补充参照。'))
     return page('topics.html','圣经专题总览',''.join(c))
 
@@ -172,7 +193,7 @@ def group_page(gid):
     meta=[g for g in TGROUPS if g[0]==gid][0]
     _gid,fn,ic,title,desc,tids=meta
     c=[]
-    chips=['专题',title,'欧陆改革宗','v14.1']
+    chips=['专题',title,'欧陆改革宗','v14.2']
     c.append(_hero(ic,title,
         f'{E(desc)}。本组 <b>{len(tids)}</b> 题：每题含核心·圣经脉络·故事·文化·基督成全·难点·应用·口诀·可视化与信条锚点。',
         chips))
@@ -190,7 +211,7 @@ def group_page(gid):
     c.append(h2('more','➡️','其他专题组'))
     c.append('<div class="chips">'+''.join(f'<a class="btn" href="{f}">{i} {E(t)}</a>' for f,i,t in others)+
              '<a class="btn on" href="topics.html">🗂️ 返回总览</a></div>')
-    c.append(prov('本组专题为欧陆改革宗圣经/圣约神学整理（v14.1）；信条原文见各「信条锚点」折叠块（ccifellowship.org）。'))
+    c.append(prov('本组专题为欧陆改革宗圣经/圣约神学整理（v14.2）；信条原文见各「信条锚点」折叠块（ccifellowship.org）。'))
     return page(fn,title,''.join(c))
 
 def build_all():
