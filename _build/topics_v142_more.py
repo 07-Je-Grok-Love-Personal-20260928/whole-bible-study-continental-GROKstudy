@@ -1,17 +1,21 @@
 # -*- coding: utf-8 -*-
 """v14.2 deep expansion: land/kingdom/rest + atlases + signs/worship/promise targeted deepening."""
 
-PEOPLE_TIMELINE_MER = """flowchart LR
+PEOPLE_TIMELINE_MER = """flowchart TB
   subgraph S1["创造与族长"]
+    direction LR
     A1["🧑亚当·👩夏娃"]-->A2["🚢挪亚·🌪️约伯"]-->A3["⭐亚伯拉罕·👵撒拉"]-->A4["🐑以撒·🤼雅各·🧥约瑟"]
   end
   subgraph S2["出埃·士师·王国"]
+    direction LR
     B1["🪨摩西·🕯️亚伦·🛡️约书亚"]-->B2["🌴底波拉·🌾基甸·💪参孙·🌾路得"]-->B3["🙏哈拿·📯撒母耳·👑扫罗"]-->B4["🎵大卫·🏛️所罗门"]
   end
   subgraph S3["先知·被掳·归回"]
+    direction LR
     C1["🔥以利亚·🫗以利沙·🐋约拿"]-->C2["📜以赛亚·🛡️希西家·📖约西亚"]-->C3["😢耶利米·👁️以西结·🦁但以理"]-->C4["👸以斯帖·📜以斯拉·🧱尼希米"]
   end
   subgraph S4["福音与使徒教会"]
+    direction LR
     D1["🌹马利亚·🕊️施洗约翰"]-->D2["✝️耶稣基督（中心与成全）"]-->D3["🔑彼得·🪨司提反"]-->D4["✉️保罗·🔥提摩太·🦅约翰"]
   end
   S1-->S2-->S3-->S4"""

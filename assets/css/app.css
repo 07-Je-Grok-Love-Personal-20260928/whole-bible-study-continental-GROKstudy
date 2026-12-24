@@ -1501,3 +1501,9 @@ html.plain .bvr{color:inherit}
 .lgbar>span.ar{flex:0 0 auto;padding:0 6px;font-size:11px}
 @media (prefers-reduced-motion:reduce){.trans.run li{animation:none}}
 .srcr{display:flex;justify-content:flex-end;margin:4px 0 0}
+
+/* v14.2 scroll smoothness: incremental layout for deep topic cards & collapsible profiles */
+.deep-card,details.dx,.stages-grid>.stage{content-visibility:auto;contain-intrinsic-size:auto 76px}
+details.dx[open]{contain-intrinsic-size:auto 320px}
+/* v14.2: people timeline stays readable on phones — keep natural size and scroll sideways */
+@media (max-width:760px){.mersvg svg[viewBox="0 0 1356 734"]{width:1080px!important;max-width:none!important;margin:0}}

@@ -63,7 +63,7 @@ def _deep_block(tid):
         for i,p in enumerate(PROFILES_V142):
             cards.append(
                 f'<details class="dx prof-d" style="--c:{PC[i%len(PC)]}">'
-                f'<summary>{p["ic"]} <b>{i+1}. {E(p["nm"])}</b> <span class="chip g">{E(p["era"])}</span></summary>'
+                f'<summary>{p["ic"]} <b>{i+1}. {E(p["nm"])}</b> <span class="chip g">{E(p["era"].split("（")[0])}</span></summary>'
                 f'<div class="in prose">'
                 f'<p><b class="k">📍 时代与地点：</b>{E(p["era"])} · {E(p["place"])}</p>'
                 f'<p><b class="k">📣 背景与呼召：</b>{rich(p["calling"],False)}</p>'
@@ -74,7 +74,7 @@ def _deep_block(tid):
                 f'<p><b class="k">✝️ 预表与指向基督：</b>{rich(p["xc"],False)}</p>'
                 f'<p><b class="k">🙏 属灵功课：</b>{rich(p["lessons"],False)}</p>'
                 f'<p><b class="k">🎵 速记口诀：</b><span class="mn">{E(p["mn"])}</span></p>'
-                f'<p><span class="chip">📜 核心经文：{rich(p["refs"],False)}</span></p>'
+                f'<p><b class="k">📜 核心经文：</b>{rich(p["refs"],False)}</p>'
                 f'</div></details>'
             )
         c.append(''.join(cards))

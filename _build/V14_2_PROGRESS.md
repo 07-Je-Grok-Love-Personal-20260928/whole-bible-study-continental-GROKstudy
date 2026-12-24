@@ -28,3 +28,10 @@ Parent: v14.1-20261211 (main 3235ac0, tag stays). User t32u: 继续做，继续�
 - [ ] Update README (整本圣经研读-20261223-v14.2-GROKstudy), commit, push, tag v14.2-20261223 + release
 - [ ] Deploy GH Pages, Surge whole-bible-study-20261223-v14-2-grokstudy.surge.sh, NEW Netlify site whole-bible-study-20261223-v14-2-grokstudy
 - [ ] Verify all 3 URLs return 200 and show v14.2
+
+## Resume 2026-12-23 20:08 (finisher)
+- Inspected uncommitted diffs: README v14.2 retitle + notes (keep); p_topics.py profile era chip shortened + refs line un-chipped (keep); app.css content-visibility for deep cards/details (keep); 59 rcuv json = key-order only, semantically identical; sources.html verse count 10,124->10,126; topics-people.html = chip change.
+- Rebuilt: build exit 0; 193 quotes verbatim; RCUV needed 10132 embedded 10126 missing 6; links 25548 broken 0; Liu 76 100%.
+- Previous check_layout.py (pid 520251, 12 profiles x 9 topic pages) still running; waiting for it, no duplicate.
+
+- Rebuild 20:5x (finisher): exit 0; 193 quotes; RCUV missing 6; links 25548 broken 0; Liu 76 100%; 40 prof-d profiles; no CNAME.
