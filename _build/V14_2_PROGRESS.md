@@ -35,3 +35,6 @@ Parent: v14.1-20261211 (main 3235ac0, tag stays). User t32u: 继续做，继续�
 - Previous check_layout.py (pid 520251, 12 profiles x 9 topic pages) still running; waiting for it, no duplicate.
 
 - Rebuild 20:5x (finisher): exit 0; 193 quotes; RCUV missing 6; links 25548 broken 0; Liu 76 100%; 40 prof-d profiles; no CNAME.
+
+- DEPLOY DONE (finisher): commit 29c6d29 pushed main; tag v14.2-20261223 + release; surge whole-bible-study-20261223-v14-2-grokstudy.surge.sh; NEW netlify whole-bible-study-20261223-v14-2-grokstudy id ff432026-d291-4e3a-ba8d-7c06dad3c7ec; stage /workspace/wb/stage142 (no CNAME). 3 hosts x index/topics/topics-people 200, ?v=v14.2, prof-d=40. GH Pages built 29c6d29.
+- Leftovers (finisher): layout rerun topics-people.html, 12 profiles (wk375/390/390s/430, a360/390/412, c768..c1920), profiles expandable: TOTAL {}. Screenshots retaken in /workspace/wb/shots/v14_2/ (profile expanded m390+d1440, contrast, comfort). Redemptive scripted long task (~65ms) not investigated further.
