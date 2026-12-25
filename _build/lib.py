@@ -1,5 +1,5 @@
 import json,re,html
-V='v14.3'; DATE='2026-12-24'
+V='v15'; DATE='2026-12-25'
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 CCI=os.path.join(HERE,'data','cci')+'/'
@@ -170,11 +170,14 @@ LEGEND_EM=('<div class="legend-em">'+''.join(f'<div class="lgrp"><b class="lgh">
  +'<div class="lgrp lgco"><b class="lgh">🗂️ 框<small>整段的性质</small></b><div class="lgi pills">'+''.join(f'<span class="pill co {k}">{v[0]}{v[1]}框</span>' for k,v in CO.items())+'</div></div>'
  +'<p class="lgtip">🙈 <b>背诵模式</b>（顶栏 🙈 或 🎨 面板）：遮住「必背层」与关键词，点一下揭开、再点遮回；左下角显示本页已揭开进度。先遮着自测，再揭开核对。</p></div>')
 _MINI=[('<b class="k">粗体金</b>','关键词'),('<mark class="hy">黄底</mark>','核心句'),('<span class="cx">紫粗</span>','术语'),('<span class="ud">金双线</span>','定义'),('<span class="kch">核心章</span>','钥节'),('<span class="ub">蓝虚线</span>','年代'),('<mark class="hb">蓝底</mark>','人地'),('<span class="uo">橙粗线</span>','对比'),('<span class="uw">红波浪</span>','易错'),('<span class="ug">绿实线</span>','恩典'),('<mark class="hg">绿底</mark>','应用')]
-def legend_mini():
-    """v12: always-visible one-line marking legend (scrolls sideways on narrow screens)"""
+def _legend_mini_html():
     return '<div class="lgmini" role="note" aria-label="标注图例速览"><b>🎨</b>'+''.join(f'<span>{a}<small>{b}</small></span>' for a,b in _MINI)+'</div>'
+def legend_mini():
+    """v15: emits marker so provsec() places the legend unobtrusively at the very bottom of the page."""
+    return '<!--LEG:mini-->'
 def legend_box(open_=False):
-    return legend_mini()+f'<details class="dx legendbox"{" open" if open_ else ""}><summary>🎨 笔记式标注图例（颜色编码说明）</summary><div class="in">{LEGEND_EM}</div></details>'
+    """v15: emits marker so provsec() places the legend unobtrusively at the very bottom of the page."""
+    return '<!--LEG:full-->'
 def wrap_sections(c):
     parts=re.split(r'(?=<h2 class="h)',c)
     def bal(p): return all(p.count('<'+t)==p.count('</'+t+'>') for t in ('div','section','details','article','figure','table'))
@@ -242,9 +245,12 @@ def prov(h): return f'<!--PV-->{h}<!--/PV-->'
 def provsec(content):
     bl=[];[bl.append(x) for x in re.findall(r'<!--PV-->(.*?)<!--/PV-->',content,flags=re.S) if x not in bl]
     ks=[];[ks.append(k) for k in re.findall(r'<!--PK:(\w+)-->',content) if k not in ks]
+    has_leg=('<!--LEG:full-->' in content) or ('<!--LEG:mini-->' in content)
     content=re.sub(r'<!--PV-->.*?<!--/PV-->','',content,flags=re.S); content=re.sub(r'<!--PK:\w+-->','',content)
+    content=content.replace('<!--LEG:full-->','').replace('<!--LEG:mini-->','')
     items=[f'<div class="srci">{x}</div>' for x in bl]+[f'<div class="srci">{PROVN[k]}</div>' for k in ks]+[VNOTE]
-    return content+h2('srcnote','📚','出处与说明',f'出处与说明')+f'<details class="dx srcft"><summary>📚 本页出处、转载与方法说明 <span class="tag">{len(items)} 条</span></summary><div class="in srcl">{"".join(items)}</div></details>'
+    leg_html=(f'<details class="dx legendbox"><summary>🎨 笔记式标注图例（颜色编码说明）</summary><div class="in">{_legend_mini_html()}{LEGEND_EM}</div></details>') if has_leg else ''
+    return content+h2('srcnote','📚','出处与说明',f'出处与说明')+f'<details class="dx srcft"><summary>📚 本页出处、转载与方法说明 <span class="tag">{len(items)} 条</span></summary><div class="in srcl">{"".join(items)}</div></details>'+leg_html
 def page(fn,title,content,extra_head='',scripts='',cv=True):
     content=__import__('mm').inject(fn,content)
     content=provsec(content)

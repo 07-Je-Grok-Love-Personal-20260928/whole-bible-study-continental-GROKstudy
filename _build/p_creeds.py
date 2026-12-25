@@ -39,7 +39,7 @@ def build():
     c=[]
     c.append('''<section class="hero reveal"><div class="chips"><span class="chip g">🕊️ 三大普世信经</span><span class="chip">干净版 · 背诵版</span><span class="chip">深度对比</span><span class="chip">与三项联合信条的关系</span></div>
 <h1>三大普世信经：<em>大公教会共同的“信仰语法”</em></h1><p class="lead">比利时信条第9条明言：改革宗教会“甘愿接受”这三个信经。它们不是圣经之外的新启示，而是教会对圣经核心的<span class="key">总结、防护与认信</span>——使徒信经说“信什么”，尼西亚信经说“基督是谁”，亚他那修信经说“如何正确地说三一与道成肉身”。</p></section>''')
-    c.append(note('🧭 使用方法','<p>① 先通读干净版；② 点 <b>🙈 遮盖背诵模式</b>，逐句默背，点击一句即可揭开；③ 用下方“关键词钩子”自测；④ 到 <a href="memory.html">记忆·测验</a> 做信经填空题。</p>','gold'))
+    c.append(prov('<b>🧭 本页使用方法</b>：① 先通读干净版；② 点 <b>🙈 遮盖背诵模式</b>，逐句默背，点击一句即可揭开；③ 用各信经下方“关键词钩子”自测；④ 到 <a href="memory.html">记忆·测验</a> 做信经填空题。'))
     c.append(legend_box())
     c.append(h2('texts','📜','三大信经 · 干净阅读版'))
     c.append(h3('apostles','🌱 使徒信经'))

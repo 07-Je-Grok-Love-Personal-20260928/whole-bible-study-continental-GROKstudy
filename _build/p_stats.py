@@ -18,7 +18,7 @@ def build():
       '本页所有数字都<b class="k">由可引用的数据计算</b>：章数来自本站 66 卷资料，经节数采用 <a href="'+SRC_V+'" target="_blank" rel="noopener">KJV 通行分节（Bible SuperSearch）</a>，旧约引用统计采用改革宗学者 <a href="'+SRC_N+'" target="_blank" rel="noopener">Roger Nicole（1958）</a>。<span class="uw">约略值都会标明</span>。'))
     c.append(legend_box())
     c.append(stats([('66','卷书（旧约39＋新约27）','📚','var(--gold)'),(f'{sum(b["ch"] for b in BOOKS):,}','章（旧约929＋新约260）','📖','var(--sky)'),(f'{tot:,}','节（KJV 分节）','🔢','var(--emer)'),(f'{ot:,}','旧约节数','📜','var(--vio)'),(f'{nt:,}','新约节数','✝️','var(--rose)'),('约1,500年','成书跨度（约1446 BC–AD 95）','⏳','var(--gold)')]))
-    c.append(co('info','<p>'+rich(f'和合本的章节划分沿用 KJV 系统，章数同为 1,189；个别经节分界可能略有差异，本页节数以 KJV 为准。旧约占全本节数的 **{ot/tot*100:.1f}%**，新约占 **{nt/tot*100:.1f}%**。',False)+'</p>','说明'))
+    c.append(prov(f'<b>📊 章节分界说明</b>：和合本的章节划分沿用 KJV 系统，章数同为 1,189；个别经节分界可能略有差异，本页节数以 KJV 为准。旧约占全本节数的 <b>{ot/tot*100:.1f}%</b>，新约占 <b>{nt/tot*100:.1f}%</b>。'))
     # chapters & verses
     c.append(h2('size','📏','篇幅：每卷多少章、多少节'))
     c.append(h3('chap','66 卷章数'))

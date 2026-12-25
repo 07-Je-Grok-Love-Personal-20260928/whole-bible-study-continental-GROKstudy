@@ -1515,3 +1515,7 @@ details.dx:not([open]){content-visibility:visible}
 details.dx[open]{contain-intrinsic-size:auto 320px}
 /* v14.2: people timeline stays readable on phones — keep natural size and scroll sideways */
 @media (max-width:760px){.mersvg svg[viewBox="0 0 1356 734"]{width:1080px!important;max-width:none!important;margin:0}}
+
+/* v15: guarantee high contrast on light-mode Mermaid mindmap root nodes */
+.mersvg.ml .section-root :is(rect,path,circle,polygon){fill:#ebe4fb!important;stroke:#6b4fc4!important}
+.mersvg.ml .section-root :is(text,tspan,span,div,.nodeLabel){fill:#1a1d2e!important;color:#1a1d2e!important}
