@@ -34,3 +34,17 @@ for k, v in DEEP_MORE.items():
 
 # People timeline visual
 DEEP.setdefault('people', {})['people_timeline_mer'] = PEOPLE_TIMELINE_MER
+
+# v14.3 deepening pass: topics-redemptive.html (all 5 redemptive-history spine topics)
+from topics_v143_redemptive import REDEMPTIVE_V143
+for k, v in REDEMPTIVE_V143.items():
+    d = DEEP.setdefault(k, {})
+    if v.get('extra_deep'):
+        d['deep'] = list(d.get('deep') or []) + list(v['extra_deep'])
+    if v.get('extra_stories'):
+        d['deep_stories'] = list(d.get('deep_stories') or []) + list(v['extra_stories'])
+    if v.get('extra_hard'):
+        d['extra_hard'] = list(d.get('extra_hard') or []) + list(v['extra_hard'])
+    for fk in ('deep_rows', 'deep_rows_title', 'mer2', 'mer2_cap'):
+        if v.get(fk):
+            d[fk] = v[fk]

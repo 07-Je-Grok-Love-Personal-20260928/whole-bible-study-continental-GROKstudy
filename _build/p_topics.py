@@ -1,9 +1,12 @@
-"""v14.2 topic pages: hub + 8 group pages; deep 27 topics (本质核心 + 有血有肉)."""
+"""v14.3 topic pages: hub + 8 group pages; deep 27 topics (本质核心 + 有血有肉)."""
 from lib import *
 from topics_data import GROUPS as TGROUPS, TOPICS
 from topics_deep import DEEP, PROFILES, PROFILES_V142
 for _k,_d in DEEP.items():
+    _eh = _d.get('extra_hard')
     TOPICS[_k].update(_d)
+    if _eh:
+        TOPICS[_k]['hard'] = list(TOPICS[_k].get('hard') or []) + list(_eh)
 
 def _chip(t):
     return f'<span class="chip">{t}</span>'
@@ -100,7 +103,7 @@ def _topic_block(tid):
     c.append(_stage_block(tid, t.get('stages') or []))
     # vivid stories
     c.append(_stories_block(tid, t.get('stories') or []))
-    # v14.2 second pass: deep dive
+    # v14.3 second pass: deep dive
     c.append(_deep_block(tid))
     # culture
     if t.get('culture'):
@@ -146,9 +149,9 @@ def _topic_block(tid):
 def hub():
     c=[]
     c.append(_hero('🗂️','圣经专题总览',
-        '八组 · <span class="key">27 个贯穿全本的专题</span>（v14.2 深挖）：每题含核心·圣经脉络·故事血肉·文化·基督成全·难点·罪救赎感恩·口诀·图谱。'
+        '八组 · <span class="key">27 个贯穿全本的专题</span>（v14.3 深挖）：每题含核心·圣经脉络·故事血肉·文化·基督成全·难点·罪救赎感恩·口诀·图谱。'
         '欧陆改革宗圣约与救赎史收束。',
-        ['专题','圣约神学','圣经神学','记忆地图','v14.2']))
+        ['专题','圣约神学','圣经神学','记忆地图','v14.3']))
     c.append(legend_box())
     c.append(h2('how','🧭','怎么用这组专题'))
     c.append(co('core','<p>'+rich('先看**总览记忆地图**（五种模式），再进各组细页。'
@@ -179,13 +182,13 @@ def hub():
     c.append('<div class="grid g2">'+''.join(
         f'<div class="card"><h4>{ic} {E(t)}</h4><p>{rich(d,False)}</p></div>'
         for ic,t,d in [
-            ('✨','以马内利轨迹','从「神与我们同在」的应许（赛7:14）到约1:14、启21:3——与圣殿专题互链。'),
-            ('👑','三职：先知·祭司·君王','海德堡第31问；在人物与王国专题中展开。'),
+            ('✨','以马内利轨迹：神与人同在的五站','创2:8 伊甸园同在 → 出25:8 会幕与圣殿居所 → 赛7:14 应许「以马内利」 → 约1:14 道成肉身支搭帐幕 → 启21:3 神的帐幕在人间，永远作我们的神。详见 <a href="topics-worship.html#temple">圣殿与同在</a>、<a href="topics-redemptive.html#exodus">出埃及与救赎</a>。'),
+            ('👑','三职：先知·祭司·君王（基督的受膏）','海德堡要理问答第31问总括基督的三重职分：终极先知完全启示神救赎旨意（申18:15；来1:1–2），唯一大祭司一次献己为祭并长远代求（诗110:4；来7:25），永远君王以道和圣灵治理护卫教会（撒下7:16；太28:18）。详见 <a href="topics-redemptive.html#adam">从亚当到基督</a>、<a href="topics-land.html#kingdom">王国与君王</a>、<a href="topics-people.html#people">重要人物</a>。'),
         ])+'</div>')
     c.append(note('➡️ 开始','<p><a class="btn on" href="topics-redemptive.html">🌊 从救赎史主线开始</a> · '
                   '<a class="btn" href="topics-contrast.html">⚖️ 二分全表</a> · '
                   '<a class="btn" href="story.html">🧭 救赎大故事</a></p>'))
-    c.append(prov('专题内容为欧陆改革宗圣经神学整理（v14.2 深挖）；信条引文逐字自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>；'
+    c.append(prov('专题内容为欧陆改革宗圣经神学整理（v14.3 深挖）；信条引文逐字自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>；'
                   '并参考 ccreformed.org、reformedbeginner.net、canrc.org、urcna.org、wts.edu、canadianreformedseminary.ca 等公开教学传统。威斯敏斯特标准仅作补充参照。'))
     return page('topics.html','圣经专题总览',''.join(c))
 
@@ -193,7 +196,7 @@ def group_page(gid):
     meta=[g for g in TGROUPS if g[0]==gid][0]
     _gid,fn,ic,title,desc,tids=meta
     c=[]
-    chips=['专题',title,'欧陆改革宗','v14.2']
+    chips=['专题',title,'欧陆改革宗','v14.3']
     c.append(_hero(ic,title,
         f'{E(desc)}。本组 <b>{len(tids)}</b> 题：每题含核心·圣经脉络·故事·文化·基督成全·难点·应用·口诀·可视化与信条锚点。',
         chips))
@@ -211,7 +214,7 @@ def group_page(gid):
     c.append(h2('more','➡️','其他专题组'))
     c.append('<div class="chips">'+''.join(f'<a class="btn" href="{f}">{i} {E(t)}</a>' for f,i,t in others)+
              '<a class="btn on" href="topics.html">🗂️ 返回总览</a></div>')
-    c.append(prov('本组专题为欧陆改革宗圣经/圣约神学整理（v14.2）；信条原文见各「信条锚点」折叠块（ccifellowship.org）。'))
+    c.append(prov('本组专题为欧陆改革宗圣经/圣约神学整理（v14.3）；信条原文见各「信条锚点」折叠块（ccifellowship.org）。'))
     return page(fn,title,''.join(c))
 
 def build_all():

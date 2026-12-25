@@ -303,13 +303,18 @@ const go=()=>{clearTimeout(t);t=setTimeout(()=>requestAnimationFrame(run),150)};
 (()=>{const R=document.documentElement,B=document.body,top=document.getElementById('topbar');if(!top)return;
 const tab=document.getElementById('navTab'),hb=document.getElementById('navHide'),tp=document.getElementById('tpanel');
 const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-let mode=/^(auto|pin|hide)$/.test(R.dataset.nav||'')?R.dataset.nav:'auto',hid=R.classList.contains('navhid'),lock=0,ly=scrollY,acc=0,raf=0;
+let mode=/^(auto|pin|hide)$/.test(R.dataset.nav||'')?R.dataset.nav:'auto',hid=R.classList.contains('navhid'),lock=0,ly=scrollY,acc=0,raf=0,mx=0;
+const updMx=()=>{mx=Math.max(0,R.scrollHeight-innerHeight)};updMx();addEventListener('resize',updMx,{passive:true});if('ResizeObserver'in window)new ResizeObserver(updMx).observe(B);
 const busy=()=>B.classList.contains('tocopen')||!!document.querySelector('.nav .ng.open')||(tp&&!tp.hidden);
-function sync(){R.dataset.nav=mode;tab&&tab.setAttribute('aria-expanded',String(!hid));hb&&hb.setAttribute('aria-expanded',String(!hid));
-  document.querySelectorAll('.nvseg [data-nav]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.nav===mode)));
-  document.querySelectorAll('.fb[data-a=nav]').forEach(b=>{b.dataset.tip=hid?'显示顶栏':'收起顶栏';b.setAttribute('aria-label',b.dataset.tip)})}
-function setHid(h,force){if(h&&!force&&busy())return;if(h&&tp&&!tp.hidden){tp.hidden=true;const b=document.getElementById('tpBtn');b&&b.setAttribute('aria-expanded','false')}if(h!==hid){hid=h;R.classList.toggle('navhid',h)}sync()}
-function setMode(m){if(m!=='hide'&&mode!=='hide')LS.s('wb-navp',m);mode=m;LS.s('wb-nav',m);setHid(m==='hide',true);lock=performance.now()+500}
+const nvBtns=[...document.querySelectorAll('.nvseg [data-nav]')],nvFbs=[...document.querySelectorAll('.fb[data-a=nav]')];
+function sync(modeChanged){if(modeChanged&&R.dataset.nav!==mode)R.dataset.nav=mode;
+  tab&&tab.setAttribute('aria-expanded',String(!hid));hb&&hb.setAttribute('aria-expanded',String(!hid));
+  if(modeChanged)nvBtns.forEach(b=>b.setAttribute('aria-checked',String(b.dataset.nav===mode)));
+  const tip=hid?'显示顶栏':'收起顶栏';nvFbs.forEach(b=>{b.dataset.tip=tip;b.setAttribute('aria-label',tip)})}
+const nvEls=[top,tab,document.querySelector('.prog'),document.querySelector('.toc'),document.querySelector('.fab'),document.querySelector('.scrim'),...document.querySelectorAll('.filters,.eraband,.hfil')].filter(Boolean);
+if(hid)nvEls.forEach(e=>e.classList.add('navhid'));
+function setHid(h,force){if(h&&!force&&busy())return;if(h&&tp&&!tp.hidden){tp.hidden=true;const b=document.getElementById('tpBtn');b&&b.setAttribute('aria-expanded','false')}if(h!==hid){hid=h;nvEls.forEach(e=>e.classList.toggle('navhid',h))}sync()}
+function setMode(m){if(m!=='hide'&&mode!=='hide')LS.s('wb-navp',m);mode=m;LS.s('wb-nav',m);setHid(m==='hide',true);sync(true);lock=performance.now()+500}
 const restore=()=>{const p=LS.g('wb-navp');setMode(p==='pin'?'pin':'auto')};
 const toggle=()=>{if(hid){if(mode==='hide')restore();else setHid(false)}else setMode('hide')};
 hb&&hb.addEventListener('click',e=>{e.stopPropagation();setMode('hide');tab&&tab.focus({preventScroll:true})});
@@ -321,8 +326,8 @@ document.getElementById('tocBtn')&&document.getElementById('tocBtn').addEventLis
 addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=scrollY,d=y-ly;ly=y;if(performance.now()<lock){acc=0;return}
   if(y<70){if(mode!=='hide'&&hid)setHid(false);acc=0;return}
   if(mode==='pin'){if(hid)setHid(false);return}
-  const mx=R.scrollHeight-innerHeight;if(y>=mx-2)return; /* iOS bottom bounce */
+  if(mx>0&&y>=mx-2)return; /* iOS bottom bounce (cached mx avoids forced layout on scroll) */
   if((d>0)!==(acc>0))acc=0;acc+=d;
   if(acc>28&&!hid)setHid(true);else if(acc<-40&&hid&&mode==='auto')setHid(false)})},{passive:true});
 document.addEventListener('keydown',e=>{if(e.altKey&&!e.ctrlKey&&!e.metaKey&&(e.key==='n'||e.key==='N'||e.code==='KeyN')){e.preventDefault();toggle()}});
-sync();window.__nav={hide:()=>setHid(true,true),show:()=>setHid(false,true),mode:setMode,get state(){return{mode,hid}}}})();
+sync(true);window.__nav={hide:()=>setHid(true,true),show:()=>setHid(false,true),mode:setMode,get state(){return{mode,hid}}}})();
