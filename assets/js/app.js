@@ -304,7 +304,7 @@ const go=()=>{clearTimeout(t);t=setTimeout(()=>requestAnimationFrame(run),150)};
 const tab=document.getElementById('navTab'),hb=document.getElementById('navHide'),tp=document.getElementById('tpanel');
 const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let mode=/^(auto|pin|hide)$/.test(R.dataset.nav||'')?R.dataset.nav:'auto',hid=R.classList.contains('navhid'),lock=0,ly=scrollY,acc=0,raf=0,mx=0;
-const updMx=()=>{mx=Math.max(0,R.scrollHeight-innerHeight)};updMx();addEventListener('resize',updMx,{passive:true});if('ResizeObserver'in window)new ResizeObserver(updMx).observe(B);
+let mxT=0;const updMx=()=>{mx=Math.max(0,R.scrollHeight-innerHeight)};const updMxSoon=()=>{if(!mxT)mxT=setTimeout(()=>{mxT=0;updMx()},250)};updMx();addEventListener('resize',updMxSoon,{passive:true});if('ResizeObserver'in window)new ResizeObserver(updMxSoon).observe(B);
 const busy=()=>B.classList.contains('tocopen')||!!document.querySelector('.nav .ng.open')||(tp&&!tp.hidden);
 const nvBtns=[...document.querySelectorAll('.nvseg [data-nav]')],nvFbs=[...document.querySelectorAll('.fb[data-a=nav]')];
 function sync(modeChanged){if(modeChanged&&R.dataset.nav!==mode)R.dataset.nav=mode;
