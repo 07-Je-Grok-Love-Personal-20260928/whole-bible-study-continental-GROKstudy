@@ -312,8 +312,12 @@ function sync(modeChanged){if(modeChanged&&R.dataset.nav!==mode)R.dataset.nav=mo
   if(modeChanged)nvBtns.forEach(b=>b.setAttribute('aria-checked',String(b.dataset.nav===mode)));
   const tip=hid?'显示顶栏':'收起顶栏';nvFbs.forEach(b=>{b.dataset.tip=tip;b.setAttribute('aria-label',tip)})}
 const nvEls=[top,tab,document.querySelector('.prog'),document.querySelector('.toc'),document.querySelector('.fab'),document.querySelector('.scrim'),...document.querySelectorAll('.filters,.eraband,.hfil')].filter(Boolean);
+const smEls=[...document.querySelectorAll('.testb,.lbody h3.lsec')];
+/* v14.3: keep scroll-padding / scroll-margin adapted while the top bar is hidden, without toggling a root class or inherited var (O(1) style work) */
+const setPad=h=>{if(h)R.style.scrollPaddingTop='12px';else R.style.removeProperty('scroll-padding-top');smEls.forEach(e=>{if(h)e.style.scrollMarginTop=e.classList.contains('lsec')?'14px':'12px';else e.style.removeProperty('scroll-margin-top')})};
 if(hid)nvEls.forEach(e=>e.classList.add('navhid'));
-function setHid(h,force){if(h&&!force&&busy())return;if(h&&tp&&!tp.hidden){tp.hidden=true;const b=document.getElementById('tpBtn');b&&b.setAttribute('aria-expanded','false')}if(h!==hid){hid=h;nvEls.forEach(e=>e.classList.toggle('navhid',h))}sync()}
+R.classList.remove('navhid');setPad(hid);
+function setHid(h,force){if(h&&!force&&busy())return;if(h&&tp&&!tp.hidden){tp.hidden=true;const b=document.getElementById('tpBtn');b&&b.setAttribute('aria-expanded','false')}if(h!==hid){hid=h;nvEls.forEach(e=>e.classList.toggle('navhid',h));setPad(h)}sync()}
 function setMode(m){if(m!=='hide'&&mode!=='hide')LS.s('wb-navp',m);mode=m;LS.s('wb-nav',m);setHid(m==='hide',true);sync(true);lock=performance.now()+500}
 const restore=()=>{const p=LS.g('wb-navp');setMode(p==='pin'?'pin':'auto')};
 const toggle=()=>{if(hid){if(mode==='hide')restore();else setHid(false)}else setMode('hide')};

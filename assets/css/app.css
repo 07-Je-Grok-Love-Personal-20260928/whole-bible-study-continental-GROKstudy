@@ -1510,6 +1510,8 @@ html.plain .bvr{color:inherit}
 
 /* v14.2 scroll smoothness: incremental layout for deep topic cards & collapsible profiles */
 .deep-card,details.dx,.stages-grid>.stage{content-visibility:auto;contain-intrinsic-size:auto 76px}
+/* v14.3: a closed <details> is only its <summary>; skipping it avoids the 76px placeholder -> real-height snap right after a lazy card hydrates (verse popover layout-shift on index) */
+details.dx:not([open]){content-visibility:visible}
 details.dx[open]{contain-intrinsic-size:auto 320px}
 /* v14.2: people timeline stays readable on phones — keep natural size and scroll sideways */
 @media (max-width:760px){.mersvg svg[viewBox="0 0 1356 734"]{width:1080px!important;max-width:none!important;margin:0}}
