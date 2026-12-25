@@ -1080,3 +1080,9 @@ G-->C["时间轴"]
 G-->D["地图"]
 G-->E["记忆地图5模式"]''')
 
+
+
+# v15: 9th topic group — 教会、救恩与末世
+from topics_v15_church import CHURCH_GROUP as _CG, CHURCH_TOPICS as _CT
+GROUPS.append(_CG)
+TOPICS.update(_CT)

@@ -1,4 +1,4 @@
-"""v14.3 topic pages: hub + 8 group pages; deep 27 topics (本质核心 + 有血有肉)."""
+"""v15 topic pages: hub + 8 group pages; deep 27 topics (本质核心 + 有血有肉)."""
 from lib import *
 from topics_data import GROUPS as TGROUPS, TOPICS
 from topics_deep import DEEP, PROFILES, PROFILES_V142
@@ -103,7 +103,7 @@ def _topic_block(tid):
     c.append(_stage_block(tid, t.get('stages') or []))
     # vivid stories
     c.append(_stories_block(tid, t.get('stories') or []))
-    # v14.3 second pass: deep dive
+    # v15 second pass: deep dive
     c.append(_deep_block(tid))
     # culture
     if t.get('culture'):
@@ -149,9 +149,9 @@ def _topic_block(tid):
 def hub():
     c=[]
     c.append(_hero('🗂️','圣经专题总览',
-        '八组 · <span class="key">27 个贯穿全本的专题</span>（v14.3 深挖）：每题含核心·圣经脉络·故事血肉·文化·基督成全·难点·罪救赎感恩·口诀·图谱。'
+        '九组 · <span class="key">31 个贯穿全本的专题</span>（v15 深挖）：每题含核心·圣经脉络·故事血肉·文化·基督成全·难点·罪救赎感恩·口诀·图谱。'
         '欧陆改革宗圣约与救赎史收束。',
-        ['专题','圣约神学','圣经神学','记忆地图','v14.3']))
+        ['专题','圣约神学','圣经神学','记忆地图','v15']))
     c.append(legend_box())
     c.append(h2('how','🧭','怎么用这组专题'))
     c.append(co('core','<p>'+rich('先看**总览记忆地图**（五种模式），再进各组细页。'
@@ -159,7 +159,7 @@ def hub():
         '二分页收录全部对照。与 <a href="story.html">救赎大故事</a>、<a href="covenant.html">圣约神学</a>交叉阅读。'
         '每题先抓住==一句话核心==，再展开脉络与故事。',False)+'</p>','读法'))
     # 8 group cards — icon-only chips to avoid multi-row wrap overflow
-    c.append(h2('groups','八','八组入口'))
+    c.append(h2('groups','九','九组入口'))
     cards=[]
     for gid,fn,ic,title,desc,tids in TGROUPS:
         n=len(tids)
@@ -169,7 +169,7 @@ def hub():
                      f'<div class="chips card-chips" style="margin-top:6px">{chips}</div></a>')
     c.append('<div class="grid g3 rv">'+''.join(cards)+'</div>')
     # full index table
-    c.append(h2('index','📋','27 题完整索引'))
+    c.append(h2('index','📋','31 题完整索引'))
     rows=[]
     for i,(gid,fn,ic,title,_,tids) in enumerate(TGROUPS,1):
         for j,tid in enumerate(tids,1):
@@ -188,7 +188,7 @@ def hub():
     c.append(note('➡️ 开始','<p><a class="btn on" href="topics-redemptive.html">🌊 从救赎史主线开始</a> · '
                   '<a class="btn" href="topics-contrast.html">⚖️ 二分全表</a> · '
                   '<a class="btn" href="story.html">🧭 救赎大故事</a></p>'))
-    c.append(prov('专题内容为欧陆改革宗圣经神学整理（v14.3 深挖）；信条引文逐字自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>；'
+    c.append(prov('专题内容为欧陆改革宗圣经神学整理（v15 深挖）；信条引文逐字自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>；'
                   '并参考 ccreformed.org、reformedbeginner.net、canrc.org、urcna.org、wts.edu、canadianreformedseminary.ca 等公开教学传统。威斯敏斯特标准仅作补充参照。'))
     return page('topics.html','圣经专题总览',''.join(c))
 
@@ -196,7 +196,7 @@ def group_page(gid):
     meta=[g for g in TGROUPS if g[0]==gid][0]
     _gid,fn,ic,title,desc,tids=meta
     c=[]
-    chips=['专题',title,'欧陆改革宗','v14.3']
+    chips=['专题',title,'欧陆改革宗','v15']
     c.append(_hero(ic,title,
         f'{E(desc)}。本组 <b>{len(tids)}</b> 题：每题含核心·圣经脉络·故事·文化·基督成全·难点·应用·口诀·可视化与信条锚点。',
         chips))
@@ -214,7 +214,7 @@ def group_page(gid):
     c.append(h2('more','➡️','其他专题组'))
     c.append('<div class="chips">'+''.join(f'<a class="btn" href="{f}">{i} {E(t)}</a>' for f,i,t in others)+
              '<a class="btn on" href="topics.html">🗂️ 返回总览</a></div>')
-    c.append(prov('本组专题为欧陆改革宗圣经/圣约神学整理（v14.3）；信条原文见各「信条锚点」折叠块（ccifellowship.org）。'))
+    c.append(prov('本组专题为欧陆改革宗圣经/圣约神学整理（v15）；信条原文见各「信条锚点」折叠块（ccifellowship.org）。'))
     return page(fn,title,''.join(c))
 
 def build_all():

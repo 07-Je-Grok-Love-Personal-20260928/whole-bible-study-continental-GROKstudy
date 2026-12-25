@@ -341,7 +341,7 @@ def m_tol(fn):
 @reg('topics.html',('after','how'),'topics27','27 专题')
 def m_topics(fn):
     from topics_data import GROUPS as TG, TOPICS
-    COL=['#ffcb5c','#ff9f43','#3ee0a1','#5cc8ff','#b78cff','#ff6fa5','#fbbf24','#2dd4bf']
+    COL=['#ffcb5c','#ff9f43','#3ee0a1','#5cc8ff','#b78cff','#ff6fa5','#fbbf24','#2dd4bf','#f87171']
     G=[(t,COL[i],d) for i,(_,_,ic,t,d,_) in enumerate(TG)]
     it=[]; st=[]
     for gi,(_g,f,_ic,_t,_d,tids) in enumerate(TG):
@@ -350,7 +350,7 @@ def m_topics(fn):
             T=TOPICS[tid]; ks.append(len(it))
             it.append(dict(e=T['ic'],n=len(it)+1,s=T['title'][:6],f=T['title']+' · '+T['mn'],k=T['mn'][:8],g=gi,h=f'{f}#{tid}',key=tid))
         st.append((TG[gi][3],TG[gi][4],COL[gi],ks))
-    return build('topics27','27 专题',G,it,['一屏图块','完整标题','八组结构','圣约脉络','口诀词谱'],st,'八组',cols=7,ico='🗂️',fn=fn)
+    return build('topics27','31 专题',G,it,['一屏图块','完整标题','九组结构','圣约脉络','口诀词谱'],st,'九组',cols=7,ico='🗂️',fn=fn)
 
 @reg('topics-contrast.html',('after','tocmini'),'contrast14','二分 14 对')
 def m_contrast(fn):
@@ -364,3 +364,32 @@ def m_contrast(fn):
     it=[dict(e='⚖️',n=k+1,s=a,f=a+' · '+b,k=b,g=gi[k],h='#contrast',key='c'+str(k)) for k,(a,b,col) in enumerate(pairs)]
     st=[('后裔与约','三条线·两约·律法福音','#ff6b6b',[0,1,2,3,4,5]),('城亚当路智','城·亚当·路·智慧','#5cc8ff',[6,7,8,9]),('人心国度灵山','税吏·国度·肉体·锡安','#b78cff',[10,11,12,13])]
     return build('contrast14','二分 14 对',G,it,['一屏图块','完整标题','三部结构','圣约脉络','关键词谱'],st,'',cols=7,ico='⚖️',fn=fn)
+
+# ---------- v15 topics-church: 16-tile memory map (4 topics x 4 pillars)
+@reg('topics-church.html',('after','tocmini'),'church16','教会·三职·救恩·末世 16 钥')
+def m_church(fn):
+    D=[
+      ('📖','纯正宣道','真教会第一记号：以圣经传基督','比利时29条',0,'#church'),
+      ('💧','纯正圣礼','洗礼入约·圣餐属灵真实临在','海德堡65–82问',0,'#church'),
+      ('🔑','教会纪律','天国钥匙：挽回弟兄维护圣洁','太18:15–18',0,'#church'),
+      ('⛪','圣而公教会','不可见/可见 · 争战/凯旋','比利时27–28条',0,'#church'),
+      ('📣','大先知','显明父旨意·圣道圣灵光照','海德堡31问',1,'#offices'),
+      ('🩸','大祭司','一次献己赎罪·天上长远代求','来7:25',1,'#offices'),
+      ('👑','永恒君王','圣道圣灵治理·保护教会到底','弗1:22',1,'#offices'),
+      ('🤝','信徒三职','见证主名·献上活祭·与罪争战','海德堡32问',1,'#offices'),
+      ('⚡','拣选重生','创世前拣选·圣灵先重生后生信','多特一·三四',2,'#ordo'),
+      ('⚖️','因信称义','一次法庭宣告·归算基督之义','海德堡60问',2,'#ordo'),
+      ('🌱','渐进成圣','治死旧人活出新人·感恩果子','海德堡86问',2,'#ordo'),
+      ('🛡️','坚忍得荣','神保守真信徒到底·终必得荣','罗8:29–30',2,'#ordo'),
+      ('⏳','已然未然','首临开启天国·再来完全成全','两世代交叠',3,'#eschatology'),
+      ('📜','无千禧年','启20一千年＝整个教会时代','七循环异象',3,'#eschatology'),
+      ('🎺','复活审判','死人身体复活·审判主即救主','海德堡52·57问',3,'#eschatology'),
+      ('🌅','新天新地','神的帐幕在人间·面对面同住','启21:1–5',3,'#eschatology'),
+    ]
+    G=[('教会圣礼','#5cc8ff','4'),('基督三职','#ffcb5c','4'),('救恩次序','#3ee0a1','4'),('末世新天','#b78cff','4')]
+    it=[dict(e=e,n=k+1,s=s,f=f'{s} · {d} · {r}',k=r,g=g,h=h) for k,(e,s,d,r,g,h) in enumerate(D)]
+    st=[('教会与圣礼','道·礼·纪三记号 · 洗礼圣餐','#5cc8ff',[0,1,2,3]),
+        ('基督三重职分','先知·祭司·君王 · 信徒分享','#ffcb5c',[4,5,6,7]),
+        ('救恩次序金链','拣选→重生→称义→成圣→坚忍得荣','#3ee0a1',[8,9,10,11]),
+        ('末世新天新地','已然未然·无千禧年·复活·新天新地','#b78cff',[12,13,14,15])]
+    return build('church16','教会·三职·救恩·末世 16 钥',G,it,['一屏图块','完整标题','四题结构','圣约脉络','关键词谱'],st,'四题十六钥',cols=4,ico='⛪',fn=fn)

@@ -71,5 +71,6 @@ style G fill:#173f2f,stroke:#3ee0a1''','海德堡要理问答三部曲——与�
         for a in hd['articles']:
             c.append(f'<details class="dx"><summary><h4 class="h nonum" id="dt{i}-{dn(i)}">{dico(i,a)} {E(a["title"])}</h4></summary><div class="in"><div class="conf"><!--PK:cci--><a class="srcic" href="{a["url"]}" target="_blank" rel="noopener" title="原文：ccifellowship.org · 多特信经">原文 ↗</a>{paras(a["text"])}{refs(a["refs"])}</div></div></details>')
     c.append('</div>')
-    c.append(note('ℹ️ 说明','<p>网站将多特信经呈现为四个页面（第三、四项教义合并），与传统一致；网站未单独提供序言与结语页面。个别脚注号与经文出处数量不一致之处（如海德堡第88、123问有脚注号但网站未列经文），照网站原样保留，详见 <a href="sources.html#verify">资料来源·核对报告</a>。</p>'))
+    c.append(note('🔗 延伸专题','<p>结合三项联合信条在整本圣经中的展开 → <a href="topics-church.html">⛪ 教会、救恩与末世（教会圣礼 · 基督三职 · 救恩次序 · 末世论）</a> · <a href="topics.html">🗂️ 圣经专题总览（九组 31 题）</a>。</p>','gold'))
+    c.append(prov('<b>ℹ️ 多特信经页面与脚注说明</b>：网站将多特信经呈现为四个页面（第三、四项教义合并），与传统一致；网站未单独提供序言与结语页面。个别脚注号与经文出处数量不一致之处（如海德堡第88、123问有脚注号但网站未列经文），照网站原样保留，详见 <a href="sources.html#verify">资料来源·核对报告</a>。'))
     return page('forms.html','三项联合信条',''.join(c))

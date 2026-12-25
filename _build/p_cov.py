@@ -83,4 +83,5 @@ style X fill:#5a4614,stroke:#f5c76b''','从伊甸到新耶路撒冷：圣约链'
     c.append(h2('apply','🌱','圣约神学的实际应用'))
     c.append('<div class="grid g3 reveal">'+''.join(f'<div class="card tile"><div class="big">{i}</div><h4>{t}</h4><p>{d}</p></div>' for i,t,d in [('👨‍👩‍👧','家庭','父母以约的应许养育儿女，家庭敬拜、要理问答教导（申6:7）。'),('⛪','教会','教会是约的群体；圣礼、纪律、敬拜都是约的生活（比利时信条第27–35条）。'),('🙏','确据','安慰不在于自己的感受，而在于神信实的应许与基督的血（海德堡第1问）。')])+'</div>')
     c.append(hc(1))
+    c.append(note('🔗 延伸专题','<p>在 <a href="topics-church.html">⛪ 第九组 · 教会、救恩与末世</a> 继续深挖：<a href="topics-church.html#church">教会与圣礼（洗礼与圣餐的圣约印证）</a> · <a href="topics-church.html#offices">基督的三重职分</a> · <a href="topics-church.html#ordo">救恩次序金链</a> · <a href="topics-church.html#eschatology">末世论与新天新地</a>。</p>','gold'))
     return page('covenant.html','圣约神学',''.join(c))
