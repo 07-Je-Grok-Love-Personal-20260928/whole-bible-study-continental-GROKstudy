@@ -1519,3 +1519,10 @@ details.dx[open]{contain-intrinsic-size:auto 320px}
 /* v15: guarantee high contrast on light-mode Mermaid mindmap root nodes */
 .mersvg.ml .section-root :is(rect,path,circle,polygon){fill:#ebe4fb!important;stroke:#6b4fc4!important}
 .mersvg.ml .section-root :is(text,tspan,span,div,.nodeLabel){fill:#1a1d2e!important;color:#1a1d2e!important}
+
+/* v15: prevent 360px clip-x on provenance urls/nested details */
+.srcl,.srci,.srcft,.srcft>.in{min-width:0;max-width:100%}.srci a{overflow-wrap:anywhere;word-break:break-word}
+
+/* v15: prevent body line-height from clipping Mermaid foreignObject labels */
+.mersvg foreignObject,.mersvg .nodeLabel,.mersvg foreignObject div{line-height:1.35!important}
+.mersvg foreignObject{overflow:visible}

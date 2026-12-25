@@ -154,10 +154,7 @@ def hub():
         ['专题','圣约神学','圣经神学','记忆地图','v15']))
     c.append(legend_box())
     c.append(h2('how','🧭','怎么用这组专题'))
-    c.append(co('core','<p>'+rich('先看**总览记忆地图**（五种模式），再进各组细页。'
-        '==血脉≠家族==：谱系收窄 vs 家中传承。'
-        '二分页收录全部对照。与 <a href="story.html">救赎大故事</a>、<a href="covenant.html">圣约神学</a>交叉阅读。'
-        '每题先抓住==一句话核心==，再展开脉络与故事。',False)+'</p>','读法'))
+    c.append(co('core','<p>'+rich('先看**总览记忆地图**（五种模式），再进各组细页。==血脉≠家族==：谱系收窄 vs 家中传承。二分页收录全部对照。',False)+'与 <a href="story.html">救赎大故事</a>、<a href="covenant.html">圣约神学</a>交叉阅读。'+rich('每题先抓住==一句话核心==，再展开脉络与故事。',False)+'</p>','读法'))
     # 8 group cards — icon-only chips to avoid multi-row wrap overflow
     c.append(h2('groups','九','九组入口'))
     cards=[]
