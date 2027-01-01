@@ -61,9 +61,11 @@ def shelf():
     assert sum(b['ch'] for b in BOOKS)==1189
     return '<div class="shelf rv" id="shelf">'+row(lambda b:b['n']<=39,'📜 旧约 39')+row(lambda b:b['n']>39,'✝️ 新约 27')+'</div><p class="srcline shelfnote">🔢 书脊数字＝<b class="k">章数</b>（共 1189 章）· 高度 ∝ √章数 · 颜色＝文体 · ⇆ 左右滑动 · 点击直达该卷</p>'
 def books():
+    from v5extra import tldr
     nOT=sum(b['ch'] for b in BOOKS[:39]); nNT=sum(b['ch'] for b in BOOKS[39:])
-    c=[f'''<section class="hero reveal"><div class="chips"><span class="chip g">📚 66 卷书</span><span class="chip">旧约 39 · 新约 27 · {nOT+nNT} 章</span><span class="chip">每卷 13 项 · 认信连接逐字</span></div><h1>66 卷，<em>一位基督、一个故事</em></h1><p class="lead">“这经就是为我作见证的”（约5:39）。旧约＝==应许、预表与等候==，新约＝==应验、实体与差遣==。书架选卷 → 逐卷 13 项：背景 · 目的 · 结构 · 核心 · 基督 · 圣约 · 难点 · 认信 · 口诀。</p>
-<div class="chips" style="margin-top:8px"><a class="btn on" href="#ot">📜 旧约 39 卷</a><a class="btn" href="#nt">✝️ 新约 27 卷</a><a class="btn" href="overview.html">🧭 全景总览</a><a class="btn" href="story.html">🧭 救赎大故事</a><a class="btn" href="liu.html">📖 刘道顺·全景原文全书</a></div></section>'''.replace('==应许、预表与等候==','<mark class="hy">应许、预表与等候</mark>').replace('==应验、实体与差遣==','<mark class="hy">应验、实体与差遣</mark>')]
+    intro_bottom=(f'''<section class="hero reveal" id="intro-notes"><div class="chips"><span class="chip g">📚 66 卷书</span><span class="chip">旧约 39 · 新约 27 · {nOT+nNT} 章</span><span class="chip">每卷 13 项 · 认信连接逐字</span></div><h1>66 卷，<em>一位基督、一个故事</em></h1><p class="lead">“这经就是为我作见证的”（约5:39）。旧约＝==应许、预表与等候==，新约＝==应验、实体与差遣==。书架选卷 → 逐卷 13 项：背景 · 目的 · 结构 · 核心 · 基督 · 圣约 · 难点 · 认信 · 口诀。</p>
+<div class="chips" style="margin-top:8px"><a class="btn on" href="#ot">📜 旧约 39 卷</a><a class="btn" href="#nt">✝️ 新约 27 卷</a><a class="btn" href="overview.html">🧭 全景总览</a><a class="btn" href="story.html">🧭 救赎大故事</a><a class="btn" href="liu.html">📖 刘道顺·全景原文全书</a></div></section>'''.replace('==应许、预表与等候==','<mark class="hy">应许、预表与等候</mark>').replace('==应验、实体与差遣==','<mark class="hy">应验、实体与差遣</mark>')) + (tldr('index.html') or '')
+    c=[]
     c.append(h2('shelf-h','🗄️','书架：66 卷一眼看全'))
     c.append(filters(list(CATS.keys()),'.bk,.shelf a'))
     c.append(shelf())
@@ -79,8 +81,9 @@ def books():
         if b['n']==40: c.append('<div class="testb nt" id="nt"><b>✝️ 新约 27 卷</b><span>应验 · 实体 · 差遣</span></div>')
         if b['n'] in groups: c.append(h2(groups[b['n']][0],groups[b['n']][1].split(' ')[0],groups[b['n']][1].split(' ')[1])+co('info','<p>'+rich(GI[groups[b['n']][0]],False)+GL.get(groups[b['n']][0],'')+'</p>','本组要旨'))
         c.append(card(b))
-    c.append(h2('appx','🧭','附：分类速览 · 正典排列 · 使用方法'))
+    c.append(h2('appx','🧭','附：本书说明 · 分类速览 · 正典排列 · 使用方法'))
+    c.append(intro_bottom)
     c+=tail
-    return page('index.html','66卷书',''.join(c),cv=False)
+    return page('index.html','66',''.join(c),cv=False)
 def stub(fn,anchor,title):
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>{title} → 66卷书</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=index.html#{anchor}"><link rel="canonical" href="index.html#{anchor}"><script>location.replace('index.html'+(location.hash&&location.hash.length>1?location.hash:'#{anchor}'))</script></head><body style="font-family:sans-serif;background:#0b1020;color:#eee;padding:40px"><p id="{anchor}">{title}已并入 <a href="index.html#{anchor}" style="color:#ffcb5c">66卷书</a>（v8）。</p></body></html>'''
+    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>{title} → 66</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=index.html#{anchor}"><link rel="canonical" href="index.html#{anchor}"><script>location.replace('index.html'+(location.hash&&location.hash.length>1?location.hash:'#{anchor}'))</script></head><body style="font-family:sans-serif;background:#0b1020;color:#eee;padding:40px"><p id="{anchor}">{title}已并入 <a href="index.html#{anchor}" style="color:#ffcb5c">66</a>（v8）。</p></body></html>'''

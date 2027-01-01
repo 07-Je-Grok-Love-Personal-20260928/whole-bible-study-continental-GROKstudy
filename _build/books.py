@@ -99,7 +99,7 @@ def confline(b):
         t=re.sub(r'^答：','',SRC[k][0].strip())
         cl=re.split(r'[。；？！]',t)[0].strip()
         if 10<=len(cl)<=80 and '“' not in cl and '\n' not in cl:
-            _USED.add(k); return co('conf','<p>'+rich('{{'+k+'|'+cl+'}}',False)+'</p>','认信一句（逐字）')
+            _USED.add(k); return co('conf','<p>'+rich('{{'+k+'|'+cl+'}}',False)+'</p>','')
     # fallback (v8): any sentence/clause of the linked articles, 10–80 chars, even if the key was already used elsewhere
     for c in [x.strip() for x in b['cf'].split(',')]:
         k=c if not c.startswith('DT') else 'DT'+c[2:].replace('.','_')
@@ -108,7 +108,7 @@ def confline(b):
         for cl in re.split(r'[。；？！\n]',t):
             cl=cl.strip()
             if 10<=len(cl)<=80 and '“' not in cl and '”' not in cl and '（' not in cl:
-                return co('conf','<p>'+rich('{{'+k+'|'+cl+'}}',False)+'</p>','认信一句（逐字）')
+                return co('conf','<p>'+rich('{{'+k+'|'+cl+'}}',False)+'</p>','')
     return ''
 def v4strip(b):
     """v11.2: 前因 / 后果 in one compact two-row (wide: two-column) card; middle box removed"""
@@ -179,7 +179,6 @@ def card(b):
 {v4strip(b)}
 <div class="bgrid">
 <div class="box span2">{H('ol','🧩 结构大纲 · 结构图')}{sbar(b) or '<ol class="outline">'+ol+'</ol>'}</div>
-{liubox(b)}
 <div class="box">{H('bg','🏺 真实背景 · 受众')}<p>{qmark(b['bg'])}</p>{bgnote(b)}</div>
 <div class="box">{H('why','🎯 为什么写')}<p>{qmark(b['why'])}</p></div>
 <div class="box">{H('core','💎 核心信息 · 基督中心')}<p class="sideb">{qmark(core)}</p>{co('xc','<p>'+qmark(b['xc'])+'</p>','基督')}</div>
@@ -189,6 +188,7 @@ def card(b):
 <div class="box">{H('hard','⚠️ 难点 · 易错')}{co('hardc','<p>'+qmark(b['hard'])+'</p>','难点辨析')}{co('trap','<p>'+qmark(x['trap'],False)+'</p>','易错点')}</div>
 <div class="box">{H('app','🌱 应用')}{co('app','<ul>'+app+'</ul>','教牧应用')}</div>
 <div class="box">{H('key','🧠 核心三要点 · 记忆口诀')}{co('core','<ol>'+keys+'</ol>','核心三要点')}{co('mnc',mnp(b['mn']),'记忆口诀')}</div>
+{liubox(b)}
 <div class="box">{H('rel','🔗 相关书卷 · 跨卷连接')}{_XF.chips(i) or '<p class="srcline">（本数据集暂无）</p>'}<p class="srcline">全部 {len(_XF.XR)} 条精选连接与弧线图 → <a href="compare.html#xref">跨卷连接网络</a></p></div>
 </div>
 <details class="dx" style="margin-top:10px"><summary>📚 认信连接 · 三项联合信条原文{chips}</summary><div class="in">{confref(b['cf'])}</div></details>

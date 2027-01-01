@@ -131,3 +131,82 @@ def sources():
       ['四福音独有材料比例（约值）','B. F. Westcott, <i>An Introduction to the Study of the Gospels</i> (1860)','<a href="gospels.html">四福音对照</a>'],
       ['基督生平年代（AD 30 / AD 33）','保守派年代学；Harold W. Hoehner, <i>Chronological Aspects of the Life of Christ</i> (1977)','<a href="life-of-christ.html">基督生平</a>']]))
     return page('sources.html','资料来源',''.join(c))
+
+def sitemap():
+    c = [f'''<section class="hero reveal"><div class="chips"><span class="chip g">🗺️ 全站导航地图</span><span class="chip">7 大主题 · {len(PAGES)} 个页面</span><span class="chip">66 卷书 · 31 专题 · 76 篇全景原文</span></div>
+<h1>全站导航地图：<em>一眼看懂整套研读系统</em></h1>
+<p class="lead">把全站 <b>7 大主题、{len(PAGES)} 个核心页面</b>与 <b>66 卷圣经书卷</b>收拢在一张可视化地图里——无论你从哪一页进来，都能一秒定位并直达目标。</p></section>''']
+
+    c.append(h2('arch','🧭','一、全站七大主题架构图'))
+    c.append(mer('''flowchart TB
+  ROOT["📖 整本圣经 · 欧陆改革宗研读"]
+  G1["① 📚 66<br/>首页书架 · 66卷逐卷13项"]
+  G2["② 🧭 全景<br/>故事·圣约·时间·地理·文化·全景"]
+  G3["③ ✝️ 基督与福音<br/>生平·四福音·合参·使徒行传"]
+  G4["④ 🧩 文体<br/>五经·历史·诗歌·先知·书信·预言"]
+  G5["⑤ 🔍 专题<br/>9组31专题·王代对照·跨卷·统计"]
+  G6["⑥ 🕊️ 信条<br/>三大信经·三项联合信条·测验"]
+  G7["⑦ 🗂️ 资料<br/>资料来源·全站地图·使用说明"]
+  ROOT --> G1 & G2 & G3 & G4 & G5 & G6 & G7
+  style ROOT fill:#3a2b12,stroke:#ffcb5c,color:#fff
+  style G1 fill:#173a5a,stroke:#5ec8ff,color:#fff
+  style G2 fill:#163d33,stroke:#3ee0a1,color:#fff
+  style G3 fill:#4a1d2a,stroke:#ff6b6b,color:#fff
+  style G4 fill:#2e1f4d,stroke:#b78cff,color:#fff
+  style G5 fill:#3b2416,stroke:#ff9f43,color:#fff
+  style G6 fill:#183a4a,stroke:#2dd4bf,color:#fff
+  style G7 fill:#2a2e3f,stroke:#94a3b8,color:#fff''','全站七大主题总览架构：从 66 卷书根基出发，横向贯穿全景、基督、文体、专题、信条与资料'))
+
+    c.append(h2('groups','🗂️','二、七大主题全页面导航卡'))
+    gcols = ['#ffcb5c','#3ee0a1','#ff6b6b','#b78cff','#5cc8ff','#f472b6','#2dd4bf']
+    cards_html = []
+    for idx, (g, gn, gi, ps) in enumerate(GROUPS):
+        col = gcols[idx % len(gcols)]
+        lis = ''.join(f'<li><a href="{f}"><b>{PNUM[f]}</b> {i} {E(t)}</a><span class="mut"> — {E(d)}</span></li>' for f,i,t,d in ps)
+        cards_html.append(f'<div class="card gcard rv" style="--c:{col}"><h4>{GCIRC[int(g)-1]} {gi} {E(gn)} <small style="font-weight:400;color:var(--mut)">（{len(ps)} 页）</small></h4><ul style="margin:6px 0 0;padding-left:18px;line-height:1.75">{lis}</ul></div>')
+    c.append('<div class="grid g2">' + ''.join(cards_html) + '</div>')
+
+    c.append(h2('books-idx','📚','三、66 卷书直达索引'))
+    c.append(h3('ot-idx','📜 旧约 39 卷（点击直达首页对应书卷）'))
+    c.append('<div class="canon">' + ''.join(f'<a href="index.html#b-{b["id"]}" style="--c:{CATS[b["cat"]][1]}" title="{b["n"]}. {b["name"]} · {b["ch"]}章">{b["name"]}<small>{b["ch"]}章</small></a>' for b in BOOKS[:39]) + '</div>')
+    c.append(h3('nt-idx','✝️ 新约 27 卷（点击直达首页对应书卷）'))
+    c.append('<div class="canon">' + ''.join(f'<a href="index.html#b-{b["id"]}" style="--c:{CATS[b["cat"]][1]}" title="{b["n"]}. {b["name"]} · {b["ch"]}章">{b["name"]}<small>{b["ch"]}章</small></a>' for b in BOOKS[39:]) + '</div>')
+
+    c.append('<!--PV-->本页所有编号与链接均由构建系统自动与顶栏、侧栏目录同步生成，零断链。配对阅读：<a href="guide.html">7.3 使用说明与学习路径</a> · <a href="sources.html">7.1 资料来源</a>。<!--/PV-->')
+    c.append(legend_box())
+    return page('sitemap.html','全站导航地图',''.join(c))
+
+def guide():
+    c = [f'''<section class="hero reveal"><div class="chips"><span class="chip g">📖 使用说明与学习路径</span><span class="chip">4 条精选路线</span><span class="chip">全端交互技巧</span></div>
+<h1>使用说明与学习路径：<em>把整本圣经装进脑海</em></h1>
+<p class="lead">无论你是初次通读圣经的慕道/初信者、准备欧陆改革宗主日讲道的同工，还是想系统背诵 66 卷骨架与三项联合信条的学习者，这里给你最顺手的使用指南。</p></section>''']
+
+    c.append(h2('paths','🛤️','一、四条精选学习路径'))
+    c.append(table(['路线','适合人群','推荐阅读顺序（点击直达）','预期收获'],[
+        ['<b>🌱 7 天全景入门</b>','初次建立整本圣经大框架','<a href="story.html">2.1 救赎大故事</a> → <a href="covenant.html">2.2 圣约神学</a> → <a href="timeline.html">2.3 时间线·诸王</a> → <a href="panorama.html">2.6 新旧约全景</a> → <a href="index.html">1.1 66卷书</a>','掌握四幕剧、三约六约与 8 个历史钉子年份'],
+        ['<b>🎙️ 主日讲道与逐卷预备</b>','牧者、查经带领者、讲道同工','<a href="index.html">1.1 66卷书</a>（看背景/结构/基督/圣约/难点/刘道顺全景） → 对应 <a href="pentateuch.html">④ 文体页</a> → <a href="topics.html">5.1 专题总览</a> → <a href="forms.html">6.2 三项联合信条</a>','跳出框外看整体，再深入经文，收束在救赎史与基督里'],
+        ['<b>🕊️ 欧陆改革宗认信装备</b>','系统学习三项联合信条与三大信经','<a href="creeds.html">6.1 三大信经</a> → <a href="forms.html">6.2 三项联合信条</a> → <a href="covenant.html">2.2 圣约神学</a> → <a href="topics-church.html">5.10 教会·救恩与末世</a>','用正统认信框架校准解经，清晰辨别时代论与阿民念偏差'],
+        ['<b>🧠 碎片时间高效记忆</b>','通勤、手机复习、考前巩固','各页顶部<b>图标记忆地图（5模式）</b> → <a href="memory.html">6.3 记忆·测验</a>（口诀/闪卡/测验） → 开启顶栏 🙈 <b>背诵模式</b>','先用一屏图块建立空间记忆，再用主动回忆巩固核心经文与口诀'],
+    ]))
+
+    c.append(h2('features','✨','二、核心交互功能说明'))
+    c.append('<div class="grid g2">'
+        + co('core','<p>几乎每个核心页面顶部都有 <b>图标记忆地图</b>，支持 <b>一屏图块 · 完整标题 · 分类结构 · 救赎史脉络 · 主题词谱</b> 五种模式一键切换（带平滑位移动画），点击任意图块直接跳转对应书卷或章节。</p>','🗺️ 图标记忆地图（5模式）')
+        + co('xc','<p>全站超过 <b>15,900 处</b>圣经出处（如 <code>罗9:11</code>、<code>创3:15</code>）均可<b>直接点击弹出中文和合本修订版（2010）经文</b>，再次点击弹窗外或关闭键即收起，阅读无需切出页面。</p>','📖 点击弹出经文（和合本修订版2010）')
+        + co('info','<p>点击顶栏右侧 🎨 按钮可切换 <b>16 套浅色/深色主题</b>，也可调整顶栏显示方式（自动隐藏 / 始终显示 / 收起）以及 🖍️ 笔记模式、🙈 背诵模式、🎯 专注模式。</p>','🎨 16 套主题与三大阅读模式')
+        + co('app','<p>点击左上角 <code>☰</code> 或右下角<b>两点悬浮导航</b>中的目录图标，可随时展开/收起本页目录；桌面端拖动目录右边缘可自由调节宽度，双击恢复默认；手机端目录自动隐藏，点选条目后自动收起。</p>','📑 可隐藏/可拖拽目录 + 两点悬浮导航')
+        + '</div>')
+
+    c.append(h2('shortcuts','⌨️','三、快捷键与手势速查'))
+    c.append(table(['操作 / 快捷键','效果','适用端'],[
+        ['<code>Alt + N</code>','显示 / 收起顶部导航栏','桌面端'],
+        ['<code>Esc</code>','关闭侧栏目录、经文弹窗或下拉面板','桌面端'],
+        ['<code>←</code> / <code>→</code>（聚焦在记忆地图标签时）','快速切换记忆地图 5 种视图模式','桌面端'],
+        ['双击目录右边缘拖拽条','恢复侧栏目录默认宽度','桌面端'],
+        ['点按右下角「两点」按钮','垂直展开：首页 / 上一页 / 下一页 / 目录 / 顶栏 / 回顶','手机 + 桌面'],
+        ['书架行左右滑动','横向浏览旧约 39 卷与新约 27 卷书脊（高度 ∝ √章数）','手机 + 桌面'],
+    ]))
+
+    c.append('<!--PV-->配对阅读：<a href="sitemap.html">7.2 全站导航地图</a> · <a href="overview.html">2.8 全景总览</a> · <a href="sources.html">7.1 资料来源</a>。<!--/PV-->')
+    c.append(legend_box())
+    return page('guide.html','使用说明与学习路径',''.join(c))

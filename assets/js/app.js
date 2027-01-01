@@ -32,7 +32,7 @@ function recall(on){root.classList.toggle('recall',on);LS.s('wb-recall',on?'1':'
     rchip.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;rq().forEach(x=>x.classList.toggle('shown',a==='show'));rcount()});body.appendChild(rchip)}
   if(rchip)rchip.hidden=!on;if(on)rcount()}
 document.addEventListener('click',e=>{if(!root.classList.contains('recall'))return;const t=e.target.closest&&e.target.closest('main '+RSEL);
-  if(!t||t.closest('.legend-em,h1,h2,h3,h4,summary,.hero'))return;if(!t.classList.contains('shown')||!e.target.closest('a')){e.preventDefault();e.stopPropagation()}t.classList.toggle('shown');rcount()},true);
+  if(!t||t.closest('.mm,.legend-em,h1,h2,h3,h4,summary,.hero'))return;if(!t.classList.contains('shown')||!e.target.closest('a')){e.preventDefault();e.stopPropagation()}t.classList.toggle('shown');rcount()},true);
 $('#recallBtn')&&$('#recallBtn').addEventListener('click',()=>recall(!root.classList.contains('recall')));
 $('#recallChk')&&$('#recallChk').addEventListener('change',e=>recall(e.target.checked));
 if(root.classList.contains('recall'))recall(true);
@@ -97,13 +97,15 @@ if(cards.length){
     let k=0;do{const c=next();if(!c)return;c.__pl=1;c.classList.add('pl');void c.offsetHeight;k++}while(dl&&!dl.didTimeout&&dl.timeRemaining()>9&&k<4);
     ric(step,{timeout:2000})};
   addEventListener('load',()=>setTimeout(()=>ric(step,{timeout:2000}),400))}
-function goTo(id){let el=document.getElementById(id);if(!el&&document.getElementById('b-'+id))el=document.getElementById(id='b-'+id);if(!el){const lb=findLazy(id);if(lb){hydrate(lb,1);el=document.getElementById(id)}}if(!el)return;{const c=el.closest('.bk');if(c){c.__pin=1;const b=c.querySelector(':scope>.body');b&&hydrate(b,1)}}let dd=el.closest('details');while(dd){dd.open=true;dd=dd.parentElement.closest('details')}
+function goTo(id){let el=document.getElementById(id);if(!el&&document.getElementById('b-'+id))el=document.getElementById(id='b-'+id);if(!el){const lb=findLazy(id);if(lb){hydrate(lb,1);el=document.getElementById(id)}}if(!el)return;
+  {const c=el.closest('.bk');if(c){if(c.classList.contains('hidden')){const fb=$('.filters');if(fb){const q=fb.querySelector('input');if(q&&q.value){q.value='';q.dispatchEvent(new Event('input'))}const ab=fb.querySelector('[data-cat="all"]');ab&&ab.click()}c.classList.remove('hidden')}c.__pin=1;const b=c.querySelector(':scope>.body');b&&hydrate(b,1);c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1300)}}
+  let dd=el.closest('details');while(dd){dd.open=true;dd=dd.parentElement.closest('details')}
   const off=()=>(parseFloat(getComputedStyle(root).scrollPaddingTop)||68)-2+(el.closest('.bk')&&$('.filters')&&innerWidth>1000?$('.filters').offsetHeight+10:0);
-  const far=Math.abs(el.getBoundingClientRect().top)>innerHeight*2.5;
+  const far=Math.abs(el.getBoundingClientRect().top)>innerHeight*1.2;
   const tgt=()=>Math.max(0,scrollY+el.getBoundingClientRect().top-off());const jump=y=>lenis?lenis.scrollTo(y,{immediate:true,force:true}):scrollTo({top:y,behavior:'instant'});
-  if(far)jump(tgt());else if(lenis)lenis.scrollTo(tgt(),{duration:.9});else el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+  if(far||RM)jump(tgt());else if(lenis)lenis.scrollTo(tgt(),{duration:.7});else scrollTo({top:tgt(),behavior:'smooth'});
   history.replaceState(null,'','#'+id);
-  let n=0,ly=-1,stop=false;const cancel=()=>{stop=true};['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,cancel,{once:true,passive:true}));let jy=scrollY;const fix=()=>{if(stop)return;if(Math.abs(scrollY-jy)>innerHeight){stop=true;return}n++;const y=scrollY,d=el.getBoundingClientRect().top-off();if(y===ly&&Math.abs(d)>8){jump(tgt());jy=scrollY}ly=y;if(n<14)setTimeout(fix,200)};setTimeout(fix,far?60:400)}
+  let n=0,ly=-1,stop=false;const cancel=()=>{stop=true};['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,cancel,{once:true,passive:true}));const fix=()=>{if(stop)return;n++;const y=scrollY,d=el.getBoundingClientRect().top-off();if(y===ly&&Math.abs(d)>10){jump(tgt())}ly=y;if(n<14)setTimeout(fix,180)};setTimeout(fix,far?60:320)}
 window.__goTo=goTo;
 if(location.hash.length>1)addEventListener('load',()=>setTimeout(()=>goTo(decodeURIComponent(location.hash.slice(1))),60));
 /* ---------- TOC tree ---------- */

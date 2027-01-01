@@ -1526,3 +1526,8 @@ details.dx[open]{contain-intrinsic-size:auto 320px}
 /* v15: prevent body line-height from clipping Mermaid foreignObject labels */
 .mersvg foreignObject,.mersvg .nodeLabel,.mersvg foreignObject div{line-height:1.35!important}
 .mersvg foreignObject{overflow:visible}
+
+/* v16: bottom brand line + arrival highlight for memory-map book jumps */
+.ft-brand{margin:0 0 8px;font-size:.95rem;color:var(--ink)}
+.bk.flash{animation:bkFlash 1.25s ease-out}
+@keyframes bkFlash{0%{box-shadow:0 0 0 0 rgba(255,203,92,.75)}30%{box-shadow:0 0 0 4px rgba(255,203,92,.55),0 0 24px rgba(255,203,92,.35)}100%{box-shadow:none}}

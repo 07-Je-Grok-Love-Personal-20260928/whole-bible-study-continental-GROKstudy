@@ -393,3 +393,41 @@ def m_church(fn):
         ('救恩次序金链','拣选→重生→称义→成圣→坚忍得荣','#3ee0a1',[8,9,10,11]),
         ('末世新天新地','已然未然·无千禧年·复活·新天新地','#b78cff',[12,13,14,15])]
     return build('church16','教会·三职·救恩·末世 16 钥',G,it,['一屏图块','完整标题','四题结构','圣约脉络','关键词谱'],st,'四题十六钥',cols=4,ico='⛪',fn=fn)
+
+@reg('prophetic-genre.html',('before','essence'),'proph_g','预言书 12 钥')
+def m_proph_g(fn):
+    D=[
+      ('⚖️','圣约诉讼','呼天唤地·控告背约·公义追讨','弥6:1–8',0,'#essence'),
+      ('🗣️','宣讲为主','面向当代呼召悔改·非水晶球','Forth-telling',0,'#essence'),
+      ('🔭','预告盼望','穿透审判见余民与永远国度','Fore-telling',0,'#essence'),
+      ('🔥','审判神谕','因你们背约→所以耶和华如此说','摩2·赛5',1,'#oracles'),
+      ('🌈','拯救神谕','到那日·新心新灵·弥赛亚作王','耶31·结36',1,'#oracles'),
+      ('🎭','象征行动','何娶淫妇·耶打瓦瓶·结画围城','看得见的讲道',1,'#sym-act'),
+      ('⛰️','先知透视','近远山峰重叠·间隔教会时代','路4:18–21',2,'#perspective'),
+      ('👁️','天启异象','但以理·启示录·象征数字兽角','安慰受苦教会',2,'#apocalyptic'),
+      ('🔄','循环平行','启示录七组异象反复映照末世','无千禧年',2,'#apocalyptic'),
+      ('🤝','圣约统一','以色列与教会同属一恩典之约','罗11·加3',3,'#hermeneutics'),
+      ('✝️','基督中心','一切应许在基督里都是是的','林后1:20',3,'#hermeneutics'),
+      ('📜','认信印证','预言应验证明圣经出于神','比利时5·25条',3,'#hermeneutics'),
+    ]
+    G=[('本质','#ffcb5c','3'),('神谕','#ff6b6b','3'),('透视与天启','#5cc8ff','3'),('改革宗解经','#3ee0a1','3')]
+    it=[dict(e=e,n=k+1,s=s,f=f'{s} · {d} · {r}',k=r,g=g,h=h) for k,(e,s,d,r,g,h) in enumerate(D)]
+    st=[('本质定位','圣约诉讼 · 宣讲与预告','#ffcb5c',[0,1,2]),
+        ('神谕形式','审判 · 拯救 · 象征行动','#ff6b6b',[3,4,5]),
+        ('透视与天启','山峰透视 · 天启循环平行','#5cc8ff',[6,7,8]),
+        ('改革宗解经','圣约统一 · 基督中心 · 认信印证','#3ee0a1',[9,10,11])]
+    return build('proph_g','预言书 12 钥',G,it,['一屏图块','完整标题','四维结构','解经脉络','关键词谱'],st,'预言书十二钥',cols=4,ico='📯',fn=fn)
+
+@reg('sitemap.html',('before','arch'),'sitemap7','全站七大主题')
+def m_sitemap7(fn):
+    from lib import GROUPS,PNUM
+    gcols=['#ffcb5c','#3ee0a1','#ff6b6b','#b78cff','#5cc8ff','#f472b6','#2dd4bf']
+    G=[(gn,gcols[k%len(gcols)],f'{len(ps)}页') for k,(g,gn,gi,ps) in enumerate(GROUPS)]
+    it=[]; st=[]
+    for k,(g,gn,gi,ps) in enumerate(GROUPS):
+        idxs=[]
+        for f,i,t,d in ps:
+            idxs.append(len(it))
+            it.append(dict(e=i,n=PNUM[f],s=t[:5],f=f'{PNUM[f]} {t} · {d}',k=t,g=k,h=f))
+        st.append((f'{g}. {gn}',f'{len(ps)} 页',gcols[k%len(gcols)],idxs))
+    return build('sitemap7','全站七大主题',G,it,['一屏图块','完整标题','七大主题','学习脉络','页面词谱'],st,'点图块直达页面',cols=6,ico='🗺️',fn=fn)

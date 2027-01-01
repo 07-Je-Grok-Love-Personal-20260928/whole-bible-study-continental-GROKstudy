@@ -1,5 +1,5 @@
 import json,re,html
-V='v15'; DATE='2026-12-25'
+V='v16'; DATE='2026-12-31'
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 CCI=os.path.join(HERE,'data','cci')+'/'
@@ -32,13 +32,13 @@ def conflabel(s):
     if s.startswith('HC'): return f'海德堡{s[2:]}问'
     if s.startswith('BC'): return f'比利时{s[2:]}条'
     h,n=s[2:].split('.'); return f'多特{["一","二","三四","五"][int(h)]}·{n}'
-GROUPS=[('1','66卷书','📚',[('index.html','📚','66卷书','书架·逐卷13项解读')]),
- ('2','全景总览','🧭',[('overview.html','🏠','全景总览','学习路线·一页纸·标注系统'),('panorama.html','📜','新旧约全景','刘道顺·救赎史·66卷一卷一句'),('liu.html','📖','全景·原文全书','刘道顺·76篇逐字·重点导读'),('story.html','🧭','救赎大故事','四幕剧·红线·圣经神学'),('covenant.html','🤝','圣约神学','三约·六约·两种施行'),('timeline.html','⏳','时间线·诸王','11时代·8钉子·42王'),('geography.html','🗺️','地理文化','19幅地图·讲解动画+24源实景'),('culture.html','🏺','文化与生活','节期·圣殿·派别·度量衡')]),
+GROUPS=[('1','66','📚',[('index.html','📚','66','书架·逐卷13项解读')]),
+ ('2','全景','🧭',[('story.html','🧭','救赎大故事','四幕剧·红线·圣经神学'),('covenant.html','🤝','圣约神学','三约·六约·两种施行'),('timeline.html','⏳','时间线·诸王','11时代·8钉子·42王'),('geography.html','🗺️','地理文化','19幅地图·讲解动画+24源实景'),('culture.html','🏺','文化与生活','节期·圣殿·派别·度量衡'),('panorama.html','📜','新旧约全景','刘道顺·救赎史·66卷一卷一句'),('liu.html','📖','全景·原文全书','刘道顺·76篇逐字·重点导读'),('overview.html','🏠','全景总览','学习路线·一页纸·标注系统')]),
  ('3','基督与福音','✝️',[('life-of-christ.html','🌟','基督生平','事件×地图联动'),('gospels.html','📗','四福音对照','四幅肖像·段落对照'),('harmony.html','📖','四福音合参','202段·和合本·独有细节'),('acts.html','🕊️','使徒行传·初代教会','AD30–95·旅程动画')]),
- ('4','文体对比','🧩',[('pentateuch.html','⚖️','摩西五经对照','五经横向×纵向'),('history.html','🏛️','历史书对照','得地→被掳→归回'),('poetry.html','🎼','诗歌智慧书对照','五卷三角度看智慧'),('prophets.html','🔥','先知书对照','17先知×君王×帝国'),('epistles.html','✉️','新约书信对照','21封书信·年代·主题')]),
+ ('4','文体','🧩',[('pentateuch.html','⚖️','摩西五经对照','五经横向×纵向'),('history.html','🏛️','历史书对照','得地→被掳→归回'),('poetry.html','🎼','诗歌智慧书对照','五卷三角度看智慧'),('prophets.html','🔥','先知书对照','17先知×君王×帝国'),('epistles.html','✉️','新约书信对照','21封书信·年代·主题'),('prophetic-genre.html','📯','预言书','圣约诉讼·四大神谕·天启·改革宗解经')]),
  ('5','专题','🔍',[('topics.html','🗂️','专题总览','九组·31专题·记忆地图'),('topics-redemptive.html','🌊','救赎史主线','亚当到基督·后裔·出埃及·预言·审判'),('topics-promise.html','🌱','应许的传递','血脉·家族·余民·外邦人'),('topics-land.html','🏞️','地·国与安息','地·王国·安息'),('topics-worship.html','🏛️','同在与敬拜','圣殿·献祭·节期·祷告·圣灵'),('topics-contrast.html','⚖️','对立与选择','二分全表'),('topics-comfort.html','💚','苦难安慰与智慧','苦难·智慧'),('topics-signs.html','🔢','记号与象征','40·数字·水·名字·预表'),('topics-people.html','👤','人物与图谱','重要人物·各类图谱'),('topics-church.html','⛪','教会·救恩与末世','教会圣礼·基督三职·救恩次序·末世'),('kings-chronicles.html','👑','列王纪×历代志','42王逐王对照'),('compare.html','🔗','跨卷对照','以经解经·引用网络'),('stats.html','📊','圣经统计','章节·类别·引用')]),
  ('6','信条','🕊️',[('creeds.html','🕊️','三大信经','背诵版·深度对比'),('forms.html','📜','三项联合信条','37条·129问·多特'),('memory.html','🧠','记忆·测验','口诀·闪卡·测验')]),
- ('7','资料','🗂️',[('sources.html','🗂️','资料来源','逐字来源·核对')])]
+ ('7','资料','🗂️',[('sources.html','🗂️','资料来源','逐字来源·核对'),('sitemap.html','🗺️','全站导航地图','七大主题·全站页卡·架构图·速查'),('guide.html','📖','使用说明与学习路径','读经路线·记忆地图·标注与背诵')])]
 PAGES=[(f,i,t) for _,_,_,ps in GROUPS for f,i,t,_d in ps]
 PNUM={f:f'{g}.{k+1}' for g,_,_,ps in GROUPS for k,(f,_i,_t,_d) in enumerate(ps)}
 PGRP={f:(g,gn,gi) for g,gn,gi,ps in GROUPS for (f,_i,_t,_d) in ps}
@@ -151,7 +151,7 @@ def rich(t,auto=True):
         k,txt=m.group(1),m.group(2); src,url,lab=SRC[k]
         if txt not in src: raise SystemExit('QUOTE NOT VERBATIM: %s %s'%(k,txt))
         QUOTES.append((k,txt))
-        ph.append(f'“<span class="key">{E(txt)}</span>”<a class="tag" style="color:var(--vio)" href="{url}" target="_blank" rel="noopener">{lab}·逐字</a>')
+        ph.append(f'“<span class="key">{E(txt)}</span>”<a class="tag" style="color:var(--vio)" href="{url}" target="_blank" rel="noopener">{lab}</a>')
         return f'\x00{len(ph)-1}\x00'
     t2=re.sub(r'\{\{(\w+)\|(.+?)\}\}',rep,t)
     out=em(t2,auto)
@@ -159,7 +159,8 @@ def rich(t,auto=True):
 CO={'core':('💎','核心'),'xc':('✝️','基督'),'hardc':('⚠️','难点'),'trap':('🚫','易错'),'mnc':('🧠','口诀'),'app':('🌱','应用'),'info':('ℹ️','背景'),'conf':('📚','认信')}
 def co(typ,body,label=None,cls=''):
     ic,lb=CO[typ]
-    return f'<div class="co {typ} {cls}"><span class="lb">{ic} {label or lb}</span>{body}</div>'
+    lbl='' if label=='' else f'<span class="lb">{ic} {label or lb}</span>'
+    return f'<div class="co {typ} {cls}">{lbl}{body}</div>'
 # v10: legend grouped by memorization tier (what to memorize → understand → anchor → contrast → grace), plus how to use 背诵模式
 _LG=[('🔴','必背层','先背这些：背诵模式下会被遮住',[('<span class="must">必背</span>','必须逐字背诵'),('<mark class="hy">黄底</mark>','核心句'),('<span class="mbadge">★ 必背</span>','必背徽章'),('<span class="kbmini">🔑</span>','钥点框·编号必背'),('<span class="mnf">口诀</span>','记忆口诀'),('<span class="kch">核心章</span>','核心章·钥节')]),
  ('🟡','理解层','读懂这些：概念与定义',[('<b class="k">粗体金</b>','关键词'),('<span class="cx">紫粗体</span>','神学术语'),('<span class="ud">金双线</span>','定义·原则'),('<span class="key">“金底引文”</span>','信条逐字引文')]),
@@ -234,7 +235,7 @@ def fab(fn):
     bt=lambda k_,lab:f'<button type="button" class="fb" data-a="{k_}" data-tip="{lab}" aria-label="{lab}">{_svg(k_)}</button>'
     return ('<nav class="fab" aria-label="快捷导航"><div class="fabm" id="fabm" role="group">'
       +bt('top','回到顶部')+bt('nav','显示 / 收起顶栏')+'<i class="fsep" aria-hidden="true"></i>'+bt('back','后退')+bt('fwd','前进')+
-      f'<a class="fb" href="index.html" data-tip="首页 · 66卷书" aria-label="首页">{_svg("home")}</a>'
+      f'<a class="fb" href="index.html" data-tip="首页 · 66" aria-label="首页">{_svg("home")}</a>'
       +(('<i class="fsep" aria-hidden="true"></i>'+a(pv,'pv','上一页')+a(nx,'nx','下一页')) if (pv or nx) else '')+'<i class="fsep" aria-hidden="true"></i>'+bt('bot','到页底')+'</div>'
       '<button type="button" class="fabt" aria-expanded="false" aria-controls="fabm" aria-label="快捷导航（顶部/后退/前进/首页/上下页/底部）" data-tip="快捷导航"><svg class="fring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/></svg><span>✦</span></button></nav>')
 PROVN={'cci':'📘📗📕 三项联合信条与三大信经原文<b>逐字</b>引自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《赞美诗集·信条》</a>（中国改革宗教会）；构建时逐条与已存档的在线原文比对。每段原文右上角「原文 ↗」直达对应在线页面；上标数字为原脚注，其后为经文出处。',
@@ -256,7 +257,7 @@ def page(fn,title,content,extra_head='',scripts='',cv=True):
     content=provsec(content)
     content=content.replace(' reveal"',' rv"').replace('"reveal ','"rv ').replace('class="reveal"','class="rv"')
     from v5extra import tldr
-    t5=tldr(fn)
+    t5='' if fn=='index.html' else tldr(fn)
     if t5:
         if content.lstrip().startswith('<section class="hero'):
             k=content.index('</section>')+len('</section>'); content=content[:k]+t5+content[k:]
@@ -265,7 +266,7 @@ def page(fn,title,content,extra_head='',scripts='',cv=True):
     content=autoref(content)
     if cv: content=wrap_sections(content)
     nav=navhtml(fn); pages=pageshtml(fn); cb=crumbs(fn) or ('','')
-    GEN=['pentateuch.html','history.html','poetry.html','prophets.html','gospels.html','epistles.html']
+    GEN=['pentateuch.html','history.html','poetry.html','prophets.html','gospels.html','epistles.html','prophetic-genre.html']
     if fn in GEN:
         gl=[x for g_ in GROUPS for x in g_[3] if x[0] in GEN]
         cb=(cb[0]+'<div class="gsw" role="navigation" aria-label="文体对照页切换"><b>📚 文体对照：</b>'+''.join(f'<a href="{f}" class="{"on" if f==fn else ""}">{i} {t.replace("对照","")}</a>' for f,i,t,d in gl)+'</div>',cb[1])
@@ -277,11 +278,11 @@ def page(fn,title,content,extra_head='',scripts='',cv=True):
 <script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":"*.html"}},"eagerness":"moderate"}}]}}</script>
 <link rel="stylesheet" href="assets/css/app.css?v={V}"><link rel="stylesheet" href="assets/css/mm.css?v={V}">{extra_head}</head>
 <body data-mer="assets/vendor/mermaid.min.js"><div class="aurora"></div><div class="prog"></div>
-<header class="top" id="topbar"><button class="ibtn" id="tocBtn" title="目录 显示/隐藏" aria-label="目录">☰</button><a class="brand" href="index.html">📖 <b>整本圣经</b><span class="t">· 欧陆改革宗研读</span><small>GROKstudy {V}</small></a><nav class="nav">{nav}</nav>'''+HDR+f'''</header><button type="button" class="navtab" id="navTab" aria-label="显示顶栏" aria-controls="topbar" title="显示顶栏"><i aria-hidden="true"></i></button>
+<header class="top" id="topbar"><button class="ibtn" id="tocBtn" title="目录 显示/隐藏" aria-label="目录">☰</button><nav class="nav">{nav}</nav>'''+HDR+f'''</header><button type="button" class="navtab" id="navTab" aria-label="显示顶栏" aria-controls="topbar" title="显示顶栏"><i aria-hidden="true"></i></button>
 <div class="wrap"><aside class="toc" id="toc"><div class="toch"><b>📑 本页目录</b><button id="tocClose" title="隐藏目录" aria-label="隐藏目录">✕</button></div><div class="toclv" role="group" aria-label="目录展开层级"><span>展开到</span><button type="button" data-lv="1" title="只看一级（大标题）" aria-pressed="false">1级</button><button type="button" data-lv="2" title="展开到二级" aria-pressed="false">2级</button><button type="button" data-lv="3" title="展开到三级" aria-pressed="false">3级</button><button type="button" data-lv="9" id="tocAll" title="全部展开" aria-pressed="false">全部</button></div>
 <input id="tocq" placeholder="🔍 筛选目录…" aria-label="筛选目录"><div class="tocbody" data-lenis-prevent>{toctree(toc)}<div class="tocpages"><b>🧭 全站页面 · {len(GROUPS)} 组 {len(PAGES)} 页</b>{pages}</div></div><div class="rz" title="拖动调整目录宽度（双击复位）" role="separator" aria-orientation="vertical"><span class="rztip"></span></div><div class="rzhint" hidden>↔ 拖动右边缘调整目录宽度</div></aside><div class="scrim"></div>
 <main id="main">{cb[0]}{content}
-{cb[1]}<footer class="ft">📖 整本圣经 · 欧陆改革宗研读 — GROKstudy {V}（{DATE}）。信经与信条引文逐字取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>（中国改革宗教会）；页内经文采用和合本；点按经文出处弹出<b>和合本修订版</b>经文。本站为学习辅助，日期采用保守派（Thiele 式）年代学，个别年份学界有±1–2年差异。<br>{"<br>".join(f'<b>{GCIRC[int(g)-1]} {gn}</b>：'+" · ".join(f'<a href="{f}">{PNUM[f]} {t}</a>' for f,i,t,d in ps) for g,gn,gi,ps in GROUPS)}</footer></main></div>
+{cb[1]}<footer class="ft"><p class="ft-brand">📖 <b>整本圣经 · 欧陆改革宗研读</b> · <span class="tag" style="color:var(--gold)">GROKstudy {V}</span> · {DATE}</p>信经与信条引文逐字取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>（中国改革宗教会）；页内经文采用和合本；点按经文出处弹出<b>和合本修订版</b>经文。本站为学习辅助，日期采用保守派（Thiele 式）年代学，个别年份学界有±1–2年差异。<br>{"<br>".join(f'<b>{GCIRC[int(g)-1]} {gn}</b>：'+" · ".join(f'<a href="{f}">{PNUM[f]} {t}</a>' for f,i,t,d in ps) for g,gn,gi,ps in GROUPS)}</footer></main></div>
 {fab(fn)}
 {scripts}<script src="assets/js/app.js?v={V}" defer></script><script src="assets/js/verse.js?v={V}" defer></script>{'<script src="assets/js/mm.js?v='+V+'" defer></script>' if 'class="mm"' in content else ''}</body></html>'''
 def h4(id,t,num=None): return f'<h4 class="h" id="{id}"{f" data-num={chr(34)}{num}{chr(34)}" if num else ""}>{t}</h4>'
