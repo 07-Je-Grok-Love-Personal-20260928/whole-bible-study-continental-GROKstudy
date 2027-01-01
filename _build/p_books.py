@@ -75,12 +75,12 @@ def books():
     return page('index.html','66卷书',''.join(c),cv=False,omit_prov=True)
 
 def books_matrix():
-    """1.2 66卷速查总表: rapid Continental Reformed scan of all 66 books with Christ, covenant, key verse & clickable links."""
+    """1.2 66卷速查总表 (v18): airy, filterable & searchable 10-genre grouped card matrix (zero wide tables)."""
     nOT=sum(b['ch'] for b in BOOKS[:39]); nNT=sum(b['ch'] for b in BOOKS[39:])
-    c=[f'''<section class="hero reveal"><div class="chips"><span class="chip g">🧭 1.2 66卷速查总表</span><span class="chip">旧约 39 卷 · {nOT} 章</span><span class="chip">新约 27 卷 · {nNT} 章</span><span class="chip">共 {nOT+nNT} 章 · 10 类文体</span></div>
-<h1>66 卷速查总表：<em>一表看全基督、圣约与钥节</em></h1>
-<p class="lead">把整本圣经 66 卷收拢进一张高频复习总表：按<b class="k">十类文体</b>与<b class="k">救赎史主轴</b>排布，一眼扫清每卷的<mark class="hy">核心主题、基督指向、圣约锚点与必背钥节</mark>；点击任意书卷直达 <a href="index.html">1.1 66卷书</a> 逐卷 13 项深度解读，点击任意经文即刻弹出全文。</p>
-<div class="chips" style="margin-top:8px"><a class="btn on" href="#ot-mat">📜 旧约 39 卷总表</a><a class="btn" href="#nt-mat">✝️ 新约 27 卷总表</a><a class="btn" href="#rhymes">🧠 十类记忆口诀</a><a class="btn" href="index.html">📚 返回 1.1 66卷书</a></div></section>''']
+    c=[f'''<section class="hero reveal"><div class="chips"><span class="chip g">🧭 1.2 66卷速查总表</span><span class="chip">旧约 39 卷 · {nOT} 章</span><span class="chip">新约 27 卷 · {nNT} 章</span><span class="chip">10 类文体 · 卡片矩阵</span></div>
+<h1>66 卷速查总表：<em>十类文体卡片一眼看全</em></h1>
+<p class="lead">按<b class="k">十类文体</b>与<b class="k">救赎史主轴</b>重组为清爽卡片矩阵，随时按新旧约、文体或关键词秒筛；每张卡片精炼呈现<mark class="hy">核心主题 · 基督指向 · 圣约锚点 · 必背钥节</mark>，点击书卷直达 <a href="index.html">1.1 66卷书</a> 细读，点击经文即刻弹出全文。</p>
+<div class="chips" style="margin-top:8px"><a class="btn on" href="#bm-matrix">🗂️ 66 卷卡片矩阵</a><a class="btn" href="#flow-66">🗺️ 十类主轴图</a><a class="btn" href="#rhymes">🧠 十类记忆口诀</a><a class="btn" href="index.html">📚 返回 1.1 66卷书</a></div></section>''']
 
     c.append(h2('flow-66','🗺️','十类文体与救赎主轴总览图'))
     c.append(mer('''flowchart LR
@@ -117,40 +117,104 @@ def books_matrix():
   style N4 fill:#2e1f4d,stroke:#b78cff,color:#fff
   style N5 fill:#3a2b12,stroke:#ffcb5c,color:#fff''','旧约 39 卷与新约 27 卷在基督里合为一个救赎故事'))
 
-    def _short(s, n=42):
-        t=re.sub(r'\*\*|==|!!|\^\^|\[\[|\]\]|\{\{[^}]+\}\}','',s)
-        t=re.split(r'[。；;]',t)[0].strip() or t
+    def _clean(s):
+        return re.sub(r'\*\*|==|!!|\^\^|\[\[|\]\]|\{\{[^}]+\}\}|%%|@@|;;|__|\$\$|~~|\+\+','',s).strip()
+
+    def _punch(s, n=36):
+        t = _clean(s)
+        t = re.split(r'[。；;]', t)[0].strip() or t
         return t if len(t)<=n else t[:n-1]+'…'
 
-    def _rows(bks):
-        rs=[]
-        for b in bks:
-            cl,col,ic=CATS[b['cat']]
-            kv_ref = b['kv'][0][1] if b['kv'] else ''
-            cf_lbs = ' · '.join(conflabel(x.strip()) for x in b['cf'].split(',') if x.strip())
-            rs.append([
-                f'<b class="k">{b["n"]}</b>',
-                f'<a class="k" href="index.html#b-{b["id"]}">{ic} {E(b["name"])}</a>',
-                f'{b["ch"]}',
-                f'<span class="tag" style="color:{col};white-space:nowrap">{cl}</span>',
-                f'{E(_short(b["one"], 44))}<br><small style="color:var(--ink2)">✝️ {E(_short(b["xc"], 42))}</small>',
-                f'{E(kv_ref)}',
-                f'<small style="color:var(--vio)">{E(cf_lbs)}</small>'
-            ])
-        return rs
+    def _tag_phrase(s):
+        t = _clean(s)
+        if '：' in t:
+            h = t.split('：', 1)[0].strip()
+            if 3 <= len(h) <= 10:
+                return h
+        t = re.split(r'[。；;，,]', t)[0].strip()
+        return t if len(t)<=10 else t[:9]+'…'
 
-    c.append(h2('ot-mat','📜','旧约 39 卷速查总表（929 章）'))
-    c.append(table(['#','书卷（点击直达）','章','文体','一句话核心 / 基督指向','关键经文','认信连接'], _rows(BOOKS[:39])))
+    CAT_META = [
+        ('law',  'ot', '神先以恩典立约拯救，再赐律法作约民感恩生活的规范。'),
+        ('hist', 'ot', '从进迦南到被掳归回，以申命记与大卫之约为尺评判历史。'),
+        ('poet', 'ot', '敬畏耶和华是智慧开端：约民在受苦、敬拜与日常中与神相交。'),
+        ('majp', 'ot', '圣约检察官宣告审判与被掳，更指向受苦仆人与新约盼望。'),
+        ('minp', 'ot', '十二先知横跨亚述、巴比伦与波斯三代：背约必审、余民蒙救。'),
+        ('gosp', 'nt', '一位基督的四幅肖像：君王、仆人、人子、神子，受死复活成全应许。'),
+        ('acts', 'nt', '升天基督藉圣灵与使徒，把福音从耶路撒冷推进到地极。'),
+        ('paul', 'nt', '从因信称义、与基督联合到教会与圣洁生活，展开整全福音神学。'),
+        ('gen',  'nt', '在逼迫、试炼与异端中持守至高大祭司基督、真道与圣洁之爱。'),
+        ('rev',  'nt', '七组循环异象照亮教会世代：被杀羔羊得胜，新天新地必然降临。'),
+    ]
 
-    c.append(h2('nt-mat','✝️','新约 27 卷速查总表（260 章）'))
-    c.append(table(['#','书卷（点击直达）','章','文体','一句话核心 / 基督指向','关键经文','认信连接'], _rows(BOOKS[39:])))
+    c.append(h2('bm-matrix','🗂️','66 卷十类文体卡片矩阵'))
+
+    # Interactive filter & search bar
+    pills = ['<button type="button" class="bm-pill on" data-bm-cat="all">✨ 全部十类</button>']
+    for ck, testm, _ in CAT_META:
+        cl, col, ic = CATS[ck]
+        cnt = sum(1 for b in BOOKS if b['cat'] == ck)
+        short_cl = cl.replace('书','').replace('智慧','').replace('教会历史','徒')
+        pills.append(f'<button type="button" class="bm-pill" data-bm-cat="{ck}" data-bm-t="{testm}" style="--gc:{col}">{ic} {short_cl} <em>{cnt}</em></button>')
+
+    c.append(f'''<div class="bm-bar" id="bmBar" role="region" aria-label="66卷书筛选与搜索">
+  <div class="bm-top">
+    <div class="bm-tabs" role="tablist" aria-label="按新旧约筛选">
+      <button type="button" class="bm-tab on" data-bm-t="all" role="tab" aria-selected="true">全部 66</button>
+      <button type="button" class="bm-tab" data-bm-t="ot" role="tab" aria-selected="false">📜 旧约 39</button>
+      <button type="button" class="bm-tab" data-bm-t="nt" role="tab" aria-selected="false">✝️ 新约 27</button>
+    </div>
+    <div class="bm-sbox">
+      <input id="bmQ" type="search" placeholder="🔍 搜书卷 / 基督 / 圣约 / 关键词…" aria-label="搜索66卷书">
+      <span class="bm-cnt" id="bmCnt">66 / 66 卷</span>
+    </div>
+  </div>
+  <div class="bm-pills" role="group" aria-label="按十类文体筛选">{"".join(pills)}</div>
+</div>''')
+
+    # 10 grouped genre sections with responsive 1/2/3-col card grids
+    groups_html = []
+    for ck, testm, essence in CAT_META:
+        cl, col, ic = CATS[ck]
+        gbks = [b for b in BOOKS if b['cat'] == ck]
+        gch = sum(b['ch'] for b in gbks)
+        cards = []
+        for b in gbks:
+            kv_txt, kv_ref = b['kv'][0] if b['kv'] else ('', '')
+            kv_hook = _punch(kv_txt, 22) if kv_txt else ''
+            xc_line = _punch(b['xc'], 36)
+            cv_line = _punch(b['cov'], 36)
+            theme_tag = _tag_phrase(b['one'])
+            sblob = E(f"{b['n']} {b['name']} {cl} {_clean(b['one'])} {_clean(b['xc'])} {_clean(b['cov'])} {kv_ref} {kv_hook}".lower())
+            cards.append(f'''<article class="bm-card" data-t="{testm}" data-cat="{ck}" data-s="{sblob}" style="--gc:{col}">
+  <header class="bm-ch">
+    <span class="bm-num">#{b["n"]:02d}</span>
+    <a class="bm-name" href="index.html#b-{b["id"]}">{ic} {E(b["name"])}</a>
+    <span class="bm-chp">{b["ch"]}章</span>
+    <span class="bm-tag">{E(theme_tag)}</span>
+  </header>
+  <div class="bm-rows">
+    <div class="bm-r"><span class="bm-rk bm-rk-xc">✝️ 基督</span><span class="bm-rv">{E(xc_line)}</span></div>
+    <div class="bm-r"><span class="bm-rk bm-rk-cv">🤝 圣约</span><span class="bm-rv">{E(cv_line)}</span></div>
+    <div class="bm-r"><span class="bm-rk bm-rk-kv">📖 钥节</span><span class="bm-rv"><span class="rf">{E(kv_ref)}</span>{(" · " + E(kv_hook)) if kv_hook else ""}</span></div>
+  </div>
+</article>''')
+        groups_html.append(f'''<section class="bm-grp" data-t="{testm}" data-cat="{ck}" style="--gc:{col}">
+  <div class="bm-gh">
+    <div class="bm-gt"><h3>{ic} {cl}</h3><span class="bm-gmeta">{len(gbks)} 卷 · {gch} 章</span></div>
+    <p class="bm-gdesc">{E(essence)}</p>
+  </div>
+  <div class="bm-grid">{"".join(cards)}</div>
+</section>''')
+
+    c.append('<div class="bm-wrap" id="bmWrap">' + ''.join(groups_html) + '<div class="bm-empty" id="bmEmpty" hidden>🔍 没有找到匹配的书卷，试试清空关键词或点击「全部 66」。</div></div>')
 
     c.append(h2('rhymes','🧠','十类文体记忆口诀与黄金锚点'))
     c.append('<div class="grid g2">'
       + co('mnc','<p class="mn"><span class="mnq">旧约 39 = 5 · 12 · 5 · 5 · 12</span><span class="mnx">律法 5（起·出·圣·数·重）→ 历史 12（书士得 撒撒王王代代 拉尼斯）→ 诗歌 5（苦·赞·智·虚·爱）→ 大先知 5（赛耶哀结但）→ 小先知 12（何珥摩俄拿弥，鸿哈番该亚玛）。</span></p>','📜 旧约 39 卷结构口诀')
       + co('mnc','<p class="mn"><span class="mnq">新约 27 = 4 · 1 · 13 · 8 · 1</span><span class="mnx">福音 4（君王·仆人·人子·神子）→ 徒 1（耶路撒冷到地极）→ 保罗 13（罗林林加，弗腓西，帖帖提提多门）→ 普通 8（来雅彼彼，约约约犹）→ 启 1（羔羊得胜，新天新地）。</span></p>','✝️ 新约 27 卷结构口诀')
       + '</div>')
-    c.append(prov('<b>🧭 本页使用建议</b>：复习前先扫一遍 <b>十类文体一屏记忆地图</b>，再按表格浏览「一句话核心 + 基督指向」，点任意书卷直达 <a href="index.html">1.1 66卷书</a> 展开 13 项逐卷细读，点任意经文即刻弹出全文。'))
+    c.append(prov('<b>🧭 本页使用建议</b>：复习前先扫一遍 <b>十类文体一屏记忆地图</b>，再按新旧约或十类文体筛选卡片，聚焦每卷的「基督 · 圣约 · 钥节」；点任意书卷直达 <a href="index.html">1.1 66卷书</a> 展开 13 项逐卷细读，点任意经文即刻弹出全文。'))
     c.append(legend_box())
     return page('books-matrix.html','66卷速查总表',''.join(c))
 

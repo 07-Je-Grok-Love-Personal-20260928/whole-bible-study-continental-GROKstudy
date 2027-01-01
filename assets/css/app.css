@@ -1601,3 +1601,334 @@ html[data-mark="off"] :is(mark.hy,mark.hg,mark.hb,.key,.cx,.ud,.ub,.ug,.uo,.uw,.
 .vp-tag{display:inline-block;font-size:10px;font-weight:800;padding:0 5px;margin-right:5px;border-radius:4px;background:color-mix(in srgb,var(--cyan) 16%,transparent);color:var(--cyan);vertical-align:1px}
 html.light .vp-tag{color:#0369a1;background:rgba(2,132,199,.12)}
 .ctool{display:none!important}
+
+/* ==========================================================================
+   v18: Fresh 6-Role Editorial Annotation System x 4 User-Selectable Palettes
+   (fresh | warm | jewel | ink) tuned separately for Dark & Light themes,
+   PLUS 1.2 books-matrix.html responsive 10-genre card matrix & filter bar.
+   ========================================================================== */
+
+/* ---- Palette picker (.mpseg) inside 🎨 tpanel ---- */
+.mpseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 8px}
+.mpseg button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:7px 9px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;text-align:left;transition:border-color .15s,background .15s,transform .12s}
+.mpseg button small{font-size:10px;font-weight:500;color:var(--ink2);line-height:1.2}
+.mpseg button:hover{border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.mpseg button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 35%,transparent)}
+.mpd{display:inline-flex;gap:3px;margin-bottom:2px}
+.mpd::before,.mpd::after{content:"";width:9px;height:9px;border-radius:999px;display:inline-block}
+.mpd::before{background:var(--d1);box-shadow:12px 0 0 var(--d2)}
+.mpd::after{background:var(--d3);margin-left:12px}
+
+/* ---- Default Palette: fresh (🌿 清新森系) — Dark themes ---- */
+:root, html[data-markpal="fresh"]{
+  --mk-th-fg:#fef3c7; --mk-th-bg:rgba(245,158,11,.17); --mk-th-bd:rgba(251,191,36,.72);
+  --mk-ch-fg:#fda4af; --mk-ch-bg:rgba(251,113,133,.11);
+  --mk-cv-fg:#6ee7b7; --mk-cv-bd:rgba(52,211,153,.72);
+  --mk-lg-fg:#7dd3fc; --mk-lg-bd:rgba(56,189,248,.48); --mk-lg-bg:rgba(56,189,248,.16);
+  --mk-df-fg:#c4b5fd; --mk-df-bd:rgba(167,139,250,.75);
+  --mk-wn-fg:#fca5a5; --mk-wn-bd:rgba(248,113,113,.82);
+}
+html.light, html.light[data-markpal="fresh"]{
+  --mk-th-fg:#78350f; --mk-th-bg:rgba(251,191,36,.22); --mk-th-bd:rgba(217,119,6,.68);
+  --mk-ch-fg:#be123c; --mk-ch-bg:rgba(225,29,72,.08);
+  --mk-cv-fg:#047857; --mk-cv-bd:rgba(5,150,105,.65);
+  --mk-lg-fg:#0369a1; --mk-lg-bd:rgba(2,132,199,.45); --mk-lg-bg:rgba(14,165,233,.13);
+  --mk-df-fg:#5b21b6; --mk-df-bd:rgba(109,40,217,.68);
+  --mk-wn-fg:#b91c1c; --mk-wn-bd:rgba(220,38,38,.75);
+}
+
+/* ---- Palette 2: warm (☀️ 暖阳书卷) ---- */
+html[data-markpal="warm"]{
+  --mk-th-fg:#fde68a; --mk-th-bg:rgba(217,119,6,.20); --mk-th-bd:rgba(245,158,11,.78);
+  --mk-ch-fg:#fb923c; --mk-ch-bg:rgba(249,115,22,.12);
+  --mk-cv-fg:#86efac; --mk-cv-bd:rgba(74,222,128,.65);
+  --mk-lg-fg:#93c5fd; --mk-lg-bd:rgba(96,165,250,.48); --mk-lg-bg:rgba(96,165,250,.16);
+  --mk-df-fg:#f0abfc; --mk-df-bd:rgba(232,121,249,.70);
+  --mk-wn-fg:#fda4af; --mk-wn-bd:rgba(251,113,133,.80);
+}
+html.light[data-markpal="warm"]{
+  --mk-th-fg:#7c2d12; --mk-th-bg:rgba(245,158,11,.20); --mk-th-bd:rgba(180,83,9,.68);
+  --mk-ch-fg:#b91c1c; --mk-ch-bg:rgba(220,38,38,.08);
+  --mk-cv-fg:#15803d; --mk-cv-bd:rgba(21,128,61,.62);
+  --mk-lg-fg:#1d4ed8; --mk-lg-bd:rgba(29,78,216,.44); --mk-lg-bg:rgba(37,99,235,.12);
+  --mk-df-fg:#86198f; --mk-df-bd:rgba(134,25,143,.65);
+  --mk-wn-fg:#9f1239; --mk-wn-bd:rgba(190,18,60,.75);
+}
+
+/* ---- Palette 3: jewel (💎 宝石典雅) ---- */
+html[data-markpal="jewel"]{
+  --mk-th-fg:#fef08a; --mk-th-bg:rgba(234,179,8,.17); --mk-th-bd:rgba(250,204,21,.75);
+  --mk-ch-fg:#f472b6; --mk-ch-bg:rgba(236,72,153,.12);
+  --mk-cv-fg:#2dd4bf; --mk-cv-bd:rgba(20,184,166,.72);
+  --mk-lg-fg:#60a5fa; --mk-lg-bd:rgba(59,130,246,.52); --mk-lg-bg:rgba(59,130,246,.18);
+  --mk-df-fg:#d8b4fe; --mk-df-bd:rgba(192,132,252,.78);
+  --mk-wn-fg:#fb7185; --mk-wn-bd:rgba(244,63,94,.82);
+}
+html.light[data-markpal="jewel"]{
+  --mk-th-fg:#713f12; --mk-th-bg:rgba(234,179,8,.20); --mk-th-bd:rgba(161,98,7,.68);
+  --mk-ch-fg:#9d174d; --mk-ch-bg:rgba(190,24,93,.08);
+  --mk-cv-fg:#0f766e; --mk-cv-bd:rgba(15,118,110,.65);
+  --mk-lg-fg:#1e40af; --mk-lg-bd:rgba(30,64,175,.45); --mk-lg-bg:rgba(37,99,235,.12);
+  --mk-df-fg:#6b21a8; --mk-df-bd:rgba(107,33,168,.68);
+  --mk-wn-fg:#be123c; --mk-wn-bd:rgba(190,18,60,.78);
+}
+
+/* ---- Palette 4: ink (🖋️ 极简雅墨) ---- */
+html[data-markpal="ink"]{
+  --mk-th-fg:#f3e8c8; --mk-th-bg:rgba(214,176,102,.15); --mk-th-bd:rgba(214,176,102,.65);
+  --mk-ch-fg:#e2a8b4; --mk-ch-bg:rgba(226,168,180,.09);
+  --mk-cv-fg:#8cc8be; --mk-cv-bd:rgba(140,200,190,.60);
+  --mk-lg-fg:#9ebae0; --mk-lg-bd:rgba(158,186,224,.45); --mk-lg-bg:rgba(158,186,224,.14);
+  --mk-df-fg:#c5b8e3; --mk-df-bd:rgba(197,184,227,.62);
+  --mk-wn-fg:#e5989b; --mk-wn-bd:rgba(229,152,155,.72);
+}
+html.light[data-markpal="ink"]{
+  --mk-th-fg:#5c3d0e; --mk-th-bg:rgba(180,130,45,.15); --mk-th-bd:rgba(146,98,25,.58);
+  --mk-ch-fg:#7f1d3a; --mk-ch-bg:rgba(127,29,58,.06);
+  --mk-cv-fg:#115e59; --mk-cv-bd:rgba(17,94,89,.55);
+  --mk-lg-fg:#1e3a5f; --mk-lg-bd:rgba(30,58,95,.40); --mk-lg-bg:rgba(30,58,95,.10);
+  --mk-df-fg:#4c1d95; --mk-df-bd:rgba(76,29,149,.55);
+  --mk-wn-fg:#991b1b; --mk-wn-bd:rgba(153,27,27,.68);
+}
+
+/* ---- 6 Fresh Visual Roles (applied site-wide across creeds, confessions & all 110+ pages) ---- */
+
+/* 1. 💎 Core Thesis / Essence: elevated font-size + luminous soft tint + crisp accent underline */
+.mk-thesis, .mk-core, mark.hy{
+  font-size:1.05em;
+  font-weight:650;
+  color:var(--mk-th-fg);
+  background:linear-gradient(180deg, transparent 8%, var(--mk-th-bg) 12%, var(--mk-th-bg) 94%, transparent 100%);
+  border-bottom:2px solid var(--mk-th-bd);
+  padding:1px 5px;
+  border-radius:4px;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+
+/* 2. ✝️ Christ & Trinity / Key Bold Terms: vivid rose-coral ink + ultra-delicate blush tint */
+.mk-christ, b.k, strong.k{
+  color:var(--mk-ch-fg);
+  font-weight:650;
+  background:var(--mk-ch-bg);
+  padding:0 3px;
+  border-radius:4px;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+
+/* 3. 🤝 Covenant, Church & Salvation Terms: fresh emerald-teal ink + crisp dotted underline */
+.mk-cov, .cx{
+  color:var(--mk-cv-fg);
+  font-weight:600;
+  background:none;
+  border-bottom:1.5px dotted var(--mk-cv-bd);
+  padding-bottom:1px;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+
+/* 4. 🔗 Logical Structure Pivots: crisp sky-sapphire ink + subtle hairline underline (ZERO heavy box!) */
+.mk-logic{
+  color:var(--mk-lg-fg);
+  font-weight:600;
+  background:none;
+  border-bottom:1px solid var(--mk-lg-bd);
+  padding:0 1px;
+  border-radius:0;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+
+/* 5. 🎯 Key Definitions & Memory Anchors: elevated size + indigo/violet ink + refined double underline */
+.mk-def, .mk-mem, .ud{
+  font-size:1.03em;
+  font-weight:650;
+  color:var(--mk-df-fg);
+  background:none;
+  border-bottom:0;
+  text-decoration:underline double var(--mk-df-bd);
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+
+/* 6. ⚠️ Heresy / Error Contrasts: coral-red ink + crisp wavy underline */
+.mk-warn, .uw{
+  color:var(--mk-wn-fg);
+  font-weight:600;
+  text-decoration:underline wavy var(--mk-wn-bd);
+  text-decoration-thickness:1.2px;
+  text-underline-offset:4px;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+
+/* ---- 4 Annotation Modes coordinated seamlessly with all 4 palettes ---- */
+/* min (精简重点): keep only thesis + definition + must + key */
+html[data-mark="min"] :is(.mk-christ,.mk-cov,.mk-logic,.mk-warn,.ub,.ug,.uo,mark.hb,b.k,strong.k,.cx){
+  background:none!important;border:0!important;text-decoration:none!important;color:inherit!important;font-weight:inherit!important;font-size:inherit!important;padding:0!important
+}
+
+/* mem (记忆逻辑): elevate thesis + crisp sky pill on logic pivots + prominent double-underline definitions */
+html[data-mark="mem"] :is(.mk-thesis,.mk-core,mark.hy){
+  font-size:1.08em;font-weight:700;padding:1px 6px;border-bottom-width:2.5px
+}
+html[data-mark="mem"] .mk-logic{
+  background:var(--mk-lg-bg);border:1px solid var(--mk-lg-bd);border-radius:5px;padding:0 5px;font-weight:700
+}
+html[data-mark="mem"] :is(.mk-def,.mk-mem,.ud){
+  font-size:1.05em;font-weight:700
+}
+
+/* off (关闭标记): 100% pure clean reading with zero highlights, tints, underlines or size bumps */
+html[data-mark="off"] :is(mark.hy,mark.hg,mark.hb,.key,.cx,.ud,.ub,.ug,.uo,.uw,.cr,.must,.mnf,.mk-thesis,.mk-christ,.mk-cov,.mk-logic,.mk-def,.mk-warn,.mk-core,.mk-mem,b.k,strong.k){
+  background:none!important;border:0!important;box-shadow:none!important;text-decoration:none!important;color:inherit!important;font-size:inherit!important;font-weight:inherit!important;padding:0!important
+}
+
+/* Keep headings, buttons & pills crisp when inside strong/b.k */
+:is(h1,h2,h3,h4,summary,.chip,.btn,.bm-name) b.k{background:none;padding:0;color:inherit}
+
+/* ==========================================================================
+   v18: 1.2 books-matrix.html — Filterable 10-Genre Grouped Card Matrix
+   ========================================================================== */
+.bm-bar{
+  margin:14px 0 18px;
+  padding:14px 16px;
+  border-radius:16px;
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
+  box-shadow:0 8px 24px rgba(0,0,0,.14);
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+html.light .bm-bar{box-shadow:0 6px 20px rgba(15,23,42,.06)}
+.bm-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.bm-tabs{display:inline-flex;gap:5px;padding:3px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);flex-wrap:wrap}
+.bm-tab{
+  padding:6px 13px;border-radius:9px;border:0;background:transparent;color:var(--ink2);
+  font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;white-space:nowrap
+}
+.bm-tab:hover{color:var(--ink)}
+.bm-tab.on{background:var(--gold);color:#171207;box-shadow:0 2px 8px color-mix(in srgb,var(--gold) 35%,transparent)}
+.bm-sbox{display:flex;align-items:center;gap:8px;flex:1;min-width:220px;max-width:420px}
+.bm-sbox input{
+  flex:1;min-width:0;padding:8px 12px;border-radius:10px;
+  border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);
+  background:color-mix(in srgb,var(--bg) 75%,var(--card));
+  color:var(--ink);font-size:13.5px;outline:none;transition:border-color .15s
+}
+.bm-sbox input:focus{border-color:var(--gold)}
+.bm-cnt{
+  font-size:12px;font-weight:700;color:var(--gold);white-space:nowrap;
+  padding:5px 10px;border-radius:999px;
+  background:color-mix(in srgb,var(--gold) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 32%,transparent)
+}
+.bm-pills{display:flex;flex-wrap:wrap;gap:6px}
+.bm-pill{
+  padding:5px 11px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--gc,var(--ink)) 30%,transparent);
+  background:color-mix(in srgb,var(--gc,var(--ink)) 7%,transparent);
+  color:var(--ink);font-size:12px;font-weight:650;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:all .14s;white-space:nowrap
+}
+.bm-pill em{font-style:normal;opacity:.72;font-size:11px;font-weight:700}
+.bm-pill:hover{border-color:var(--gc,var(--gold));background:color-mix(in srgb,var(--gc,var(--gold)) 16%,transparent)}
+.bm-pill.on{
+  background:var(--gc,var(--gold));color:#0d1117;border-color:var(--gc,var(--gold));font-weight:800
+}
+html.light .bm-pill.on{color:#fff}
+
+.bm-wrap{display:flex;flex-direction:column;gap:22px}
+.bm-grp{display:flex;flex-direction:column;gap:12px}
+.bm-grp[hidden], .bm-card[hidden], .bm-empty[hidden]{display:none!important}
+.bm-gh{
+  padding:11px 15px;border-radius:14px;
+  background:linear-gradient(95deg, color-mix(in srgb,var(--gc,var(--gold)) 14%, var(--card)), var(--card));
+  border:1px solid color-mix(in srgb,var(--gc,var(--gold)) 28%,transparent);
+  border-left:4px solid var(--gc,var(--gold));
+}
+.bm-gt{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:3px}
+.bm-gt h3{margin:0!important;font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:.01em}
+.bm-gmeta{
+  font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;
+  background:color-mix(in srgb,var(--gc,var(--gold)) 18%,transparent);
+  color:var(--ink);
+}
+.bm-gdesc{margin:0!important;font-size:13px;color:var(--ink2);line-height:1.55}
+
+.bm-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:11px;
+}
+@media(min-width:680px){.bm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1120px){.bm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.bm-card{
+  display:flex;flex-direction:column;gap:9px;
+  padding:13px 14px;border-radius:14px;
+  background:var(--card);
+  border:1px solid color-mix(in srgb,var(--ink) 11%,transparent);
+  border-top:2.5px solid color-mix(in srgb,var(--gc,var(--gold)) 72%,transparent);
+  transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  min-width:0;
+}
+.bm-card:hover{
+  transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--gc,var(--gold)) 65%,transparent);
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
+}
+html.light .bm-card:hover{box-shadow:0 8px 20px rgba(15,23,42,.08)}
+
+.bm-ch{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.bm-num{
+  font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;
+  color:var(--ink2);padding:1px 6px;border-radius:6px;
+  background:color-mix(in srgb,var(--ink) 7%,transparent)
+}
+.bm-name{
+  font-size:15.5px;font-weight:800;color:var(--ink);text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px;
+  border-bottom:1.5px solid transparent;transition:color .14s,border-color .14s
+}
+.bm-name:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.bm-chp{
+  font-size:11px;font-weight:700;color:var(--ink2);
+  padding:1px 7px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+  white-space:nowrap
+}
+.bm-tag{
+  margin-left:auto;font-size:11px;font-weight:700;
+  color:var(--gc,var(--gold));
+  background:color-mix(in srgb,var(--gc,var(--gold)) 13%,transparent);
+  padding:2px 8px;border-radius:999px;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+html.light .bm-tag{color:var(--ink);background:color-mix(in srgb,var(--gc,var(--gold)) 16%,transparent)}
+
+.bm-rows{display:flex;flex-direction:column;gap:6px;border-top:1px dashed color-mix(in srgb,var(--ink) 10%,transparent);padding-top:8px}
+.bm-r{display:grid;grid-template-columns:56px minmax(0,1fr);gap:7px;align-items:baseline;font-size:13px;line-height:1.5}
+.bm-rk{
+  font-size:11px;font-weight:750;white-space:nowrap;
+  padding:1px 6px;border-radius:6px;text-align:center
+}
+.bm-rk-xc{color:var(--mk-ch-fg);background:var(--mk-ch-bg)}
+.bm-rk-cv{color:var(--mk-cv-fg);background:color-mix(in srgb,var(--mk-cv-fg) 11%,transparent)}
+.bm-rk-kv{color:var(--mk-lg-fg);background:color-mix(in srgb,var(--mk-lg-fg) 11%,transparent)}
+.bm-rv{color:var(--ink);min-width:0;overflow-wrap:anywhere}
+
+.bm-empty{
+  padding:28px 16px;text-align:center;border-radius:14px;
+  background:var(--card);border:1px dashed color-mix(in srgb,var(--ink) 20%,transparent);
+  color:var(--ink2);font-size:14px;font-weight:600
+}
+@media(max-width:480px){
+  .bm-bar{padding:12px}
+  .bm-sbox{min-width:100%;max-width:100%}
+  .bm-tag{margin-left:0}
+}

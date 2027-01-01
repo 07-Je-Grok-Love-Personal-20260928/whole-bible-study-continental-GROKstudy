@@ -16,15 +16,19 @@ document.addEventListener('click',e=>{if(tp&&!tp.hidden&&!e.target.closest('#tpa
 const MARKS=['full','min','mem','off'];
 let lastMark='full';
 function setMark(m){if(!MARKS.includes(m))m='full';if(m!=='off')lastMark=m;root.dataset.mark=m;root.classList.toggle('plain',m==='off');LS.s('wb-mark',m);LS.s('wb-plain',m==='off'?'1':'0');syncModes()}
+function setMarkPal(p){if(!/^(fresh|warm|jewel|ink)$/.test(p||''))p='fresh';root.dataset.markpal=p;LS.s('wb-markpal',p);$$('.mpseg button[data-mp]').forEach(x=>{const on=x.dataset.mp===p;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))})}
 function setBible(b){if(!/^(rcuv|cuv|both)$/.test(b||''))b='rcuv';root.dataset.bible=b;LS.s('wb-bible',b);$$('.bbseg button[data-bible]').forEach(x=>{const on=x.dataset.bible===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});if(window.__verse&&window.__verse.setSource)window.__verse.setSource(b)}
 function mode(cls,key,on){root.classList.toggle(cls,on);LS.s(key,on?'1':'0');syncModes()}
 function syncModes(){const mk=root.dataset.mark||(root.classList.contains('plain')?'off':'full');const pl=(mk==='off'),fo=root.classList.contains('focus');
   $$('.mkseg button[data-mark]').forEach(x=>{const on=x.dataset.mark===mk;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
+  const mp=root.dataset.markpal||LS.g('wb-markpal')||'fresh';
+  $$('.mpseg button[data-mp]').forEach(x=>{const on=x.dataset.mp===mp;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
   const bb=root.dataset.bible||LS.g('wb-bible')||'rcuv';
   $$('.bbseg button[data-bible]').forEach(x=>{const on=x.dataset.bible===bb;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
   $('#plainChk')&&($('#plainChk').checked=!pl);$('#focusChk')&&($('#focusChk').checked=fo);$('#plainBtn')&&$('#plainBtn').classList.toggle('on',!pl);$('#focusBtn')&&$('#focusBtn').classList.toggle('on',fo)}
 syncModes();
 $$('.mkseg button[data-mark]').forEach(b=>b.addEventListener('click',()=>setMark(b.dataset.mark)));
+$$('.mpseg button[data-mp]').forEach(b=>b.addEventListener('click',()=>setMarkPal(b.dataset.mp)));
 $$('.bbseg button[data-bible]').forEach(b=>b.addEventListener('click',()=>setBible(b.dataset.bible)));
 $('#plainBtn')&&$('#plainBtn').addEventListener('click',()=>setMark(root.dataset.mark==='off'?lastMark:'off'));
 $('#focusBtn')&&$('#focusBtn').addEventListener('click',()=>mode('focus','wb-focus',!root.classList.contains('focus')));
@@ -340,3 +344,48 @@ addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=
   if(acc>28&&!hid)setHid(true);else if(acc<-40&&hid&&mode==='auto')setHid(false)})},{passive:true});
 document.addEventListener('keydown',e=>{if(e.altKey&&!e.ctrlKey&&!e.metaKey&&(e.key==='n'||e.key==='N'||e.code==='KeyN')){e.preventDefault();toggle()}});
 sync(true);window.__nav={hide:()=>setHid(true,true),show:()=>setHid(false,true),mode:setMode,get state(){return{mode,hid}}}})();
+
+/* v18: 1.2 books-matrix.html instant testament/genre filter + keyword search */
+(()=>{const bar=document.getElementById('bmBar'),wrap=document.getElementById('bmWrap');if(!bar||!wrap)return;
+const tabs=[...bar.querySelectorAll('.bm-tab[data-bm-t]')];
+const pills=[...bar.querySelectorAll('.bm-pill[data-bm-cat]')];
+const inp=document.getElementById('bmQ'),cnt=document.getElementById('bmCnt'),emp=document.getElementById('bmEmpty');
+const grps=[...wrap.querySelectorAll('.bm-grp')];
+const cards=[...wrap.querySelectorAll('.bm-card')];
+let curT='all',curCat='all';
+function apply(){
+  const q=(inp?inp.value:'').trim().toLowerCase();
+  let shown=0;
+  for(const g of grps){
+    const gt=g.dataset.t,gc=g.dataset.cat;
+    if((curT!=='all'&&gt!==curT)||(curCat!=='all'&&gc!==curCat)){g.hidden=true;continue}
+    let gShown=0;
+    for(const card of g.querySelectorAll('.bm-card')){
+      const ok=!q||(card.dataset.s||'').includes(q);
+      card.hidden=!ok;
+      if(ok){gShown++;shown++}
+    }
+    g.hidden=(gShown===0);
+  }
+  if(cnt)cnt.textContent=shown+' / '+cards.length+' 卷';
+  if(emp)emp.hidden=(shown>0);
+}
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  curT=t.dataset.bmT||'all';
+  if(curCat!=='all'&&curT!=='all'){
+    const p=pills.find(x=>x.dataset.bmCat===curCat);
+    if(p&&p.dataset.bmT&&p.dataset.bmT!==curT){curCat='all';pills.forEach(x=>x.classList.toggle('on',x.dataset.bmCat==='all'))}
+  }
+  tabs.forEach(x=>{const on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});
+  apply();
+}));
+pills.forEach(p=>p.addEventListener('click',()=>{
+  curCat=p.dataset.bmCat||'all';
+  if(curCat!=='all'&&p.dataset.bmT&&curT!=='all'&&curT!==p.dataset.bmT){
+    curT='all';tabs.forEach(x=>{const on=x.dataset.bmT==='all';x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});
+  }
+  pills.forEach(x=>x.classList.toggle('on',x===p));
+  apply();
+}));
+inp&&inp.addEventListener('input',apply);
+})();
