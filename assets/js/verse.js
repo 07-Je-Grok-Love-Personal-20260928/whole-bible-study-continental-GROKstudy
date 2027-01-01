@@ -234,7 +234,7 @@ function close(focus){
 }
 
 function act(el,e){e.preventDefault();e.stopPropagation();if(el===cur){close();return}el._px=e.clientX!=null&&e.detail?e.clientX:null;el._py=e.clientY;open(el)}
-document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.bvr[data-r]');if(el){act(el,e);return}if(pop&&!pop.hidden&&!pop.contains(e.target))close()},true);
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.bvr[data-r]');if(el){act(el,e);return}if(pop&&!pop.hidden&&!pop.contains(e.target)&&!(e.target.closest&&e.target.closest('#tpanel,#tpBtn,#navTab')))close()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){close(true);return}const el=e.target.closest&&e.target.closest('.bvr[data-r]');if(el&&(e.key==='Enter'||e.key===' ')){act(el,e)}});
 addEventListener('scroll',()=>{if(!cur||raf)return;raf=requestAnimationFrame(()=>{raf=0;place()})},{passive:true});
 addEventListener('resize',()=>{if(cur)place()},{passive:true});

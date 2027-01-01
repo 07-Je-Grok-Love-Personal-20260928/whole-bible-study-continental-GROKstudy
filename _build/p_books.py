@@ -132,7 +132,7 @@ def books_matrix():
                 f'<b class="k">{b["n"]}</b>',
                 f'<a class="k" href="index.html#b-{b["id"]}">{ic} {E(b["name"])}</a>',
                 f'{b["ch"]}',
-                f'<span class="tag" style="color:{col}">{cl}</span>',
+                f'<span class="tag" style="color:{col};white-space:nowrap">{cl}</span>',
                 f'{E(_short(b["one"], 44))}<br><small style="color:var(--ink2)">✝️ {E(_short(b["xc"], 42))}</small>',
                 f'{E(kv_ref)}',
                 f'<small style="color:var(--vio)">{E(cf_lbs)}</small>'
@@ -161,7 +161,7 @@ def canon_guide():
     c=[f'''<section class="hero reveal" id="intro-notes"><div class="chips"><span class="chip g">📜 1.3 正典与使用说明</span><span class="chip">旧约 39 · 新约 27 · {nOT+nNT} 章</span><span class="chip">每卷 13 项 · 认信连接逐字</span></div>
 <h1>66 卷正典与<em>研读使用说明</em></h1>
 <p class="lead">“这经就是为我作见证的”（约5:39）。旧约＝<mark class="hy">应许、预表与等候</mark>，新约＝<mark class="hy">应验、实体与差遣</mark>（西2:17）。本页集中收纳 66 卷书的十类速览、希伯来正典排列（TaNaK）、逐卷卡片读法、标注图例与出处说明，让 <a href="index.html">1.1 66卷书</a> 保持纯粹专注。</p>
-<div class="chips" style="margin-top:8px"><a class="btn on" href="index.html#ot">📜 旧约 39 卷</a><a class="btn" href="index.html#nt">✝️ 新约 27 卷</a><a class="btn" href="books-matrix.html">🧭 66卷速查总表</a><a class="btn" href="overview.html">🏠 全景总览</a><a class="btn" href="story.html">🧭 救赎大故事</a><a class="btn" href="liu.html">📖 刘道顺·全景原文全书</a></div></section>''']
+<div class="chips" style="margin-top:8px"><a class="btn on" href="index.html#ot">📜 旧约 39 卷</a><a class="btn" href="index.html#nt">✝️ 新约 27 卷</a><a class="btn" href="books-matrix.html">🧭 66卷速查总表</a><a class="btn" href="overview.html">🏠 全景总览</a></div></section>''']
     t = tldr('index.html') or ''
     if t: c.append(t)
 

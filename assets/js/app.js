@@ -16,16 +16,16 @@ document.addEventListener('click',e=>{if(tp&&!tp.hidden&&!e.target.closest('#tpa
 const MARKS=['full','min','mem','off'];
 let lastMark='full';
 function setMark(m){if(!MARKS.includes(m))m='full';if(m!=='off')lastMark=m;root.dataset.mark=m;root.classList.toggle('plain',m==='off');LS.s('wb-mark',m);LS.s('wb-plain',m==='off'?'1':'0');syncModes()}
-function setBible(b){if(!/^(rcuv|cuv|both)$/.test(b||''))b='rcuv';root.dataset.bible=b;LS.s('wb-bible',b);$('.bbseg button[data-bible]').forEach(x=>{const on=x.dataset.bible===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});if(window.__verse&&window.__verse.setSource)window.__verse.setSource(b)}
+function setBible(b){if(!/^(rcuv|cuv|both)$/.test(b||''))b='rcuv';root.dataset.bible=b;LS.s('wb-bible',b);$$('.bbseg button[data-bible]').forEach(x=>{const on=x.dataset.bible===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});if(window.__verse&&window.__verse.setSource)window.__verse.setSource(b)}
 function mode(cls,key,on){root.classList.toggle(cls,on);LS.s(key,on?'1':'0');syncModes()}
 function syncModes(){const mk=root.dataset.mark||(root.classList.contains('plain')?'off':'full');const pl=(mk==='off'),fo=root.classList.contains('focus');
-  $('.mkseg button[data-mark]').forEach(x=>{const on=x.dataset.mark===mk;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
+  $$('.mkseg button[data-mark]').forEach(x=>{const on=x.dataset.mark===mk;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
   const bb=root.dataset.bible||LS.g('wb-bible')||'rcuv';
-  $('.bbseg button[data-bible]').forEach(x=>{const on=x.dataset.bible===bb;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
+  $$('.bbseg button[data-bible]').forEach(x=>{const on=x.dataset.bible===bb;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
   $('#plainChk')&&($('#plainChk').checked=!pl);$('#focusChk')&&($('#focusChk').checked=fo);$('#plainBtn')&&$('#plainBtn').classList.toggle('on',!pl);$('#focusBtn')&&$('#focusBtn').classList.toggle('on',fo)}
 syncModes();
-$('.mkseg button[data-mark]').forEach(b=>b.addEventListener('click',()=>setMark(b.dataset.mark)));
-$('.bbseg button[data-bible]').forEach(b=>b.addEventListener('click',()=>setBible(b.dataset.bible)));
+$$('.mkseg button[data-mark]').forEach(b=>b.addEventListener('click',()=>setMark(b.dataset.mark)));
+$$('.bbseg button[data-bible]').forEach(b=>b.addEventListener('click',()=>setBible(b.dataset.bible)));
 $('#plainBtn')&&$('#plainBtn').addEventListener('click',()=>setMark(root.dataset.mark==='off'?lastMark:'off'));
 $('#focusBtn')&&$('#focusBtn').addEventListener('click',()=>mode('focus','wb-focus',!root.classList.contains('focus')));
 $('#plainChk')&&$('#plainChk').addEventListener('change',e=>setMark(e.target.checked?lastMark:'off'));
@@ -250,7 +250,7 @@ $$('[data-expand]').forEach(b=>b.addEventListener('click',()=>{const open=b.data
 /* v17: .ctool clutter toolbar removed */
 /* ---------- flashcards / quiz / order ---------- */
 document.addEventListener('click',e=>{const f=e.target.closest('.fc');if(f)f.classList.toggle('flip')});
-$('[data-shuffle]').forEach(b=>b.addEventListener('click',()=>{const g=$(b.dataset.shuffle);[...g.children].sort(()=>Math.random()-.5).forEach(c=>{c.classList.remove('flip');g.appendChild(c)})}));
+$$('[data-shuffle]').forEach(b=>b.addEventListener('click',()=>{const g=$(b.dataset.shuffle);[...g.children].sort(()=>Math.random()-.5).forEach(c=>{c.classList.remove('flip');g.appendChild(c)})}));
 $$('.quiz').forEach(qz=>{let sc=0,done=0;const tot=$$('.q',qz).length,out=$('.score',qz);
   $$('.q',qz).forEach(q=>{const ans=q.dataset.a;$$('.opts button',q).forEach(b=>b.addEventListener('click',()=>{if(q.dataset.done)return;q.dataset.done=1;done++;
     if(b.dataset.k===ans){b.classList.add('ok');sc++}else{b.classList.add('no');$$('.opts button',q).find(x=>x.dataset.k===ans).classList.add('ok')}
