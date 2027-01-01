@@ -34,16 +34,18 @@ D=r'[-–—~～至]'
 N=r'\d{1,3}'
 COL=r'\s?[:：]\s?'
 # anchor forms
+CH_BAD_NEXT=r'[\d:：章节篇年月日岁个人次条问%卷册倍世纪万千百十余多左右天里米斤两元块段句字行页位名处种项步小分钟秒度点]'
 RX=re.compile(
  rf'(?P<A>(?P<ab>{BN})\s?(?P<ac>{N}){COL}(?P<av>{N})(?:\s?{D}\s?(?P<ae>{N})(?:{COL}(?P<aev>{N}))?)?)'
  rf'|(?P<B>(?P<bb>{BN})\s?第?\s?(?P<bc>{N})(?:\s?{D}\s?(?P<bce>{N}))?\s?[章篇](?:\s?第?\s?(?P<bv>{N})(?:\s?{D}\s?(?P<bve>{N}))?\s?节)?)'
+ rf'|(?P<D>(?P<db>{BN})\s?(?P<dc>{N})(?:\s?{D}\s?(?P<dce>{N}))?(?!{CH_BAD_NEXT}))'
  rf'|(?P<C>第\s?(?P<cc>{N})\s?章(?:\s?第?\s?(?P<cv>{N})(?:\s?{D}\s?(?P<cve>{N}))?\s?节)?)'
  rf'|(?P<P>(?<![\d:：.A-Za-z/\-–—~～])(?P<pc>{N}){COL}(?P<pv>{N})(?:\s?{D}\s?(?P<pe>{N})(?:{COL}(?P<pev>{N}))?)?(?![\d:：%]))'
 )
 CONT=re.compile(rf'(?P<sep>\s?[；;]\s?|\s?[，,、]\s?)(?:(?P<b>{BN})\s?)?(?P<c>{N}){COL}(?P<v>{N})(?:\s?{D}\s?(?P<e>{N})(?:{COL}(?P<ev>{N}))?)?(?![\d:：])')
 VLIST=re.compile(rf'(?P<sep>[，,、])(?P<v>{N})(?:\s?{D}\s?(?P<e>{N}))?(?![\d:：章节篇年月日岁个人次条问%])')
 CJK=re.compile(r'[\u4e00-\u9fff]')
-OKPRE=set('（(、，,；;：:见参读从与和及至到即如在 　　→—·「“《[【/|')
+OKPRE=set('（(、，,；;：:见参读看有从与和及至到即如在 　　→—·「“《[【/|')
 STATS={'refs':0,'pages':{}}
 REFS=set()   # (code,c1,v1,c2,v2)
 def _key(code,c1,v1,c2,v2): return f'{code}.{c1}.{v1}'+(f'-{c2}.{v2}' if (c2,v2)!=(c1,v1) else '')
@@ -77,6 +79,19 @@ def wrap_text(t,ctx,prev=''):
                 v1=int(g['bv']); v2=int(g['bve'] or v1)
                 if c2==c1 and ok(code,c1,v1) and ok(code,c1,v2) and v2>=v1: seg=(code,c1,v1,c1,v2)
             elif ok(code,c1) and ok(code,c2) and c2>=c1: seg=(code,c1,0,c2,0)
+        elif g['D']:
+            bn=g['db']; code=NAME[bn]
+            pre=t[m.start()-1] if m.start()>0 else ' '
+            nxt=t[m.end()] if m.end()<len(t) else ' '
+            if len(bn)==1:
+                if bn in ('约','多','书','得','来','出','传','歌','拿','拉','斯'):
+                    if pre not in '（(、，,；;：:见参读与和及 →·「“《[【/|' and m.start()>0: continue
+                    if nxt and nxt not in '）)、，,；;。：: \t\n—–-→·/《」”】]|!！?？': continue
+                else:
+                    if CJK.match(pre) and pre not in OKPRE: continue
+                    if pre in '新旧立守背盟之圣第': continue
+            c1=int(g['dc']); c2=int(g['dce'] or c1)
+            if ok(code,c1) and ok(code,c2) and c2>=c1: seg=(code,c1,0,c2,0)
         elif g['C'] and ctx:
             c1=int(g['cc'])
             if g['cv']:
@@ -90,7 +105,7 @@ def wrap_text(t,ctx,prev=''):
             if r: seg=(ctx,)+r
         if not seg: continue
         out.append(t[i:m.start()]); out.append(_span(m.group(0),*seg)); i=m.end(); code=seg[0]; cc=seg[3]
-        if g['B'] or g['C']: continue
+        if g['B'] or g['C'] or g['D']: continue
         # continuation list
         while True:
             n=CONT.match(t,i)

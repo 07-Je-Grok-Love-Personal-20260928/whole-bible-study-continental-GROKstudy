@@ -1531,3 +1531,73 @@ details.dx[open]{contain-intrinsic-size:auto 320px}
 .ft-brand{margin:0 0 8px;font-size:.95rem;color:var(--ink)}
 .bk.flash{animation:bkFlash 1.25s ease-out}
 @keyframes bkFlash{0%{box-shadow:0 0 0 0 rgba(255,203,92,.75)}30%{box-shadow:0 0 0 4px rgba(255,203,92,.55),0 0 24px rgba(255,203,92,.35)}100%{box-shadow:none}}
+
+/* ==================== v17: 4-mode annotation system, Bible source switcher, refined 6.1/6.2 typography, whole/multi-chapter popovers ==================== */
+.mkseg,.bbseg{display:grid;gap:6px;margin:4px 0 10px}
+.mkseg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bbseg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mkseg button,.bbseg button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:7px 8px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink);font-size:12px;font-weight:700;line-height:1.25;cursor:pointer;text-align:left;transition:border-color .16s,background .16s,transform .14s}
+.mkseg button small,.bbseg button small{font-size:10px;font-weight:500;color:var(--ink2);line-height:1.2}
+.mkseg button.on,.bbseg button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 35%,transparent) inset}
+.mkseg button:hover,.bbseg button:hover{border-color:color-mix(in srgb,var(--gold) 65%,transparent)}
+@media(max-width:440px){.bbseg{grid-template-columns:repeat(3,minmax(0,1fr))}.bbseg button{padding:6px 5px;font-size:11px}}
+
+/* Refined 6.1 Creeds & 6.2 Three Forms typography */
+.creed-card{padding:18px 20px;border-left:3px solid color-mix(in srgb,var(--gold) 65%,transparent);background:color-mix(in srgb,var(--card) 92%,var(--gold) 4%)}
+.creed{font-size:15.5px;line-height:1.95;letter-spacing:.015em}
+.creed p{margin:0 0 13px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 3%,transparent);border-left:2.5px solid color-mix(in srgb,var(--gold) 38%,transparent)}
+.creed p:last-child{margin-bottom:0}
+.creed .ln{display:inline}
+.creed .num{display:inline-block;min-width:22px;padding:0 5px;margin-right:4px;border-radius:6px;font-size:12px;font-weight:800;color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);text-align:center}
+.conf-rich{font-size:15px;line-height:1.9;letter-spacing:.01em}
+.conf-rich p{margin:0 0 10px}
+.hc-item{padding:14px 16px!important;border-radius:12px;border:1px solid color-mix(in srgb,var(--vio) 22%,transparent);background:color-mix(in srgb,var(--card) 96%,transparent)!important;margin-bottom:12px}
+.hc-q{font-weight:800;font-size:15.5px;line-height:1.68;color:var(--gold);padding:9px 12px;margin:0 0 10px!important;border-radius:9px;background:color-mix(in srgb,var(--gold) 11%,transparent);border-left:3px solid var(--gold)}
+html.light .hc-q{color:color-mix(in srgb,var(--gold) 82%,#1a1406);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.hc-a{padding:2px 4px 2px 10px;border-left:2px solid color-mix(in srgb,var(--emer) 42%,transparent)}
+.hc-a p:last-child{margin-bottom:0}
+
+/* Verbatim-safe theological / logic / memory marks (.mk-core, .mk-logic, .mk-mem) */
+.mk-core{font-weight:700;padding:0 3px;border-radius:4px;background:linear-gradient(transparent 56%,color-mix(in srgb,var(--gold) 30%,transparent) 56%);border-bottom:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mk-mem{font-weight:700;color:var(--cyan);padding:0 2px;border-bottom:1.5px dotted color-mix(in srgb,var(--cyan) 65%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mk-logic{font-weight:700;color:var(--vio);padding:0 2px;border-radius:3px;background:color-mix(in srgb,var(--vio) 11%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html.light .mk-core{background:linear-gradient(transparent 54%,color-mix(in srgb,var(--gold) 26%,transparent) 54%);border-bottom-color:color-mix(in srgb,var(--gold) 68%,transparent)}
+html.light .mk-mem{color:#0369a1;border-bottom-color:#0284c7}
+html.light .mk-logic{color:#6d28d9;background:rgba(109,40,217,.09)}
+
+/* 4-mode pure-CSS annotation switcher: html[data-mark="full|min|mem|off"] */
+/* Mode: min (精简重点) — calm, keeps only core sentences & definitions */
+html[data-mark="min"] .ub,html[data-mark="min"] .hb,html[data-mark="min"] .ug,html[data-mark="min"] .uo,
+html[data-mark="min"] .mk-logic,html[data-mark="min"] .mk-mem{
+  background:none!important;border:0!important;text-decoration:none!important;color:inherit!important;font-weight:inherit!important;padding:0!important
+}
+html[data-mark="min"] b.k,html[data-mark="min"] strong.k{background:none!important}
+
+/* Mode: mem (记忆逻辑) — high-clarity logic connectors & memory hooks */
+html[data-mark="mem"] .mk-logic{background:color-mix(in srgb,var(--vio) 22%,transparent);border:1px solid color-mix(in srgb,var(--vio) 55%,transparent);padding:0 4px;border-radius:5px;font-weight:800}
+html[data-mark="mem"] .mk-mem{background:color-mix(in srgb,var(--cyan) 18%,transparent);border-bottom:2px solid var(--cyan);padding:0 4px;border-radius:4px;font-weight:800}
+html[data-mark="mem"] .mk-core,html[data-mark="mem"] mark.hy{background:color-mix(in srgb,var(--gold) 26%,transparent);border-bottom:2px solid var(--gold);padding:0 4px;border-radius:4px}
+html[data-mark="mem"] .uo,html[data-mark="mem"] .uw{font-weight:800}
+html[data-mark="mem"] .must{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--rose) 60%,transparent)}
+
+/* Mode: off (关闭标记) — pure clean reading without inline marks */
+html[data-mark="off"] :is(mark.hy,mark.hg,mark.hb,.key,.cx,.ud,.ub,.ug,.uo,.uw,.cr,.must,.mnf,.mk-core,.mk-logic,.mk-mem,b.k,strong.k){
+  background:none!important;border:0!important;box-shadow:none!important;text-decoration:none!important;color:inherit!important;padding:0!important
+}
+
+/* Upgraded vpop: clickable source switcher badge, whole-chapter & multi-chapter tabs, dual translation */
+.vpop .vpb{cursor:pointer;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;transition:background .15s}
+.vpop .vpb:hover{background:color-mix(in srgb,var(--gold) 24%,transparent)}
+.vpop footer{justify-content:space-between;align-items:center;gap:8px}
+.vpop .vp-hint{font-size:11px;color:var(--ink2)}
+.vp-tabs{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 8px;margin-bottom:8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);position:sticky;top:0;background:var(--card);z-index:2}
+.vp-tab{padding:3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;transition:all .14s}
+.vp-tab.on{background:var(--gold);color:#141007;border-color:var(--gold)}
+.vp-sec{font-size:12.5px;font-weight:800;color:var(--gold);margin:10px 0 4px;padding-left:6px;border-left:2.5px solid var(--gold)}
+.vp-dual{padding:6px 0;border-bottom:1px dashed color-mix(in srgb,var(--ink) 12%,transparent)}
+.vp-dual:last-child{border-bottom:0}
+.vp-dual .vpv{display:block;margin:2px 0}
+.vp-cuv{color:var(--ink2);font-size:13.5px}
+.vp-tag{display:inline-block;font-size:10px;font-weight:800;padding:0 5px;margin-right:5px;border-radius:4px;background:color-mix(in srgb,var(--cyan) 16%,transparent);color:var(--cyan);vertical-align:1px}
+html.light .vp-tag{color:#0369a1;background:rgba(2,132,199,.12)}
+.ctool{display:none!important}

@@ -13,14 +13,24 @@ markTheme();
 $$('.tsw button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.theme)));
 tpb&&tpb.addEventListener('click',e=>{e.stopPropagation();tp.hidden=!tp.hidden;tpb.setAttribute('aria-expanded',String(!tp.hidden))});
 document.addEventListener('click',e=>{if(tp&&!tp.hidden&&!e.target.closest('#tpanel,#tpBtn')){tp.hidden=true;tpb.setAttribute('aria-expanded','false')}});
+const MARKS=['full','min','mem','off'];
+let lastMark='full';
+function setMark(m){if(!MARKS.includes(m))m='full';if(m!=='off')lastMark=m;root.dataset.mark=m;root.classList.toggle('plain',m==='off');LS.s('wb-mark',m);LS.s('wb-plain',m==='off'?'1':'0');syncModes()}
+function setBible(b){if(!/^(rcuv|cuv|both)$/.test(b||''))b='rcuv';root.dataset.bible=b;LS.s('wb-bible',b);$('.bbseg button[data-bible]').forEach(x=>{const on=x.dataset.bible===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});if(window.__verse&&window.__verse.setSource)window.__verse.setSource(b)}
 function mode(cls,key,on){root.classList.toggle(cls,on);LS.s(key,on?'1':'0');syncModes()}
-function syncModes(){const pl=root.classList.contains('plain'),fo=root.classList.contains('focus');$('#plainChk')&&($('#plainChk').checked=!pl);$('#focusChk')&&($('#focusChk').checked=fo);$('#plainBtn')&&$('#plainBtn').classList.toggle('on',!pl);$('#focusBtn')&&$('#focusBtn').classList.toggle('on',fo)}
+function syncModes(){const mk=root.dataset.mark||(root.classList.contains('plain')?'off':'full');const pl=(mk==='off'),fo=root.classList.contains('focus');
+  $('.mkseg button[data-mark]').forEach(x=>{const on=x.dataset.mark===mk;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
+  const bb=root.dataset.bible||LS.g('wb-bible')||'rcuv';
+  $('.bbseg button[data-bible]').forEach(x=>{const on=x.dataset.bible===bb;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
+  $('#plainChk')&&($('#plainChk').checked=!pl);$('#focusChk')&&($('#focusChk').checked=fo);$('#plainBtn')&&$('#plainBtn').classList.toggle('on',!pl);$('#focusBtn')&&$('#focusBtn').classList.toggle('on',fo)}
 syncModes();
-$('#plainBtn')&&$('#plainBtn').addEventListener('click',()=>mode('plain','wb-plain',!root.classList.contains('plain')));
+$('.mkseg button[data-mark]').forEach(b=>b.addEventListener('click',()=>setMark(b.dataset.mark)));
+$('.bbseg button[data-bible]').forEach(b=>b.addEventListener('click',()=>setBible(b.dataset.bible)));
+$('#plainBtn')&&$('#plainBtn').addEventListener('click',()=>setMark(root.dataset.mark==='off'?lastMark:'off'));
 $('#focusBtn')&&$('#focusBtn').addEventListener('click',()=>mode('focus','wb-focus',!root.classList.contains('focus')));
-$('#plainChk')&&$('#plainChk').addEventListener('change',e=>mode('plain','wb-plain',!e.target.checked));
+$('#plainChk')&&$('#plainChk').addEventListener('change',e=>setMark(e.target.checked?lastMark:'off'));
 $('#focusChk')&&$('#focusChk').addEventListener('change',e=>mode('focus','wb-focus',e.target.checked));
-window.__setTheme=setTheme;
+window.__setTheme=setTheme;window.__setMark=setMark;window.__setBible=setBible;
 /* ---------- v10 背诵模式 (recall):必背层 + 关键词 are masked; tap to reveal / re-mask; progress chip ---------- */
 const RSEL=':is(.must,mark.hy,b.k,.mnf,span.key)';
 const rq=()=>$$('main '+RSEL).filter(e=>!e.closest('.legend-em,h1,h2,h3,h4,summary,.hero,.top,nav'));
@@ -237,17 +247,10 @@ $$('.filters').forEach(f=>{const items=$$(f.dataset.target);const q=$('input',f)
   let tq;q&&q.addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(apply,160)});});
 $$('[data-expand]').forEach(b=>b.addEventListener('click',()=>{const open=b.dataset.state!=='open';if(open&&/\.bk/.test(b.dataset.expand))window.__hydrateAll();$$(b.dataset.expand).forEach(d=>d.open=open);b.dataset.state=open?'open':'closed';b.textContent=open?'全部收起':'全部展开';measure()}));
 /* ---------- creed tools ---------- */
-$$('.ctool').forEach(t=>{const c=$(t.dataset.for);if(!c)return;
-  $$('button',t).forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.act;
-    if(a==='hide'){c.classList.toggle('hidemode');$$('.ln',c).forEach(l=>l.classList.remove('show'));b.classList.toggle('on')}
-    if(a==='show')$$('.ln',c).forEach(l=>l.classList.add('show'));
-    if(a==='next'){const n=$$('.ln:not(.show)',c)[0];n&&n.classList.add('show')}
-    if(a==='big'||a==='small'){const s=parseFloat(getComputedStyle(c).fontSize);c.style.fontSize=Math.max(14,Math.min(32,s+(a==='big'?2:-2)))+'px'}
-    if(a==='copy'&&navigator.clipboard)navigator.clipboard.writeText(c.innerText).then(()=>{b.textContent='已复制 ✓';setTimeout(()=>b.textContent='复制全文',1500)}).catch(()=>{})}));
-  c.addEventListener('click',e=>{const l=e.target.closest('.ln');if(l&&c.classList.contains('hidemode'))l.classList.toggle('show')})});
+/* v17: .ctool clutter toolbar removed */
 /* ---------- flashcards / quiz / order ---------- */
 document.addEventListener('click',e=>{const f=e.target.closest('.fc');if(f)f.classList.toggle('flip')});
-$$('[data-shuffle]').forEach(b=>b.addEventListener('click',()=>{const g=$(b.dataset.shuffle);[...g.children].sort(()=>Math.random()-.5).forEach(c=>{c.classList.remove('flip');g.appendChild(c)})}));
+$('[data-shuffle]').forEach(b=>b.addEventListener('click',()=>{const g=$(b.dataset.shuffle);[...g.children].sort(()=>Math.random()-.5).forEach(c=>{c.classList.remove('flip');g.appendChild(c)})}));
 $$('.quiz').forEach(qz=>{let sc=0,done=0;const tot=$$('.q',qz).length,out=$('.score',qz);
   $$('.q',qz).forEach(q=>{const ans=q.dataset.a;$$('.opts button',q).forEach(b=>b.addEventListener('click',()=>{if(q.dataset.done)return;q.dataset.done=1;done++;
     if(b.dataset.k===ans){b.classList.add('ok');sc++}else{b.classList.add('no');$$('.opts button',q).find(x=>x.dataset.k===ans).classList.add('ok')}
