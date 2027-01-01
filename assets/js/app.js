@@ -13,7 +13,7 @@ markTheme();
 $$('.tsw button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.theme)));
 tpb&&tpb.addEventListener('click',e=>{e.stopPropagation();tp.hidden=!tp.hidden;tpb.setAttribute('aria-expanded',String(!tp.hidden))});
 document.addEventListener('click',e=>{if(tp&&!tp.hidden&&!e.target.closest('#tpanel,#tpBtn')){tp.hidden=true;tpb.setAttribute('aria-expanded','false')}});
-const MARKS=['highlighter','pen','logic','flash','classic','prism','off'];
+const MARKS=['highlighter','pen','logic','flash','classic','prism','colorink','underline','sermon','pastel','off'];
 const MARK_MAP={full:'highlighter',min:'pen',mem:'flash'};
 let lastMark='highlighter';
 function setMark(m){m=MARK_MAP[m]||m;if(!MARKS.includes(m))m='highlighter';if(m!=='off')lastMark=m;root.dataset.mark=m;root.classList.toggle('plain',m==='off');LS.s('wb-mark',m);LS.s('wb-plain',m==='off'?'1':'0');syncModes()}

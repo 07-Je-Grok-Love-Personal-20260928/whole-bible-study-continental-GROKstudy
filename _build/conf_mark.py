@@ -134,7 +134,12 @@ ROLES = [
 _SUP_OPT = r'(?:<sup>\d+</sup>)?'
 
 def _phrase_pattern(w):
-    return _SUP_OPT.join(re.escape(ch) for ch in w)
+    core = _SUP_OPT.join(re.escape(ch) for ch in w)
+    if w == '中保':
+        return r'(?<![暗家手心判狱难危])' + core + r'(?![有持护留存守全])'
+    if w == '基督':
+        return r'(?<![非假反])' + core + r'(?![教徒化])'
+    return core
 
 def _build_rx(words):
     ws = sorted(set(words), key=len, reverse=True)

@@ -1123,7 +1123,7 @@ span.mn{padding:1px 6px;border-radius:9px;overflow:visible;position:static}
 /* ===== v11.1 layout fixes ===== */
 blockquote.v.must{display:block;font-weight:inherit;padding:9px 12px 9px 38px;border-radius:12px;box-shadow:inset 3px 0 0 var(--rose)}
 blockquote.v.must .star{margin-right:8px}
-blockquote.v.must>.vt{font-weight:800;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--rose) 28%,transparent) 62%);-webkit-box-decoration-break:slice;box-decoration-break:slice}
+blockquote.v.must>.vt{font-weight:750;background:none;border-bottom:2px solid color-mix(in srgb,var(--rose) 45%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 p.mn{display:block;margin:2px 0 0;padding:0;border:0;background:none;font-size:15px;line-height:1.75;color:var(--ink);font-weight:500;overflow-wrap:anywhere}
 p.mn::before{content:none}
 p.mn .mnq{font-weight:800;color:var(--ink);background:linear-gradient(transparent 60%,color-mix(in srgb,var(--emer) 32%,transparent) 60%)}
@@ -1581,7 +1581,7 @@ html[data-mark="mem"] .uo,html[data-mark="mem"] .uw{font-weight:800}
 html[data-mark="mem"] .must{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--rose) 60%,transparent)}
 
 /* Mode: off (关闭标记) — pure clean reading without inline marks */
-html[data-mark="off"] :is(mark.hy,mark.hg,mark.hb,.key,.cx,.ud,.ub,.ug,.uo,.uw,.cr,.must,.mnf,.mk-core,.mk-logic,.mk-mem,b.k,strong.k){
+html[data-mark="off"] :is(mark.hy,mark.hg,mark.hb,.key,.cx,.ud,.ub,.ug,.uo,.uw,.cr,span.must,.mnf,.mk-core,.mk-logic,.mk-mem,b.k,strong.k){
   background:none!important;border:0!important;box-shadow:none!important;text-decoration:none!important;color:inherit!important;padding:0!important
 }
 
@@ -1631,8 +1631,8 @@ html.light .vp-tag{color:#0369a1;background:rgba(2,132,199,.12)}
 html.light, html.light[data-markpal="fresh"]{
   --mk-th-fg:#78350f; --mk-th-bg:rgba(251,191,36,.22); --mk-th-bd:rgba(217,119,6,.68);
   --mk-ch-fg:#be123c; --mk-ch-bg:rgba(225,29,72,.08);
-  --mk-cv-fg:#047857; --mk-cv-bd:rgba(5,150,105,.65);
-  --mk-lg-fg:#0369a1; --mk-lg-bd:rgba(2,132,199,.45); --mk-lg-bg:rgba(14,165,233,.13);
+  --mk-cv-fg:#046c4e; --mk-cv-bd:rgba(4,108,78,.68);
+  --mk-lg-fg:#075985; --mk-lg-bd:rgba(2,132,199,.45); --mk-lg-bg:rgba(14,165,233,.13);
   --mk-df-fg:#5b21b6; --mk-df-bd:rgba(109,40,217,.68);
   --mk-wn-fg:#b91c1c; --mk-wn-bd:rgba(220,38,38,.75);
 }
@@ -1692,29 +1692,50 @@ html.light[data-markpal="ink"]{
 }
 
 /* ==========================================================================
-   v19: 6 Genuinely Distinct Annotation Systems (+ Off) + Editorial Typography
-   Systems: highlighter | pen | logic | flash | classic | prism | off
-   All 6 systems unify .mk-* + legacy inline marks, respond to 4 palettes,
-   and maintain WCAG >= 4.5:1 contrast across both dark & light themes.
+   v20: 10 Genuinely Distinct Annotation Systems (+ Off) + Editorial Typography
+   Systems: highlighter | pen | logic | flash | classic | prism |
+            colorink | underline | sermon | pastel | off
+   ZERO diagonal gradients on inline spans; 100% box-decoration-break: clone;
+   span.must only (never hijacks blockquote.v.must); WCAG >= 4.5:1 dark+light.
    ========================================================================== */
 
-/* ---- Compact, scrollable tpanel & 6-system selector grid ---- */
+/* ---- Compact, scrollable tpanel & 10-system selector grid ---- */
 .tpanel{max-height:calc(100dvh - var(--top) - 14px);overscroll-behavior:contain}
-.mkseg{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:4px 0 8px}
-.mkseg button{padding:6px 8px;font-size:11.5px;border-radius:9px}
-.mkseg button small{font-size:10px;opacity:.88}
+.mkseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:4px 0 8px}
+.mkseg button{padding:5px 7px;font-size:11.5px;line-height:1.25;border-radius:9px;min-width:0}
+.mkseg button small{font-size:9.5px;opacity:.86;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .mkseg button.mk-off{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:6px 10px}
 
-/* ---- Site-wide editorial typography & breathing room (zero vertical collision) ---- */
-main p{line-height:1.86;margin:0 0 .92em}
-main p:last-child{margin-bottom:0}
-main li{line-height:1.82;margin-bottom:.32em}
-main li:last-child{margin-bottom:0}
-section.blk{padding:18px 20px}
-@media(max-width:560px){section.blk{padding:14px 13px}}
+/* ---- Site-wide editorial typography & breathing room ---- */
+main p{line-height:1.86;margin:.58em 0 .92em}
+main li{line-height:1.78}
+main .box p,main .co p{line-height:1.82;margin:.48em 0 .78em}
+main .bgnote{line-height:1.6;margin:.45em 0 0}
 
-/* Common box-decoration-break for all inline semantic marks */
-:is(.mk-thesis,.mk-core,mark.hy,.must,.mnf,
+/* ---- Clean, even blockquote.v.must card (never hijacked by inline marks) ---- */
+blockquote.v.must{
+  display:block;font-size:inherit;font-weight:inherit;
+  margin:8px 0;padding:10px 14px 10px 38px;
+  border-radius:12px;
+  border:1px solid color-mix(in srgb,var(--rose) 42%,transparent);
+  border-left:3.5px solid var(--rose);
+  background:color-mix(in srgb,var(--rose) 8%,var(--card));
+  background-image:none;box-shadow:none;
+}
+html.light blockquote.v.must{
+  border-color:color-mix(in srgb,var(--rose) 38%,transparent);
+  background:color-mix(in srgb,var(--rose) 6%,var(--card));
+}
+blockquote.v.must>.vt{
+  font-weight:750;color:var(--ink);
+  background:none;
+  border-bottom:2px solid color-mix(in srgb,var(--rose) 45%,transparent);
+  padding:0 1px 1px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+
+/* ---- Common inline clone rendering for ALL 6 semantic roles ---- */
+:is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf,
     .mk-christ,b.k,strong.k,.key,
     .mk-cov,.cx,.ug,mark.hg,
     .mk-logic,.ub,mark.hb,
@@ -1722,255 +1743,418 @@ section.blk{padding:18px 20px}
     .mk-warn,.uw,.uo,.cr){
   -webkit-box-decoration-break:clone;
   box-decoration-break:clone;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
 }
 
+/* ---- Horizontal pastel brush tint tokens (pure vertical to-bottom fills) ---- */
+:root{
+  --hl-th:rgba(251,191,36,.30); --hl-ch:rgba(251,113,133,.24);
+  --hl-cv:rgba(52,211,153,.24); --hl-lg:rgba(56,189,248,.22);
+  --hl-df:rgba(167,139,250,.24); --hl-wn:rgba(248,113,113,.24);
+}
+html.light{
+  --hl-th:rgba(253,210,72,.44); --hl-ch:rgba(251,113,133,.26);
+  --hl-cv:rgba(52,211,153,.27); --hl-lg:rgba(56,189,248,.25);
+  --hl-df:rgba(167,139,250,.26); --hl-wn:rgba(248,113,113,.27);
+}
+html[data-markpal="warm"]{ --hl-th:rgba(245,158,11,.32); --hl-ch:rgba(249,115,22,.24); --hl-cv:rgba(74,222,128,.23); --hl-df:rgba(232,121,249,.23); }
+html.light[data-markpal="warm"]{ --hl-th:rgba(245,158,11,.34); --hl-ch:rgba(234,88,12,.22); --hl-cv:rgba(34,197,94,.24); --hl-df:rgba(192,38,211,.20); }
+html[data-markpal="jewel"]{ --hl-th:rgba(250,204,21,.28); --hl-ch:rgba(236,72,153,.24); --hl-cv:rgba(20,184,166,.26); --hl-df:rgba(192,132,252,.25); }
+html.light[data-markpal="jewel"]{ --hl-th:rgba(234,179,8,.34); --hl-ch:rgba(219,39,119,.20); --hl-cv:rgba(13,148,136,.24); --hl-df:rgba(147,51,234,.22); }
+html[data-markpal="ink"]{ --hl-th:rgba(214,176,102,.24); --hl-ch:rgba(226,168,180,.18); --hl-cv:rgba(140,200,190,.18); --hl-df:rgba(197,184,227,.18); }
+html.light[data-markpal="ink"]{ --hl-th:rgba(180,130,45,.22); --hl-ch:rgba(127,29,58,.13); --hl-cv:rgba(17,94,89,.15); --hl-df:rgba(76,29,149,.14); }
+
 /* ==========================================================================
-   SYSTEM 1 (Default): ✏️ 荧光手账 (highlighter) — Mildliner Pastel Brush Strokes
-   Signature: diagonal/bottom-half translucent brush sweeps, zero clunky boxes!
+   SYSTEM 1: ✏️ 水彩荧光 (highlighter, default)
+   Pure horizontal (to bottom) Mildliner bottom-half sweeps, ZERO diagonal clip!
    ========================================================================== */
-:root, html[data-mark="highlighter"]{
-  --hl-th:color-mix(in srgb,var(--mk-th-bd) 36%,transparent);
-  --hl-ch:color-mix(in srgb,var(--mk-ch-fg) 26%,transparent);
-  --hl-cv:color-mix(in srgb,var(--mk-cv-fg) 24%,transparent);
-  --hl-lg:color-mix(in srgb,var(--mk-lg-fg) 22%,transparent);
-}
-html.light, html.light[data-mark="highlighter"]{
-  --hl-th:color-mix(in srgb,var(--mk-th-bd) 34%,transparent);
-  --hl-ch:color-mix(in srgb,var(--mk-ch-fg) 18%,transparent);
-  --hl-cv:color-mix(in srgb,var(--mk-cv-fg) 18%,transparent);
-  --hl-lg:color-mix(in srgb,var(--mk-lg-fg) 16%,transparent);
-}
-:is(:root:not([data-mark]), html[data-mark="highlighter"]) :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf){
-  font-size:1.04em;font-weight:700;color:var(--mk-th-fg);
-  background-image:linear-gradient(104deg,transparent 0%,transparent 48%,var(--hl-th) 50%,var(--hl-th) 94%,transparent 96%);
-  background-color:transparent;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--mk-th-bd) 55%,transparent);
-  padding:0 3px;border-radius:2px;
+:is(:root:not([data-mark]), html[data-mark="highlighter"]) :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
+  font-size:1.04em;font-weight:750;color:var(--mk-th-fg);
+  background:linear-gradient(to bottom,transparent 50%,var(--hl-th) 50%,var(--hl-th) 94%,transparent 94%);
+  border:0;border-bottom:1.5px solid color-mix(in srgb,var(--mk-th-bd) 55%,transparent);
+  border-radius:3px;padding:0 3px;text-decoration:none;
 }
 :is(:root:not([data-mark]), html[data-mark="highlighter"]) :is(.mk-christ,b.k,strong.k,.key){
   font-weight:700;color:var(--mk-ch-fg);
-  background-image:linear-gradient(102deg,transparent 0%,transparent 54%,var(--hl-ch) 56%,var(--hl-ch) 94%,transparent 96%);
-  background-color:transparent;border:0;padding:0 3px;border-radius:2px;
+  background:linear-gradient(to bottom,transparent 56%,var(--hl-ch) 56%,var(--hl-ch) 94%,transparent 94%);
+  border:0;border-radius:3px;padding:0 2px;text-decoration:none;
 }
 :is(:root:not([data-mark]), html[data-mark="highlighter"]) :is(.mk-cov,.cx,.ug,mark.hg){
-  font-weight:650;color:var(--mk-cv-fg);
-  background-image:linear-gradient(102deg,transparent 0%,transparent 58%,var(--hl-cv) 60%,var(--hl-cv) 94%,transparent 96%);
-  background-color:transparent;border:0;padding:0 2px;
+  font-weight:680;color:var(--mk-cv-fg);
+  background:linear-gradient(to bottom,transparent 58%,var(--hl-cv) 58%,var(--hl-cv) 94%,transparent 94%);
+  border:0;border-radius:3px;padding:0 2px;text-decoration:none;
 }
 :is(:root:not([data-mark]), html[data-mark="highlighter"]) :is(.mk-logic,.ub,mark.hb){
-  font-weight:650;color:var(--mk-lg-fg);
-  background-image:linear-gradient(100deg,transparent 0%,transparent 66%,var(--hl-lg) 68%,var(--hl-lg) 95%,transparent 97%);
-  background-color:transparent;border:0;padding:0 2px;
+  font-weight:680;color:var(--mk-lg-fg);
+  background:linear-gradient(to bottom,transparent 64%,var(--hl-lg) 64%,var(--hl-lg) 95%,transparent 95%);
+  border:0;border-radius:2px;padding:0 2px;text-decoration:none;
 }
 :is(:root:not([data-mark]), html[data-mark="highlighter"]) :is(.mk-def,.mk-mem,.ud){
-  font-size:1.03em;font-weight:700;color:var(--mk-df-fg);
-  background:none;border:0;
-  text-decoration:underline double var(--mk-df-bd);text-decoration-thickness:1.2px;text-underline-offset:4px;
+  font-size:1.02em;font-weight:700;color:var(--mk-df-fg);
+  background:linear-gradient(to bottom,transparent 58%,var(--hl-df) 58%,var(--hl-df) 94%,transparent 94%);
+  border:0;border-bottom:1.5px double var(--mk-df-bd);
+  border-radius:3px;padding:0 3px;text-decoration:none;
 }
 :is(:root:not([data-mark]), html[data-mark="highlighter"]) :is(.mk-warn,.uw,.uo,.cr){
-  font-weight:650;color:var(--mk-wn-fg);
-  background:none;border:0;
-  text-decoration:underline wavy var(--mk-wn-bd);text-decoration-thickness:1.3px;text-underline-offset:4px;
+  font-weight:700;color:var(--mk-wn-fg);
+  background:linear-gradient(to bottom,transparent 62%,var(--hl-wn) 62%,var(--hl-wn) 94%,transparent 94%);
+  border:0;text-decoration:underline wavy var(--mk-wn-bd);text-underline-offset:4px;text-decoration-thickness:1.25px;
+  border-radius:2px;padding:0 2px;
 }
 
 /* ==========================================================================
-   SYSTEM 2: ✒️ 彩色钢笔 (pen) — ZERO Background Tints, Pure Multi-Color Ink
-   Signature: scholarly fountain-pen inks + solid/dotted/double/wavy underlines
+   SYSTEM 2: ✒️ 彩色钢笔 (pen) — ZERO backgrounds, crisp ink + varied underlines
    ========================================================================== */
-html[data-mark="pen"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf,
-  .mk-christ,b.k,strong.k,.key,.mk-cov,.cx,.ug,mark.hg,
-  .mk-logic,.ub,mark.hb,.mk-def,.mk-mem,.ud,.mk-warn,.uw,.uo,.cr){
-  background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;
-}
-html[data-mark="pen"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf){
+html[data-mark="pen"] :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
   font-size:1.06em;font-weight:800;color:var(--mk-th-fg);
-  text-decoration:underline solid var(--mk-th-bd);text-decoration-thickness:2px;text-underline-offset:4px;
+  background:none!important;border:0;
+  border-bottom:2.2px solid var(--mk-th-bd);padding:0 1px 1px;text-decoration:none;
 }
 html[data-mark="pen"] :is(.mk-christ,b.k,strong.k,.key){
-  font-weight:750;color:var(--mk-ch-fg);text-decoration:none;
+  font-weight:750;color:var(--mk-ch-fg);background:none!important;border:0;
+  border-bottom:1.5px solid color-mix(in srgb,var(--mk-ch-fg) 65%,transparent);padding:0 1px;text-decoration:none;
 }
 html[data-mark="pen"] :is(.mk-cov,.cx,.ug,mark.hg){
-  font-weight:700;color:var(--mk-cv-fg);
-  text-decoration:underline dotted var(--mk-cv-bd);text-decoration-thickness:1.8px;text-underline-offset:4px;
+  font-weight:680;color:var(--mk-cv-fg);background:none!important;border:0;
+  border-bottom:1.8px dotted var(--mk-cv-bd);padding:0 1px;text-decoration:none;
 }
 html[data-mark="pen"] :is(.mk-logic,.ub,mark.hb){
-  font-weight:700;color:var(--mk-lg-fg);
-  text-decoration:underline solid var(--mk-lg-bd);text-decoration-thickness:1.3px;text-underline-offset:4px;
+  font-weight:700;color:var(--mk-lg-fg);background:none!important;border:0;
+  border-bottom:1.5px dashed var(--mk-lg-bd);padding:0 1px;text-decoration:none;
 }
 html[data-mark="pen"] :is(.mk-def,.mk-mem,.ud){
-  font-size:1.03em;font-weight:750;color:var(--mk-df-fg);
-  text-decoration:underline double var(--mk-df-bd);text-decoration-thickness:1.2px;text-underline-offset:4px;
+  font-size:1.03em;font-weight:750;color:var(--mk-df-fg);background:none!important;border:0;
+  text-decoration:underline double var(--mk-df-bd);text-underline-offset:4px;text-decoration-thickness:1.2px;padding:0 1px;
 }
 html[data-mark="pen"] :is(.mk-warn,.uw,.uo,.cr){
-  font-weight:750;color:var(--mk-wn-fg);
-  text-decoration:underline wavy var(--mk-wn-bd);text-decoration-thickness:1.4px;text-underline-offset:4px;
+  font-weight:750;color:var(--mk-wn-fg);background:none!important;border:0;
+  text-decoration:underline wavy var(--mk-wn-bd);text-underline-offset:4px;text-decoration-thickness:1.3px;padding:0 1px;
 }
 
 /* ==========================================================================
-   SYSTEM 3: 📐 逻辑导图 (logic) — Argument Skeleton & Dimmed Prose
-   Signature: softens unmarked prose; logic pivots become hairline-bordered pills;
-   theses get a structured left accent bar + crisp rule!
+   SYSTEM 3: 📐 逻辑导图 (logic) — Softened prose + pill logic + left-bar thesis
    ========================================================================== */
 html[data-mark="logic"] main :is(p,li):has(.mk-thesis,.mk-core,.mk-christ,.mk-cov,.mk-logic,.mk-def,.mk-mem,.mk-warn,mark.hy,b.k,.cx){
-  color:color-mix(in srgb,var(--ink) 74%,var(--bg));
+  color:color-mix(in srgb,var(--ink) 76%,var(--bg));
 }
-html[data-mark="logic"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf){
-  font-size:1.03em;font-weight:750;color:var(--ink);
-  background:color-mix(in srgb,var(--mk-th-bd) 13%,transparent);
-  border-left:3px solid var(--mk-th-bd);border-bottom:1px solid color-mix(in srgb,var(--mk-th-bd) 45%,transparent);
-  padding:1px 6px;border-radius:0 4px 4px 0;
+html[data-mark="logic"] :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
+  font-size:1.03em;font-weight:750;color:var(--mk-th-fg);
+  background:color-mix(in srgb,var(--mk-th-bd) 12%,transparent);
+  border:0;border-left:3px solid var(--mk-th-bd);
+  padding:1px 6px;border-radius:0 4px 4px 0;text-decoration:none;
 }
 html[data-mark="logic"] :is(.mk-logic,.ub,mark.hb){
   font-size:.93em;font-weight:800;color:var(--mk-lg-fg);
   background:var(--mk-lg-bg);
   border:1.2px solid var(--mk-lg-fg);
-  border-radius:999px;padding:0 6px;margin:0 1px;
+  border-radius:999px;padding:0 6px;margin:0 1px;text-decoration:none;
 }
 html[data-mark="logic"] :is(.mk-christ,b.k,strong.k,.key){
-  font-weight:700;color:var(--mk-ch-fg);background:none;border-bottom:1.5px solid color-mix(in srgb,var(--mk-ch-fg) 45%,transparent);
+  font-weight:700;color:var(--mk-ch-fg);background:none;border:0;
+  border-bottom:1.5px solid color-mix(in srgb,var(--mk-ch-fg) 48%,transparent);text-decoration:none;
 }
 html[data-mark="logic"] :is(.mk-cov,.cx,.ug,mark.hg){
-  font-weight:650;color:var(--mk-cv-fg);background:none;border-bottom:1px dashed var(--mk-cv-bd);
+  font-weight:650;color:var(--mk-cv-fg);background:none;border:0;
+  border-bottom:1.5px dashed var(--mk-cv-bd);text-decoration:none;
 }
 html[data-mark="logic"] :is(.mk-def,.mk-mem,.ud){
   font-weight:700;color:var(--mk-df-fg);
   background:color-mix(in srgb,var(--mk-df-fg) 10%,transparent);
-  border-bottom:2px solid var(--mk-df-bd);padding:0 4px;border-radius:3px;
+  border:0;border-bottom:2px solid var(--mk-df-bd);padding:0 4px;border-radius:3px;text-decoration:none;
 }
 html[data-mark="logic"] :is(.mk-warn,.uw,.uo,.cr){
-  font-weight:750;color:var(--mk-wn-fg);
-  border:1px dashed var(--mk-wn-bd);border-radius:4px;padding:0 4px;
+  font-weight:750;color:var(--mk-wn-fg);background:none;
+  border:1px dashed var(--mk-wn-bd);border-radius:4px;padding:0 4px;text-decoration:none;
 }
 
 /* ==========================================================================
-   SYSTEM 4: 🧠 闪记层次 (flash) — High-Contrast Speed-Memorization Hierarchy
-   Signature: dramatic 1.10em bold thesis chips + softened filler prose so eyes
-   lock onto the 30% core memory hooks in 2 seconds!
+   SYSTEM 4: 🧠 闪记层次 (flash) — 2-second scan-and-recall speed hierarchy
    ========================================================================== */
 html[data-mark="flash"] main :is(p,li):has(.mk-thesis,.mk-core,.mk-christ,.mk-cov,.mk-logic,.mk-def,.mk-mem,.mk-warn,mark.hy,b.k,.cx){
   color:color-mix(in srgb,var(--ink) 70%,var(--bg));
 }
-html[data-mark="flash"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf){
-  font-size:1.10em;font-weight:800;color:var(--mk-th-fg);
+html[data-mark="flash"] :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
+  font-size:1.11em;font-weight:800;color:var(--mk-th-fg);
   background:var(--mk-th-bg);
-  border-bottom:2.5px solid var(--mk-th-bd);
-  border-radius:6px;padding:1px 6px;
+  border:0;border-bottom:2.5px solid var(--mk-th-bd);
+  border-radius:6px;padding:1px 6px;text-decoration:none;
   box-shadow:0 0 12px color-mix(in srgb,var(--mk-th-bd) 20%,transparent);
 }
 html[data-mark="flash"] :is(.mk-christ,b.k,strong.k,.key){
   font-size:1.05em;font-weight:800;color:var(--mk-ch-fg);
-  background:color-mix(in srgb,var(--mk-ch-fg) 14%,transparent);
-  border-radius:5px;padding:0 5px;
-}
-html[data-mark="flash"] :is(.mk-def,.mk-mem,.ud){
-  font-size:1.05em;font-weight:800;color:var(--mk-df-fg);
-  background:color-mix(in srgb,var(--mk-df-fg) 13%,transparent);
-  border-bottom:2px solid var(--mk-df-bd);border-radius:5px;padding:0 5px;
+  background:var(--mk-ch-bg);border:0;border-radius:5px;padding:0 5px;text-decoration:none;
 }
 html[data-mark="flash"] :is(.mk-cov,.cx,.ug,mark.hg){
   font-weight:750;color:var(--mk-cv-fg);
-  border-bottom:1.5px dotted var(--mk-cv-bd);
+  background:color-mix(in srgb,var(--mk-cv-fg) 13%,transparent);
+  border:0;border-radius:5px;padding:0 4px;text-decoration:none;
 }
 html[data-mark="flash"] :is(.mk-logic,.ub,mark.hb){
-  font-weight:750;color:var(--mk-lg-fg);
+  font-weight:700;color:var(--mk-lg-fg);background:none;border:0;
+  border-bottom:1.5px solid var(--mk-lg-bd);text-decoration:none;
+}
+html[data-mark="flash"] :is(.mk-def,.mk-mem,.ud){
+  font-size:1.06em;font-weight:800;color:var(--mk-df-fg);
+  background:color-mix(in srgb,var(--mk-df-fg) 15%,transparent);
+  border:0;border-bottom:2px double var(--mk-df-bd);border-radius:5px;padding:0 5px;text-decoration:none;
 }
 html[data-mark="flash"] :is(.mk-warn,.uw,.uo,.cr){
-  font-size:1.03em;font-weight:800;color:var(--mk-wn-fg);
-  text-decoration:underline wavy var(--mk-wn-bd);text-underline-offset:4px;
+  font-size:1.04em;font-weight:800;color:var(--mk-wn-fg);
+  background:color-mix(in srgb,var(--mk-wn-fg) 15%,transparent);
+  border:0;border-radius:5px;padding:0 5px;text-decoration:none;
 }
 
 /* ==========================================================================
-   SYSTEM 5: 📜 古典精装 (classic) — Heirloom Reformation Study-Bible Rubrication
-   Signature: classic vermilion & royal indigo print inks, serif tracking,
-   double-rule accents, ZERO modern rounded pills or neon backgrounds!
+   SYSTEM 5: 📜 古典朱批 (classic) — Heirloom Reformation Study-Bible print
    ========================================================================== */
-html[data-mark="classic"]{
-  --cl-rubric:#f8a394; --cl-indigo:#93c5fd; --cl-gold:#fde68a; --cl-slate:#cbd5e1; --cl-umber:#fca5a5;
+html[data-mark="classic"] :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
+  font-family:var(--serif);font-size:1.06em;font-weight:700;letter-spacing:.02em;
+  color:#ff8a7a;background:none!important;border:0;
+  text-decoration:underline double rgba(255,138,122,.78);text-underline-offset:4px;text-decoration-thickness:1.2px;
 }
-html.light[data-mark="classic"]{
-  --cl-rubric:#9e2a16; --cl-indigo:#1e3a8a; --cl-gold:#78350f; --cl-slate:#334155; --cl-umber:#7f1d1d;
-}
-html[data-mark="classic"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf,
-  .mk-christ,b.k,strong.k,.key,.mk-cov,.cx,.ug,mark.hg,
-  .mk-logic,.ub,mark.hb,.mk-def,.mk-mem,.ud,.mk-warn,.uw,.uo,.cr){
-  background:none!important;background-image:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;
-}
-html[data-mark="classic"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf){
-  font-family:var(--serif);font-size:1.05em;font-weight:800;letter-spacing:.025em;
-  color:var(--cl-rubric);border-bottom:1.5px solid var(--cl-rubric);padding-bottom:1px!important;
+html.light[data-mark="classic"] :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
+  color:#9e1b15;text-decoration-color:rgba(158,27,21,.75);
 }
 html[data-mark="classic"] :is(.mk-christ,b.k,strong.k,.key){
-  font-family:var(--serif);font-weight:750;letter-spacing:.02em;color:var(--cl-rubric);
+  font-weight:750;color:#ffa396;background:none!important;border:0;
+  border-bottom:1.5px solid rgba(255,163,150,.55);text-decoration:none;
+}
+html.light[data-mark="classic"] :is(.mk-christ,b.k,strong.k,.key){
+  color:#a81c14;border-bottom-color:rgba(168,28,20,.50);
 }
 html[data-mark="classic"] :is(.mk-cov,.cx,.ug,mark.hg){
-  font-weight:700;letter-spacing:.015em;color:var(--cl-indigo);
+  font-weight:700;color:#8cc2ff;background:none!important;border:0;
+  border-bottom:1.5px dotted rgba(140,194,255,.68);text-decoration:none;
 }
-html[data-mark="classic"] :is(.mk-def,.mk-mem,.ud){
-  font-family:var(--serif);font-size:1.03em;font-weight:750;letter-spacing:.02em;color:var(--cl-gold);
-  text-decoration:underline double currentColor;text-decoration-thickness:1px;text-underline-offset:4px;
+html.light[data-mark="classic"] :is(.mk-cov,.cx,.ug,mark.hg){
+  color:#1d428a;border-bottom-color:rgba(29,66,138,.60);
 }
 html[data-mark="classic"] :is(.mk-logic,.ub,mark.hb){
-  font-weight:700;color:var(--cl-slate);border-bottom:1px dotted currentColor;
+  font-weight:700;color:#d6c090;background:none!important;border:0;
+  border-bottom:1px solid rgba(214,192,144,.52);text-decoration:none;
+}
+html.light[data-mark="classic"] :is(.mk-logic,.ub,mark.hb){
+  color:#6e4b16;border-bottom-color:rgba(110,75,22,.48);
+}
+html[data-mark="classic"] :is(.mk-def,.mk-mem,.ud){
+  font-family:var(--serif);font-size:1.03em;font-weight:750;color:#e6c57a;background:none!important;border:0;
+  text-decoration:underline double rgba(230,197,122,.72);text-underline-offset:4px;
+}
+html.light[data-mark="classic"] :is(.mk-def,.mk-mem,.ud){
+  color:#6b4608;text-decoration-color:rgba(107,70,8,.68);
 }
 html[data-mark="classic"] :is(.mk-warn,.uw,.uo,.cr){
-  font-weight:750;color:var(--cl-umber);
-  text-decoration:underline wavy currentColor;text-decoration-thickness:1.2px;text-underline-offset:4px;
+  font-weight:750;color:#ff9494;background:none!important;border:0;
+  text-decoration:underline wavy rgba(255,148,148,.82);text-underline-offset:4px;
+}
+html.light[data-mark="classic"] :is(.mk-warn,.uw,.uo,.cr){
+  color:#991b1b;text-decoration-color:rgba(153,27,27,.75);
 }
 
 /* ==========================================================================
-   SYSTEM 6: 🌈 彩虹分层 (prism) — Vibrant Multi-Hue Glass-Tint Cards
-   Signature: joyful 6-hue translucent glass pills with crisp 1px borders for
-   maximum visual-spatial color-coded memory!
+   SYSTEM 6: 🌈 彩虹卡片 (prism) — Vivid 6-hue glassmorphism bordered tags
    ========================================================================== */
-html[data-mark="prism"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf){
+html[data-mark="prism"] :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
   font-size:1.03em;font-weight:750;color:var(--mk-th-fg);
-  background:color-mix(in srgb,var(--mk-th-bd) 22%,transparent);
-  border:1px solid color-mix(in srgb,var(--mk-th-bd) 60%,transparent);
-  border-radius:6px;padding:1px 6px;
+  background:color-mix(in srgb,var(--mk-th-bd) 20%,transparent);
+  border:1px solid color-mix(in srgb,var(--mk-th-bd) 56%,transparent);
+  border-radius:5px;padding:0 5px;text-decoration:none;
 }
 html[data-mark="prism"] :is(.mk-christ,b.k,strong.k,.key){
-  font-weight:750;color:var(--mk-ch-fg);
-  background:color-mix(in srgb,var(--mk-ch-fg) 18%,transparent);
-  border:1px solid color-mix(in srgb,var(--mk-ch-fg) 48%,transparent);
-  border-radius:6px;padding:1px 5px;
+  font-weight:700;color:var(--mk-ch-fg);
+  background:color-mix(in srgb,var(--mk-ch-fg) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--mk-ch-fg) 46%,transparent);
+  border-radius:5px;padding:0 5px;text-decoration:none;
 }
 html[data-mark="prism"] :is(.mk-cov,.cx,.ug,mark.hg){
   font-weight:700;color:var(--mk-cv-fg);
-  background:color-mix(in srgb,var(--mk-cv-fg) 17%,transparent);
-  border:1px solid color-mix(in srgb,var(--mk-cv-fg) 45%,transparent);
-  border-radius:6px;padding:1px 5px;
+  background:color-mix(in srgb,var(--mk-cv-fg) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--mk-cv-fg) 44%,transparent);
+  border-radius:5px;padding:0 5px;text-decoration:none;
 }
 html[data-mark="prism"] :is(.mk-logic,.ub,mark.hb){
   font-weight:700;color:var(--mk-lg-fg);
-  background:color-mix(in srgb,var(--mk-lg-fg) 17%,transparent);
-  border:1px solid color-mix(in srgb,var(--mk-lg-fg) 48%,transparent);
-  border-radius:6px;padding:1px 5px;
+  background:color-mix(in srgb,var(--mk-lg-fg) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--mk-lg-fg) 46%,transparent);
+  border-radius:5px;padding:0 5px;text-decoration:none;
 }
 html[data-mark="prism"] :is(.mk-def,.mk-mem,.ud){
   font-size:1.02em;font-weight:750;color:var(--mk-df-fg);
-  background:color-mix(in srgb,var(--mk-df-fg) 18%,transparent);
-  border:1px solid color-mix(in srgb,var(--mk-df-fg) 50%,transparent);
-  border-radius:6px;padding:1px 5px;
+  background:color-mix(in srgb,var(--mk-df-fg) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--mk-df-fg) 48%,transparent);
+  border-radius:5px;padding:0 5px;text-decoration:none;
 }
 html[data-mark="prism"] :is(.mk-warn,.uw,.uo,.cr){
   font-weight:750;color:var(--mk-wn-fg);
-  background:color-mix(in srgb,var(--mk-wn-fg) 18%,transparent);
-  border:1px solid color-mix(in srgb,var(--mk-wn-fg) 52%,transparent);
-  border-radius:6px;padding:1px 5px;
+  background:color-mix(in srgb,var(--mk-wn-fg) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--mk-wn-fg) 50%,transparent);
+  border-radius:5px;padding:0 5px;text-decoration:none;
 }
 
 /* ==========================================================================
-   SYSTEM 7: 📄 关闭标记 (off) — 100% Pure Plain Reading
+   SYSTEM 7: 🎨 彩字清韵 (colorink) — Pure multi-color editorial typography ONLY
+   ZERO background fills, ZERO borders, ZERO underlines — pure color + weight + size!
    ========================================================================== */
-html[data-mark="off"] :is(mark.hy,mark.hg,mark.hb,.key,.cx,.ud,.ub,.ug,.uo,.uw,.cr,.must,.mnf,
+html[data-mark="colorink"] :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
+  font-size:1.07em;font-weight:800;color:var(--mk-th-fg);
+  background:none!important;border:0!important;text-decoration:none!important;padding:0;
+}
+html[data-mark="colorink"] :is(.mk-christ,b.k,strong.k,.key){
+  font-size:1.02em;font-weight:750;color:var(--mk-ch-fg);
+  background:none!important;border:0!important;text-decoration:none!important;padding:0;
+}
+html[data-mark="colorink"] :is(.mk-cov,.cx,.ug,mark.hg){
+  font-weight:700;color:var(--mk-cv-fg);
+  background:none!important;border:0!important;text-decoration:none!important;padding:0;
+}
+html[data-mark="colorink"] :is(.mk-logic,.ub,mark.hb){
+  font-weight:750;color:var(--mk-lg-fg);
+  background:none!important;border:0!important;text-decoration:none!important;padding:0;
+}
+html[data-mark="colorink"] :is(.mk-def,.mk-mem,.ud){
+  font-size:1.04em;font-weight:750;color:var(--mk-df-fg);
+  background:none!important;border:0!important;text-decoration:none!important;padding:0;
+}
+html[data-mark="colorink"] :is(.mk-warn,.uw,.uo,.cr){
+  font-weight:750;color:var(--mk-wn-fg);
+  background:none!important;border:0!important;text-decoration:none!important;padding:0;
+}
+
+/* ==========================================================================
+   SYSTEM 8: 📏 线条秩序 (underline) — Calm neutral ink + 6 architectural underlines
+   ========================================================================== */
+html[data-mark="underline"] :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
+  font-size:1.03em;font-weight:750;color:var(--ink);
+  background:none!important;border:0;
+  border-bottom:3px solid var(--mk-th-bd);padding:0 1px 1px;text-decoration:none;
+}
+html[data-mark="underline"] :is(.mk-christ,b.k,strong.k,.key){
+  font-weight:700;color:var(--ink);
+  background:none!important;border:0;
+  border-bottom:2px solid var(--mk-ch-fg);padding:0 1px 1px;text-decoration:none;
+}
+html[data-mark="underline"] :is(.mk-cov,.cx,.ug,mark.hg){
+  font-weight:650;color:var(--ink);
+  background:none!important;border:0;
+  border-bottom:2px dotted var(--mk-cv-bd);padding:0 1px 1px;text-decoration:none;
+}
+html[data-mark="underline"] :is(.mk-logic,.ub,mark.hb){
+  font-weight:650;color:var(--ink);
+  background:none!important;border:0;
+  border-bottom:1.8px dashed var(--mk-lg-fg);padding:0 1px 1px;text-decoration:none;
+}
+html[data-mark="underline"] :is(.mk-def,.mk-mem,.ud){
+  font-weight:700;color:var(--ink);
+  background:none!important;border:0;
+  text-decoration:underline double var(--mk-df-bd);text-underline-offset:4px;text-decoration-thickness:1.3px;padding:0 1px;
+}
+html[data-mark="underline"] :is(.mk-warn,.uw,.uo,.cr){
+  font-weight:700;color:var(--ink);
+  background:none!important;border:0;
+  text-decoration:underline wavy var(--mk-wn-bd);text-underline-offset:4px;text-decoration-thickness:1.35px;padding:0 1px;
+}
+
+/* ==========================================================================
+   SYSTEM 9: 🏛️ 讲台大纲 (sermon) — Preacher's pulpit outline mode
+   1.10em bold double-ruled thesis + crimson Christ anchors + boxed logic tags
+   ========================================================================== */
+html[data-mark="sermon"] :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
+  font-size:1.10em;font-weight:800;color:var(--mk-th-fg);
+  background:color-mix(in srgb,var(--mk-th-bd) 11%,transparent);
+  border-top:1.5px solid color-mix(in srgb,var(--mk-th-bd) 62%,transparent);
+  border-bottom:2px solid var(--mk-th-bd);
+  border-left:0;border-right:0;
+  padding:1px 4px;border-radius:2px;text-decoration:none;
+}
+html[data-mark="sermon"] :is(.mk-christ,b.k,strong.k,.key){
+  font-size:1.03em;font-weight:800;color:var(--mk-ch-fg);
+  background:none;border:0;
+  border-bottom:2px solid color-mix(in srgb,var(--mk-ch-fg) 65%,transparent);
+  padding:0 2px;text-decoration:none;
+}
+html[data-mark="sermon"] :is(.mk-cov,.cx,.ug,mark.hg){
+  font-weight:750;color:var(--mk-cv-fg);
+  background:color-mix(in srgb,var(--mk-cv-fg) 10%,transparent);
+  border:0;border-bottom:1.5px solid var(--mk-cv-bd);
+  padding:0 3px;border-radius:2px;text-decoration:none;
+}
+html[data-mark="sermon"] :is(.mk-logic,.ub,mark.hb){
+  font-size:.94em;font-weight:800;color:var(--mk-lg-fg);
+  background:color-mix(in srgb,var(--mk-lg-fg) 12%,transparent);
+  border:1.5px solid var(--mk-lg-fg);
+  border-radius:3px;padding:0 5px;margin:0 1px;text-decoration:none;
+}
+html[data-mark="sermon"] :is(.mk-def,.mk-mem,.ud){
+  font-size:1.04em;font-weight:750;color:var(--mk-df-fg);
+  background:none;border:0;
+  border-bottom:2px double var(--mk-df-bd);padding:0 2px;text-decoration:none;
+}
+html[data-mark="sermon"] :is(.mk-warn,.uw,.uo,.cr){
+  font-weight:800;color:var(--mk-wn-fg);
+  background:color-mix(in srgb,var(--mk-wn-fg) 12%,transparent);
+  border-left:2.5px solid var(--mk-wn-bd);padding:0 5px;border-radius:0 3px 3px 0;text-decoration:none;
+}
+
+/* ==========================================================================
+   SYSTEM 10: 🌸 柔雾雅笺 (pastel) — Ultra-soft airy cloud-pastel full pills
+   Buttercream, petal blush, seafoam mint, baby sky, soft lilac, soft peach
+   ========================================================================== */
+html[data-mark="pastel"] :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
+  font-size:1.03em;font-weight:750;color:#fef3c7;
+  background:rgba(251,191,36,.22);border:0;border-radius:8px;padding:1px 6px;text-decoration:none;
+}
+html.light[data-mark="pastel"] :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
+  color:#6b3508;background:#fef3c7;
+}
+html[data-mark="pastel"] :is(.mk-christ,b.k,strong.k,.key){
+  font-weight:700;color:#ffe4e6;
+  background:rgba(251,113,133,.20);border:0;border-radius:8px;padding:1px 5px;text-decoration:none;
+}
+html.light[data-mark="pastel"] :is(.mk-christ,b.k,strong.k,.key){
+  color:#9f1239;background:#ffe4e6;
+}
+html[data-mark="pastel"] :is(.mk-cov,.cx,.ug,mark.hg){
+  font-weight:700;color:#d1fae5;
+  background:rgba(52,211,153,.20);border:0;border-radius:8px;padding:1px 5px;text-decoration:none;
+}
+html.light[data-mark="pastel"] :is(.mk-cov,.cx,.ug,mark.hg){
+  color:#065f46;background:#d1fae5;
+}
+html[data-mark="pastel"] :is(.mk-logic,.ub,mark.hb){
+  font-weight:700;color:#e0f2fe;
+  background:rgba(56,189,248,.20);border:0;border-radius:8px;padding:1px 5px;text-decoration:none;
+}
+html.light[data-mark="pastel"] :is(.mk-logic,.ub,mark.hb){
+  color:#075985;background:#e0f2fe;
+}
+html[data-mark="pastel"] :is(.mk-def,.mk-mem,.ud){
+  font-size:1.02em;font-weight:700;color:#ede9fe;
+  background:rgba(167,139,250,.22);border:0;border-radius:8px;padding:1px 6px;text-decoration:none;
+}
+html.light[data-mark="pastel"] :is(.mk-def,.mk-mem,.ud){
+  color:#5b21b6;background:#ede9fe;
+}
+html[data-mark="pastel"] :is(.mk-warn,.uw,.uo,.cr){
+  font-weight:700;color:#ffedd5;
+  background:rgba(251,146,60,.22);border:0;border-radius:8px;padding:1px 5px;text-decoration:none;
+}
+html.light[data-mark="pastel"] :is(.mk-warn,.uw,.uo,.cr){
+  color:#9a3412;background:#ffedd5;
+}
+
+/* ==========================================================================
+   SYSTEM 11: 📄 关闭标记 (off) — 100% Pure Plain Reading (preserves blockquote.v.must)
+   ========================================================================== */
+html[data-mark="off"] :is(mark.hy,mark.hg,mark.hb,.key,.cx,.ud,.ub,.ug,.uo,.uw,.cr,span.must,.mnf,
   .mk-thesis,.mk-christ,.mk-cov,.mk-logic,.mk-def,.mk-warn,.mk-core,.mk-mem,b.k,strong.k){
   background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;
   text-decoration:none!important;color:inherit!important;font-size:inherit!important;
   font-weight:inherit!important;font-family:inherit!important;letter-spacing:inherit!important;
   padding:0!important;margin:0!important;border-radius:0!important;
 }
-
-/* Keep headings, buttons & pills crisp when containing b.k or marks */
-:is(h1,h2,h3,h4,summary,.chip,.btn,.bm-name) :is(b.k,strong.k){background:none!important;background-image:none!important;border:0!important;padding:0!important;color:inherit!important}
+html[data-mark="off"] blockquote.v.must>.vt{
+  background:none!important;border:0!important;font-weight:inherit!important;
+}
 
 /* ==========================================================================
    v18: 1.2 books-matrix.html — Filterable 10-Genre Grouped Card Matrix
