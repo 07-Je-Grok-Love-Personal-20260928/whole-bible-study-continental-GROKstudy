@@ -61,29 +61,133 @@ def shelf():
     assert sum(b['ch'] for b in BOOKS)==1189
     return '<div class="shelf rv" id="shelf">'+row(lambda b:b['n']<=39,'📜 旧约 39')+row(lambda b:b['n']>39,'✝️ 新约 27')+'</div><p class="srcline shelfnote">🔢 书脊数字＝<b class="k">章数</b>（共 1189 章）· 高度 ∝ √章数 · 颜色＝文体 · ⇆ 左右滑动 · 点击直达该卷</p>'
 def books():
-    from v5extra import tldr
-    nOT=sum(b['ch'] for b in BOOKS[:39]); nNT=sum(b['ch'] for b in BOOKS[39:])
-    intro_bottom=(f'''<section class="hero reveal" id="intro-notes"><div class="chips"><span class="chip g">📚 66 卷书</span><span class="chip">旧约 39 · 新约 27 · {nOT+nNT} 章</span><span class="chip">每卷 13 项 · 认信连接逐字</span></div><h1>66 卷，<em>一位基督、一个故事</em></h1><p class="lead">“这经就是为我作见证的”（约5:39）。旧约＝==应许、预表与等候==，新约＝==应验、实体与差遣==。书架选卷 → 逐卷 13 项：背景 · 目的 · 结构 · 核心 · 基督 · 圣约 · 难点 · 认信 · 口诀。</p>
-<div class="chips" style="margin-top:8px"><a class="btn on" href="#ot">📜 旧约 39 卷</a><a class="btn" href="#nt">✝️ 新约 27 卷</a><a class="btn" href="overview.html">🧭 全景总览</a><a class="btn" href="story.html">🧭 救赎大故事</a><a class="btn" href="liu.html">📖 刘道顺·全景原文全书</a></div></section>'''.replace('==应许、预表与等候==','<mark class="hy">应许、预表与等候</mark>').replace('==应验、实体与差遣==','<mark class="hy">应验、实体与差遣</mark>')) + (tldr('index.html') or '')
     c=[]
     c.append(h2('shelf-h','🗄️','书架：66 卷一眼看全'))
     c.append(filters(list(CATS.keys()),'.bk,.shelf a'))
     c.append(shelf())
-    c.append(legend_mini())
-    tail=[]
-    tail.append(h3('cat10','十类速览'))
-    tail.append(legend(list(CATS.keys()))+table(['分类','书卷','核心','口诀'],[['⚖️ 律法书','创—申（5）','根基：创造、拣选、救赎、立约、律法','起·出·圣·数·重'],['🏛️ 历史书','书—斯（12）','得地、王国、分裂、被掳、归回','书士得 撒撒王王代代 拉尼斯'],['🎼 诗歌智慧书','伯—歌（5）','在约中受苦、敬拜、生活、相爱','苦·赞·智·虚·爱'],['🔥 大先知书','赛—但（5）','审判与安慰、新约、神的国','赛耶哀结但'],['📯 小先知书','何—玛（12）','背约控诉、耶和华的日子、余民','何珥摩俄拿弥，鸿哈番该亚玛'],['✝️ 福音书','太—约（4）','基督是谁、做了什么','君王·仆人·人子·神子'],['🕊️ 使徒行传','徒（1）','升天基督藉圣灵建立教会','耶路撒冷→犹太撒玛利亚→地极'],['✉️ 保罗书信','罗—门（13）','福音的教义与生活','罗林林加，弗腓西，帖帖提提多门'],['📨 普通书信','来—犹（8）','持守信心、真道与爱','来雅彼彼，约约约犹'],['👑 启示录','启（1）','羔羊得胜，万有更新','七教会·七印·七号·七碗']]))
-    tail.append(h3('tanak','希伯来正典的排列（TaNaK）'));tail.append(note('📜 希伯来正典的排列（TaNaK）','<p>犹太人的圣经（24 卷，内容与新教 39 卷相同）分为：<span class="key">律法（Torah）</span>、<span class="key">先知（Nevi’im，含约书亚—列王纪“前先知”与以赛亚—小先知“后先知”）</span>、<span class="key">圣卷（Ketuvim，诗篇—历代志）</span>。耶稣说“摩西的律法、先知的书和诗篇”（路24:44），正对应这三部分；“从亚伯的血起，直到……撒迦利亚的血为止”（太23:35）则是从创世记到历代志（希伯来正典最后一卷）。</p>','vio'))
-    tail.append(h3('how','如何使用逐卷卡片'));tail.append(HOW)
     groups={1:('law-h','⚖️ 律法书'),6:('hist-h','🏛️ 历史书'),18:('poet-h','🎼 诗歌智慧书'),23:('majp-h','🔥 大先知书'),28:('minp-h','📯 小先知书'),40:('gosp-h','✝️ 福音书'),44:('acts-h','🕊️ 使徒行传'),45:('paul-h','✉️ 保罗书信'),58:('gen-h','📨 普通书信'),66:('rev-h','👑 启示录')}
     for b in BOOKS:
         if b['n']==1: c.append('<div class="testb" id="ot"><b>📜 旧约 39 卷</b><span>应许 · 预表 · 等候</span></div>')
         if b['n']==40: c.append('<div class="testb nt" id="nt"><b>✝️ 新约 27 卷</b><span>应验 · 实体 · 差遣</span></div>')
         if b['n'] in groups: c.append(h2(groups[b['n']][0],groups[b['n']][1].split(' ')[0],groups[b['n']][1].split(' ')[1])+co('info','<p>'+rich(GI[groups[b['n']][0]],False)+GL.get(groups[b['n']][0],'')+'</p>','本组要旨'))
         c.append(card(b))
-    c.append(h2('appx','🧭','附：本书说明 · 分类速览 · 正典排列 · 使用方法'))
-    c.append(intro_bottom)
-    c+=tail
-    return page('index.html','66',''.join(c),cv=False)
+    c.append('<p class="srcline" style="margin:18px 0 4px">🧭 延伸导航：<a href="books-matrix.html">1.2 66卷速查总表（一表看全基督·圣约·钥节）</a> · <a href="canon-guide.html">1.3 正典与使用说明（本书说明 · 十类速览 · 希伯来正典 · 卡片读法 · 出处与图例）</a></p>')
+    return page('index.html','66卷书',''.join(c),cv=False,omit_prov=True)
+
+def books_matrix():
+    """1.2 66卷速查总表: rapid Continental Reformed scan of all 66 books with Christ, covenant, key verse & clickable links."""
+    nOT=sum(b['ch'] for b in BOOKS[:39]); nNT=sum(b['ch'] for b in BOOKS[39:])
+    c=[f'''<section class="hero reveal"><div class="chips"><span class="chip g">🧭 1.2 66卷速查总表</span><span class="chip">旧约 39 卷 · {nOT} 章</span><span class="chip">新约 27 卷 · {nNT} 章</span><span class="chip">共 {nOT+nNT} 章 · 10 类文体</span></div>
+<h1>66 卷速查总表：<em>一表看全基督、圣约与钥节</em></h1>
+<p class="lead">把整本圣经 66 卷收拢进一张高频复习总表：按<b class="k">十类文体</b>与<b class="k">救赎史主轴</b>排布，一眼扫清每卷的<mark class="hy">核心主题、基督指向、圣约锚点与必背钥节</mark>；点击任意书卷直达 <a href="index.html">1.1 66卷书</a> 逐卷 13 项深度解读，点击任意经文即刻弹出全文。</p>
+<div class="chips" style="margin-top:8px"><a class="btn on" href="#ot-mat">📜 旧约 39 卷总表</a><a class="btn" href="#nt-mat">✝️ 新约 27 卷总表</a><a class="btn" href="#rhymes">🧠 十类记忆口诀</a><a class="btn" href="index.html">📚 返回 1.1 66卷书</a></div></section>''']
+
+    c.append(h2('flow-66','🗺️','十类文体与救赎主轴总览图'))
+    c.append(mer('''flowchart LR
+  subgraph OT["📜 旧约 39 卷 · 929 章（应许 · 预表 · 等候）"]
+    direction TB
+    L1["⚖️ 律法书 5 卷<br/>创—申 · 187章"]
+    L2["🏛️ 历史书 12 卷<br/>书—斯 · 249章"]
+    L3["🎼 诗歌智慧 5 卷<br/>伯—歌 · 243章"]
+    L4["🔥 大先知 5 卷<br/>赛—但 · 183章"]
+    L5["📯 小先知 12 卷<br/>何—玛 · 67章"]
+    L1 --> L2 --> L4 & L5
+    L2 -.约中敬拜智慧.-> L3
+  end
+  XC["✝️ 耶稣基督<br/>实体与成全（西2:17）"]
+  subgraph NT["✝️ 新约 27 卷 · 260 章（应验 · 实体 · 差遣）"]
+    direction TB
+    N1["✝️ 福音书 4 卷<br/>太—约 · 89章"]
+    N2["🕊️ 使徒行传 1 卷<br/>徒 · 28章"]
+    N3["✉️ 保罗书信 13 卷<br/>罗—门 · 87章"]
+    N4["📨 普通书信 8 卷<br/>来—犹 · 34章"]
+    N5["👑 启示录 1 卷<br/>启 · 22章"]
+    N1 --> N2 --> N3 & N4 --> N5
+  end
+  OT ==> XC ==> NT
+  style XC fill:#3a2b12,stroke:#ffcb5c,color:#fff
+  style L1 fill:#173a5a,stroke:#5ec8ff,color:#fff
+  style L2 fill:#163d33,stroke:#3ee0a1,color:#fff
+  style L3 fill:#2e1f4d,stroke:#b78cff,color:#fff
+  style L4 fill:#4a1d2a,stroke:#ff6b6b,color:#fff
+  style L5 fill:#3b2416,stroke:#ff9f43,color:#fff
+  style N1 fill:#4a1d2a,stroke:#ff6b6b,color:#fff
+  style N2 fill:#183a4a,stroke:#2dd4bf,color:#fff
+  style N3 fill:#173a5a,stroke:#5ec8ff,color:#fff
+  style N4 fill:#2e1f4d,stroke:#b78cff,color:#fff
+  style N5 fill:#3a2b12,stroke:#ffcb5c,color:#fff''','旧约 39 卷与新约 27 卷在基督里合为一个救赎故事'))
+
+    def _short(s, n=42):
+        t=re.sub(r'\*\*|==|!!|\^\^|\[\[|\]\]|\{\{[^}]+\}\}','',s)
+        t=re.split(r'[。；;]',t)[0].strip() or t
+        return t if len(t)<=n else t[:n-1]+'…'
+
+    def _rows(bks):
+        rs=[]
+        for b in bks:
+            cl,col,ic=CATS[b['cat']]
+            kv_ref = b['kv'][0][1] if b['kv'] else ''
+            cf_lbs = ' · '.join(conflabel(x.strip()) for x in b['cf'].split(',') if x.strip())
+            rs.append([
+                f'<b class="k">{b["n"]}</b>',
+                f'<a class="k" href="index.html#b-{b["id"]}">{ic} {E(b["name"])}</a>',
+                f'{b["ch"]}',
+                f'<span class="tag" style="color:{col}">{cl}</span>',
+                f'{E(_short(b["one"], 44))}<br><small style="color:var(--ink2)">✝️ {E(_short(b["xc"], 42))}</small>',
+                f'{E(kv_ref)}',
+                f'<small style="color:var(--vio)">{E(cf_lbs)}</small>'
+            ])
+        return rs
+
+    c.append(h2('ot-mat','📜','旧约 39 卷速查总表（929 章）'))
+    c.append(table(['#','书卷（点击直达）','章','文体','一句话核心 / 基督指向','关键经文','认信连接'], _rows(BOOKS[:39])))
+
+    c.append(h2('nt-mat','✝️','新约 27 卷速查总表（260 章）'))
+    c.append(table(['#','书卷（点击直达）','章','文体','一句话核心 / 基督指向','关键经文','认信连接'], _rows(BOOKS[39:])))
+
+    c.append(h2('rhymes','🧠','十类文体记忆口诀与黄金锚点'))
+    c.append('<div class="grid g2">'
+      + co('mnc','<p class="mn"><span class="mnq">旧约 39 = 5 · 12 · 5 · 5 · 12</span><span class="mnx">律法 5（起·出·圣·数·重）→ 历史 12（书士得 撒撒王王代代 拉尼斯）→ 诗歌 5（苦·赞·智·虚·爱）→ 大先知 5（赛耶哀结但）→ 小先知 12（何珥摩俄拿弥，鸿哈番该亚玛）。</span></p>','📜 旧约 39 卷结构口诀')
+      + co('mnc','<p class="mn"><span class="mnq">新约 27 = 4 · 1 · 13 · 8 · 1</span><span class="mnx">福音 4（君王·仆人·人子·神子）→ 徒 1（耶路撒冷到地极）→ 保罗 13（罗林林加，弗腓西，帖帖提提多门）→ 普通 8（来雅彼彼，约约约犹）→ 启 1（羔羊得胜，新天新地）。</span></p>','✝️ 新约 27 卷结构口诀')
+      + '</div>')
+    c.append(prov('<b>🧭 本页使用建议</b>：复习前先扫一遍 <b>十类文体一屏记忆地图</b>，再按表格浏览「一句话核心 + 基督指向」，点任意书卷直达 <a href="index.html">1.1 66卷书</a> 展开 13 项逐卷细读，点任意经文即刻弹出全文。'))
+    c.append(legend_box())
+    return page('books-matrix.html','66卷速查总表',''.join(c))
+
+def canon_guide():
+    """1.3 正典与使用说明: moved homepage appendix (本书说明·分类速览·正典排列·使用方法·出处与图例)."""
+    from v5extra import tldr
+    nOT=sum(b['ch'] for b in BOOKS[:39]); nNT=sum(b['ch'] for b in BOOKS[39:])
+    c=[f'''<section class="hero reveal" id="intro-notes"><div class="chips"><span class="chip g">📜 1.3 正典与使用说明</span><span class="chip">旧约 39 · 新约 27 · {nOT+nNT} 章</span><span class="chip">每卷 13 项 · 认信连接逐字</span></div>
+<h1>66 卷正典与<em>研读使用说明</em></h1>
+<p class="lead">“这经就是为我作见证的”（约5:39）。旧约＝<mark class="hy">应许、预表与等候</mark>，新约＝<mark class="hy">应验、实体与差遣</mark>（西2:17）。本页集中收纳 66 卷书的十类速览、希伯来正典排列（TaNaK）、逐卷卡片读法、标注图例与出处说明，让 <a href="index.html">1.1 66卷书</a> 保持纯粹专注。</p>
+<div class="chips" style="margin-top:8px"><a class="btn on" href="index.html#ot">📜 旧约 39 卷</a><a class="btn" href="index.html#nt">✝️ 新约 27 卷</a><a class="btn" href="books-matrix.html">🧭 66卷速查总表</a><a class="btn" href="overview.html">🏠 全景总览</a><a class="btn" href="story.html">🧭 救赎大故事</a><a class="btn" href="liu.html">📖 刘道顺·全景原文全书</a></div></section>''']
+    t = tldr('index.html') or ''
+    if t: c.append(t)
+
+    c.append(h2('cat10','🗂️','十类文体速览'))
+    c.append(legend(list(CATS.keys()))+table(['分类','书卷','核心','口诀'],[
+        ['⚖️ 律法书','创—申（5）','根基：创造、拣选、救赎、立约、律法','起·出·圣·数·重'],
+        ['🏛️ 历史书','书—斯（12）','得地、王国、分裂、被掳、归回','书士得 撒撒王王代代 拉尼斯'],
+        ['🎼 诗歌智慧书','伯—歌（5）','在约中受苦、敬拜、生活、相爱','苦·赞·智·虚·爱'],
+        ['🔥 大先知书','赛—但（5）','审判与安慰、新约、神的国','赛耶哀结但'],
+        ['📯 小先知书','何—玛（12）','背约控诉、耶和华的日子、余民','何珥摩俄拿弥，鸿哈番该亚玛'],
+        ['✝️ 福音书','太—约（4）','基督是谁、做了什么','君王·仆人·人子·神子'],
+        ['🕊️ 使徒行传','徒（1）','升天基督藉圣灵建立教会','耶路撒冷→犹太撒玛利亚→地极'],
+        ['✉️ 保罗书信','罗—门（13）','福音的教义与生活','罗林林加，弗腓西，帖帖提提多门'],
+        ['📨 普通书信','来—犹（8）','持守信心、真道与爱','来雅彼彼，约约约犹'],
+        ['👑 启示录','启（1）','羔羊得胜，万有更新','七教会·七印·七号·七碗']
+    ]))
+
+    c.append(h2('tanak','📜','希伯来正典的排列（TaNaK）与正典认信'))
+    c.append(note('📜 希伯来正典的排列（TaNaK）','<p>犹太人的圣经（24 卷，内容与新教 39 卷相同）分为：<span class="key">律法（Torah）</span>、<span class="key">先知（Nevi’im，含约书亚—列王纪“前先知”与以赛亚—小先知“后先知”）</span>、<span class="key">圣卷（Ketuvim，诗篇—历代志）</span>。耶稣说“摩西的律法、先知的书和诗篇”（路24:44），正对应这三部分；“从亚伯的血起，直到……撒迦利亚的血为止”（太23:35）则是从创世记到历代志（希伯来正典最后一卷）。</p>','vio'))
+    c.append(bc(4))
+
+    c.append(h2('how','🧭','如何使用逐卷卡片与标注系统'))
+    c.append(HOW)
+    c.append('<!--PK:cci--><!--PK:liu--><!--PK:cuv-->')
+    c.append(prov('<b>📚 关于 1.1 66卷书的纯粹布局</b>：原首页底部的「本书说明 · 分类速览 · 正典排列 · 使用方法」与「出处与说明」已全部移入本页（1.3 正典与使用说明），方便随时查阅而不打断 66 卷正文研读。'))
+    return page('canon-guide.html','正典与使用说明',''.join(c))
+
 def stub(fn,anchor,title):
     return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>{title} → 66</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=index.html#{anchor}"><link rel="canonical" href="index.html#{anchor}"><script>location.replace('index.html'+(location.hash&&location.hash.length>1?location.hash:'#{anchor}'))</script></head><body style="font-family:sans-serif;background:#0b1020;color:#eee;padding:40px"><p id="{anchor}">{title}已并入 <a href="index.html#{anchor}" style="color:#ffcb5c">66</a>（v8）。</p></body></html>'''

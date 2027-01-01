@@ -1,4 +1,5 @@
 from lib import *
+from conf_mark import mark_html
 from v5extra import *
 from forms_icons import *
 def ipar(t): return ''.join(f'<p>{E(p.strip())}</p>' for p in t.split('\n\n') if p.strip())
@@ -48,7 +49,9 @@ style G fill:#173f2f,stroke:#3ee0a1''','海德堡要理问答三部曲——与�
     c.append('<div style="margin:8px 0"><button class="btn" data-expand="#belgic-wrap details">全部展开</button></div><div id="belgic-wrap">')
     for g,a,b in groups:
         c.append(h3(f'bc-g{a}',f'{BC_GROUP[a]} 第{a}–{b}条 · {g}'))
-        for n in range(a,b+1): c.append(bc(n).replace('<summary>📗 比利时信条 '+E(BCA[n]['title'])+'</summary>','<summary><h4 class="h nonum" id="bc-a'+str(n)+'">'+BC_ICON[n-1]+' '+E(BCA[n]['title'])+'</h4></summary>',1))
+        for n in range(a,b+1):
+            _a=BCA[n]
+            c.append(f'<details class="dx conf-d"><summary><h4 class="h nonum" id="bc-a{n}">{BC_ICON[n-1]} {E(_a["title"])}</h4></summary><div class="in"><div class="conf conf-rich"><!--PK:cci--><a class="srcic" href="{_a["url"]}" target="_blank" rel="noopener" title="原文：ccifellowship.org · 比利时信条">原文 ↗</a>{mark_html(paras(_a["text"]))}{refs(_a["refs"])}</div></div></details>')
     c.append('</div>')
     # HC
     c.append(h2('heidelberg','📘','海德堡要理问答（全文，52 主日）'))
@@ -57,7 +60,7 @@ style G fill:#173f2f,stroke:#3ee0a1''','海德堡要理问答三部曲——与�
     c.append('<div style="margin:8px 0"><button class="btn" data-expand="#hc-wrap details">全部展开</button></div><div id="hc-wrap">')
     for ld in HC['lordsdays']:
         if ld['number'] in parts: c.append(h3(f'hc-p{ld["number"]}',HC_PART[ld['number']]+' '+parts[ld['number']]))
-        qs=''.join(f'<div class="conf" id="hc-q{q["q"]}"><p><b>{sup(q["question"])}</b></p>{paras(q["answer"])}{refs(q["refs"])}</div>' for q in ld['questions'])
+        qs=''.join(f'<div class="conf conf-rich hc-item" id="hc-q{q["q"]}"><p class="hc-q">{mark_html(sup(q["question"]))}</p><div class="hc-a">{mark_html(paras(q["answer"]))}</div>{refs(q["refs"])}</div>' for q in ld['questions'])
         c.append(f'<details class="dx" id="hc-ld{ld["number"]}"><summary><h4 class="h nonum" id="hc-l{ld["number"]}" data-toc="{HC_THEME[ld["number"]][0]} {E(ld["title"])}（{qr(ld)}）{HC_THEME[ld["number"]][1]}">{HC_THEME[ld["number"]][0]} {E(ld["title"])} · {HC_THEME[ld["number"]][1]}</h4> <span class="tag">{qr(ld)}</span></summary><div class="in"><!--PK:cci-->{qs}<p class="srcr"><a class="srcic" href="{ld["url"]}" target="_blank" rel="noopener" title="原文：{ld["url"]}">原文 ↗</a></p></div></details>')
     c.append('</div>')
     # Dort
@@ -69,7 +72,7 @@ style G fill:#173f2f,stroke:#3ee0a1''','海德堡要理问答三部曲——与�
         _pi=paras(hd['intro']) if hd.get('intro') else ''
         if _pi: c.append(f'<div class="conf">{_pi}</div>')
         for a in hd['articles']:
-            c.append(f'<details class="dx"><summary><h4 class="h nonum" id="dt{i}-{dn(i)}">{dico(i,a)} {E(a["title"])}</h4></summary><div class="in"><div class="conf"><!--PK:cci--><a class="srcic" href="{a["url"]}" target="_blank" rel="noopener" title="原文：ccifellowship.org · 多特信经">原文 ↗</a>{paras(a["text"])}{refs(a["refs"])}</div></div></details>')
+            c.append(f'<details class="dx conf-d"><summary><h4 class="h nonum" id="dt{i}-{dn(i)}">{dico(i,a)} {E(a["title"])}</h4></summary><div class="in"><div class="conf conf-rich"><!--PK:cci--><a class="srcic" href="{a["url"]}" target="_blank" rel="noopener" title="原文：ccifellowship.org · 多特信经">原文 ↗</a>{mark_html(paras(a["text"]))}{refs(a["refs"])}</div></div></details>')
     c.append('</div>')
     c.append(note('🔗 延伸专题','<p>结合三项联合信条在整本圣经中的展开 → <a href="topics-church.html">⛪ 教会、救恩与末世（教会圣礼 · 基督三职 · 救恩次序 · 末世论）</a> · <a href="topics.html">🗂️ 圣经专题总览（九组 31 题）</a>。</p>','gold'))
     c.append(prov('<b>ℹ️ 多特信经页面与脚注说明</b>：网站将多特信经呈现为四个页面（第三、四项教义合并），与传统一致；网站未单独提供序言与结语页面。个别脚注号与经文出处数量不一致之处（如海德堡第88、123问有脚注号但网站未列经文），照网站原样保留，详见 <a href="sources.html#verify">资料来源·核对报告</a>。'))

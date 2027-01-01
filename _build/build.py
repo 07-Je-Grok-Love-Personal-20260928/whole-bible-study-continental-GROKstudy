@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import p_timeline,p_geo,p_creeds,p_forms,p_cov,p_story,p_books,p_misc,p_gospels,p_life,p_kc,p_compare,p_stats,p_pent,p_hist,p_poet,p_proph,p_epis,p_topics
 from books import QUOTES
 from lib import SITE as S
-out={'timeline.html':p_timeline.build(),'geography.html':p_geo.build(),'creeds.html':p_creeds.build(),'forms.html':p_forms.build(),'covenant.html':p_cov.build(),'story.html':p_story.build(),'index.html':p_books.books(),'overview.html':p_misc.index(),'ot.html':p_books.stub('ot.html','ot','旧约39卷'),'nt.html':p_books.stub('nt.html','nt','新约27卷'),'memory.html':p_misc.memory()}
+out={'timeline.html':p_timeline.build(),'geography.html':p_geo.build(),'creeds.html':p_creeds.build(),'forms.html':p_forms.build(),'covenant.html':p_cov.build(),'story.html':p_story.build(),'index.html':p_books.books(),'books-matrix.html':p_books.books_matrix(),'canon-guide.html':p_books.canon_guide(),'overview.html':p_misc.index(),'ot.html':p_books.stub('ot.html','ot','旧约39卷'),'nt.html':p_books.stub('nt.html','nt','新约27卷'),'memory.html':p_misc.memory()}
 out.update({'gospels.html':p_gospels.build(),'life-of-christ.html':p_life.build(),'kings-chronicles.html':p_kc.build(),'compare.html':p_compare.build(),'stats.html':p_stats.build()})
 out['pentateuch.html']=p_pent.build()
 out['history.html']=p_hist.build()
