@@ -36,7 +36,7 @@ for f in files:
     # Check raw markdown inside <main>
     m_main = re.search(r'<main\b[^>]*>(.*?)</main>', html, re.S)
     if m_main:
-        mbody = m_main.group(1)
+        mbody = re.sub(r'<script\b[^>]*>.*?</script>', '', m_main.group(1), flags=re.S)
         if re.search(r'==[^=]{4,60}==', mbody):
             raw_md.append((fn, '==...=='))
         if re.search(r'\*\*[^*<]{4,60}\*\*', mbody):
@@ -66,6 +66,7 @@ cov_pct = marked_p * 100.0 / max(1, subst_p)
 print(f'[1] Static audit: {len(files)} files | substantive <p>: {marked_p}/{subst_p} ({cov_pct:.1f}%) | raw_md: {raw_md} | filler_hits: {filler_hits}')
 assert cov_pct >= 85.0, f'FAIL coverage {cov_pct:.1f}% < 85%'
 assert not raw_md, f'FAIL raw markdown leaked: {raw_md}'
+assert filler_hits == 0, f'FAIL filler_hits={filler_hits}'
 
 # 2. Browser verification: 6 systems + off, distinct computed styles, persistence, WCAG contrast, short viewport
 SYSTEMS = ['highlighter', 'pen', 'logic', 'flash', 'classic', 'prism', 'off']
@@ -178,8 +179,10 @@ with sync_playwright() as p:
     for theme in ('night', 'dawn'):
         page.evaluate(f'window.__setTheme("{theme}")')
         page.evaluate('window.__setMarkPal("fresh")')
+        page.wait_for_timeout(850)
         for sys_name in ['highlighter', 'pen', 'logic', 'flash', 'classic', 'prism']:
             page.evaluate(f'window.__setMark("{sys_name}")')
+            page.wait_for_timeout(220)
             samples = page.evaluate('''() => {
               const card = document.querySelector('main section.blk, main .hc-item, main');
               let bg = getComputedStyle(document.body).backgroundColor;

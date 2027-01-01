@@ -1722,7 +1722,6 @@ section.blk{padding:18px 20px}
     .mk-warn,.uw,.uo,.cr){
   -webkit-box-decoration-break:clone;
   box-decoration-break:clone;
-  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
 }
 
 /* ==========================================================================

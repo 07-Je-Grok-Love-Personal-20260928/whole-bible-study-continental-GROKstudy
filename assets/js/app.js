@@ -349,3 +349,44 @@ sync(true);window.__nav={hide:()=>setHid(true,true),show:()=>setHid(false,true),
 /* v18: 1.2 books-matrix.html instant testament/genre filter + keyword search */
 (()=>{const bar=document.getElementById('bmBar'),wrap=document.getElementById('bmWrap');if(!bar||!wrap)return;
 const tabs=[...bar.querySelectorAll('.bm-tab[data-bm-t]')];
+const pills=[...bar.querySelectorAll('.bm-pill[data-bm-cat]')];
+const inp=document.getElementById('bmQ'),cnt=document.getElementById('bmCnt'),emp=document.getElementById('bmEmpty');
+const grps=[...wrap.querySelectorAll('.bm-grp')];
+const cards=[...wrap.querySelectorAll('.bm-card')];
+let curT='all',curCat='all';
+function apply(){
+  const q=(inp?inp.value:'').trim().toLowerCase();
+  let shown=0;
+  for(const g of grps){
+    const gt=g.dataset.t,gc=g.dataset.cat;
+    if((curT!=='all'&&gt!==curT)||(curCat!=='all'&&gc!==curCat)){g.hidden=true;continue}
+    let gShown=0;
+    for(const card of g.querySelectorAll('.bm-card')){
+      const ok=!q||(card.dataset.s||'').includes(q);
+      card.hidden=!ok;
+      if(ok){gShown++;shown++}
+    }
+    g.hidden=(gShown===0);
+  }
+  if(cnt)cnt.textContent=shown+' / '+cards.length+' 卷';
+  if(emp)emp.hidden=(shown>0);
+}
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  curT=t.dataset.bmT||'all';
+  if(curCat!=='all'&&curT!=='all'){
+    const p=pills.find(x=>x.dataset.bmCat===curCat);
+    if(p&&p.dataset.bmT&&p.dataset.bmT!==curT){curCat='all';pills.forEach(x=>x.classList.toggle('on',x.dataset.bmCat==='all'))}
+  }
+  tabs.forEach(x=>{const on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});
+  apply();
+}));
+pills.forEach(p=>p.addEventListener('click',()=>{
+  curCat=p.dataset.bmCat||'all';
+  if(curCat!=='all'&&p.dataset.bmT&&curT!=='all'&&curT!==p.dataset.bmT){
+    curT='all';tabs.forEach(x=>{const on=x.dataset.bmT==='all';x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});
+  }
+  pills.forEach(x=>x.classList.toggle('on',x===p));
+  apply();
+}));
+inp&&inp.addEventListener('input',apply);
+})();
