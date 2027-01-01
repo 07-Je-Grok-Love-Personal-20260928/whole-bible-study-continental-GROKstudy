@@ -95,7 +95,7 @@ def _topic_block(tid):
     t=TOPICS[tid]; c=[]
     c.append(h2(tid,t['ic'],t['title']))
     c.append(note('💎 一句话核心',
-        f'<p class="key" style="font-size:17px;font-family:var(--serif)">{E(t["core"])}</p>','gold'))
+        f'<p class="key" style="font-size:17px;font-family:var(--serif)">{rich(t["core"], False)}</p>','gold'))
     # essence points
     c.append(h3(f'{tid}-pts','要点（本质）'))
     c.append('<ul class="bul">'+''.join(f'<li>{rich(p,False)}</li>' for p in t['points'])+'</ul>')

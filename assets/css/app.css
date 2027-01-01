@@ -1691,104 +1691,287 @@ html.light[data-markpal="ink"]{
   --mk-wn-fg:#991b1b; --mk-wn-bd:rgba(153,27,27,.68);
 }
 
-/* ---- 6 Fresh Visual Roles (applied site-wide across creeds, confessions & all 110+ pages) ---- */
+/* ==========================================================================
+   v19: 6 Genuinely Distinct Annotation Systems (+ Off) + Editorial Typography
+   Systems: highlighter | pen | logic | flash | classic | prism | off
+   All 6 systems unify .mk-* + legacy inline marks, respond to 4 palettes,
+   and maintain WCAG >= 4.5:1 contrast across both dark & light themes.
+   ========================================================================== */
 
-/* 1. 💎 Core Thesis / Essence: elevated font-size + luminous soft tint + crisp accent underline */
-.mk-thesis, .mk-core, mark.hy{
-  font-size:1.05em;
-  font-weight:650;
-  color:var(--mk-th-fg);
-  background:linear-gradient(180deg, transparent 8%, var(--mk-th-bg) 12%, var(--mk-th-bg) 94%, transparent 100%);
-  border-bottom:2px solid var(--mk-th-bd);
-  padding:1px 5px;
-  border-radius:4px;
+/* ---- Compact, scrollable tpanel & 6-system selector grid ---- */
+.tpanel{max-height:calc(100dvh - var(--top) - 14px);overscroll-behavior:contain}
+.mkseg{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:4px 0 8px}
+.mkseg button{padding:6px 8px;font-size:11.5px;border-radius:9px}
+.mkseg button small{font-size:10px;opacity:.88}
+.mkseg button.mk-off{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:6px 10px}
+
+/* ---- Site-wide editorial typography & breathing room (zero vertical collision) ---- */
+main p{line-height:1.86;margin:0 0 .92em}
+main p:last-child{margin-bottom:0}
+main li{line-height:1.82;margin-bottom:.32em}
+main li:last-child{margin-bottom:0}
+section.blk{padding:18px 20px}
+@media(max-width:560px){section.blk{padding:14px 13px}}
+
+/* Common box-decoration-break for all inline semantic marks */
+:is(.mk-thesis,.mk-core,mark.hy,.must,.mnf,
+    .mk-christ,b.k,strong.k,.key,
+    .mk-cov,.cx,.ug,mark.hg,
+    .mk-logic,.ub,mark.hb,
+    .mk-def,.mk-mem,.ud,
+    .mk-warn,.uw,.uo,.cr){
   -webkit-box-decoration-break:clone;
   box-decoration-break:clone;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
 }
 
-/* 2. ✝️ Christ & Trinity / Key Bold Terms: vivid rose-coral ink + ultra-delicate blush tint */
-.mk-christ, b.k, strong.k{
-  color:var(--mk-ch-fg);
-  font-weight:650;
-  background:var(--mk-ch-bg);
-  padding:0 3px;
-  border-radius:4px;
-  -webkit-box-decoration-break:clone;
-  box-decoration-break:clone;
+/* ==========================================================================
+   SYSTEM 1 (Default): ✏️ 荧光手账 (highlighter) — Mildliner Pastel Brush Strokes
+   Signature: diagonal/bottom-half translucent brush sweeps, zero clunky boxes!
+   ========================================================================== */
+:root, html[data-mark="highlighter"]{
+  --hl-th:color-mix(in srgb,var(--mk-th-bd) 36%,transparent);
+  --hl-ch:color-mix(in srgb,var(--mk-ch-fg) 26%,transparent);
+  --hl-cv:color-mix(in srgb,var(--mk-cv-fg) 24%,transparent);
+  --hl-lg:color-mix(in srgb,var(--mk-lg-fg) 22%,transparent);
+}
+html.light, html.light[data-mark="highlighter"]{
+  --hl-th:color-mix(in srgb,var(--mk-th-bd) 34%,transparent);
+  --hl-ch:color-mix(in srgb,var(--mk-ch-fg) 18%,transparent);
+  --hl-cv:color-mix(in srgb,var(--mk-cv-fg) 18%,transparent);
+  --hl-lg:color-mix(in srgb,var(--mk-lg-fg) 16%,transparent);
+}
+:is(:root:not([data-mark]), html[data-mark="highlighter"]) :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf){
+  font-size:1.04em;font-weight:700;color:var(--mk-th-fg);
+  background-image:linear-gradient(104deg,transparent 0%,transparent 48%,var(--hl-th) 50%,var(--hl-th) 94%,transparent 96%);
+  background-color:transparent;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--mk-th-bd) 55%,transparent);
+  padding:0 3px;border-radius:2px;
+}
+:is(:root:not([data-mark]), html[data-mark="highlighter"]) :is(.mk-christ,b.k,strong.k,.key){
+  font-weight:700;color:var(--mk-ch-fg);
+  background-image:linear-gradient(102deg,transparent 0%,transparent 54%,var(--hl-ch) 56%,var(--hl-ch) 94%,transparent 96%);
+  background-color:transparent;border:0;padding:0 3px;border-radius:2px;
+}
+:is(:root:not([data-mark]), html[data-mark="highlighter"]) :is(.mk-cov,.cx,.ug,mark.hg){
+  font-weight:650;color:var(--mk-cv-fg);
+  background-image:linear-gradient(102deg,transparent 0%,transparent 58%,var(--hl-cv) 60%,var(--hl-cv) 94%,transparent 96%);
+  background-color:transparent;border:0;padding:0 2px;
+}
+:is(:root:not([data-mark]), html[data-mark="highlighter"]) :is(.mk-logic,.ub,mark.hb){
+  font-weight:650;color:var(--mk-lg-fg);
+  background-image:linear-gradient(100deg,transparent 0%,transparent 66%,var(--hl-lg) 68%,var(--hl-lg) 95%,transparent 97%);
+  background-color:transparent;border:0;padding:0 2px;
+}
+:is(:root:not([data-mark]), html[data-mark="highlighter"]) :is(.mk-def,.mk-mem,.ud){
+  font-size:1.03em;font-weight:700;color:var(--mk-df-fg);
+  background:none;border:0;
+  text-decoration:underline double var(--mk-df-bd);text-decoration-thickness:1.2px;text-underline-offset:4px;
+}
+:is(:root:not([data-mark]), html[data-mark="highlighter"]) :is(.mk-warn,.uw,.uo,.cr){
+  font-weight:650;color:var(--mk-wn-fg);
+  background:none;border:0;
+  text-decoration:underline wavy var(--mk-wn-bd);text-decoration-thickness:1.3px;text-underline-offset:4px;
 }
 
-/* 3. 🤝 Covenant, Church & Salvation Terms: fresh emerald-teal ink + crisp dotted underline */
-.mk-cov, .cx{
-  color:var(--mk-cv-fg);
-  font-weight:600;
-  background:none;
+/* ==========================================================================
+   SYSTEM 2: ✒️ 彩色钢笔 (pen) — ZERO Background Tints, Pure Multi-Color Ink
+   Signature: scholarly fountain-pen inks + solid/dotted/double/wavy underlines
+   ========================================================================== */
+html[data-mark="pen"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf,
+  .mk-christ,b.k,strong.k,.key,.mk-cov,.cx,.ug,mark.hg,
+  .mk-logic,.ub,mark.hb,.mk-def,.mk-mem,.ud,.mk-warn,.uw,.uo,.cr){
+  background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;
+}
+html[data-mark="pen"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf){
+  font-size:1.06em;font-weight:800;color:var(--mk-th-fg);
+  text-decoration:underline solid var(--mk-th-bd);text-decoration-thickness:2px;text-underline-offset:4px;
+}
+html[data-mark="pen"] :is(.mk-christ,b.k,strong.k,.key){
+  font-weight:750;color:var(--mk-ch-fg);text-decoration:none;
+}
+html[data-mark="pen"] :is(.mk-cov,.cx,.ug,mark.hg){
+  font-weight:700;color:var(--mk-cv-fg);
+  text-decoration:underline dotted var(--mk-cv-bd);text-decoration-thickness:1.8px;text-underline-offset:4px;
+}
+html[data-mark="pen"] :is(.mk-logic,.ub,mark.hb){
+  font-weight:700;color:var(--mk-lg-fg);
+  text-decoration:underline solid var(--mk-lg-bd);text-decoration-thickness:1.3px;text-underline-offset:4px;
+}
+html[data-mark="pen"] :is(.mk-def,.mk-mem,.ud){
+  font-size:1.03em;font-weight:750;color:var(--mk-df-fg);
+  text-decoration:underline double var(--mk-df-bd);text-decoration-thickness:1.2px;text-underline-offset:4px;
+}
+html[data-mark="pen"] :is(.mk-warn,.uw,.uo,.cr){
+  font-weight:750;color:var(--mk-wn-fg);
+  text-decoration:underline wavy var(--mk-wn-bd);text-decoration-thickness:1.4px;text-underline-offset:4px;
+}
+
+/* ==========================================================================
+   SYSTEM 3: 📐 逻辑导图 (logic) — Argument Skeleton & Dimmed Prose
+   Signature: softens unmarked prose; logic pivots become hairline-bordered pills;
+   theses get a structured left accent bar + crisp rule!
+   ========================================================================== */
+html[data-mark="logic"] main :is(p,li):has(.mk-thesis,.mk-core,.mk-christ,.mk-cov,.mk-logic,.mk-def,.mk-mem,.mk-warn,mark.hy,b.k,.cx){
+  color:color-mix(in srgb,var(--ink) 74%,var(--bg));
+}
+html[data-mark="logic"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf){
+  font-size:1.03em;font-weight:750;color:var(--ink);
+  background:color-mix(in srgb,var(--mk-th-bd) 13%,transparent);
+  border-left:3px solid var(--mk-th-bd);border-bottom:1px solid color-mix(in srgb,var(--mk-th-bd) 45%,transparent);
+  padding:1px 6px;border-radius:0 4px 4px 0;
+}
+html[data-mark="logic"] :is(.mk-logic,.ub,mark.hb){
+  font-size:.93em;font-weight:800;color:var(--mk-lg-fg);
+  background:var(--mk-lg-bg);
+  border:1.2px solid var(--mk-lg-fg);
+  border-radius:999px;padding:0 6px;margin:0 1px;
+}
+html[data-mark="logic"] :is(.mk-christ,b.k,strong.k,.key){
+  font-weight:700;color:var(--mk-ch-fg);background:none;border-bottom:1.5px solid color-mix(in srgb,var(--mk-ch-fg) 45%,transparent);
+}
+html[data-mark="logic"] :is(.mk-cov,.cx,.ug,mark.hg){
+  font-weight:650;color:var(--mk-cv-fg);background:none;border-bottom:1px dashed var(--mk-cv-bd);
+}
+html[data-mark="logic"] :is(.mk-def,.mk-mem,.ud){
+  font-weight:700;color:var(--mk-df-fg);
+  background:color-mix(in srgb,var(--mk-df-fg) 10%,transparent);
+  border-bottom:2px solid var(--mk-df-bd);padding:0 4px;border-radius:3px;
+}
+html[data-mark="logic"] :is(.mk-warn,.uw,.uo,.cr){
+  font-weight:750;color:var(--mk-wn-fg);
+  border:1px dashed var(--mk-wn-bd);border-radius:4px;padding:0 4px;
+}
+
+/* ==========================================================================
+   SYSTEM 4: 🧠 闪记层次 (flash) — High-Contrast Speed-Memorization Hierarchy
+   Signature: dramatic 1.10em bold thesis chips + softened filler prose so eyes
+   lock onto the 30% core memory hooks in 2 seconds!
+   ========================================================================== */
+html[data-mark="flash"] main :is(p,li):has(.mk-thesis,.mk-core,.mk-christ,.mk-cov,.mk-logic,.mk-def,.mk-mem,.mk-warn,mark.hy,b.k,.cx){
+  color:color-mix(in srgb,var(--ink) 70%,var(--bg));
+}
+html[data-mark="flash"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf){
+  font-size:1.10em;font-weight:800;color:var(--mk-th-fg);
+  background:var(--mk-th-bg);
+  border-bottom:2.5px solid var(--mk-th-bd);
+  border-radius:6px;padding:1px 6px;
+  box-shadow:0 0 12px color-mix(in srgb,var(--mk-th-bd) 20%,transparent);
+}
+html[data-mark="flash"] :is(.mk-christ,b.k,strong.k,.key){
+  font-size:1.05em;font-weight:800;color:var(--mk-ch-fg);
+  background:color-mix(in srgb,var(--mk-ch-fg) 14%,transparent);
+  border-radius:5px;padding:0 5px;
+}
+html[data-mark="flash"] :is(.mk-def,.mk-mem,.ud){
+  font-size:1.05em;font-weight:800;color:var(--mk-df-fg);
+  background:color-mix(in srgb,var(--mk-df-fg) 13%,transparent);
+  border-bottom:2px solid var(--mk-df-bd);border-radius:5px;padding:0 5px;
+}
+html[data-mark="flash"] :is(.mk-cov,.cx,.ug,mark.hg){
+  font-weight:750;color:var(--mk-cv-fg);
   border-bottom:1.5px dotted var(--mk-cv-bd);
-  padding-bottom:1px;
-  -webkit-box-decoration-break:clone;
-  box-decoration-break:clone;
+}
+html[data-mark="flash"] :is(.mk-logic,.ub,mark.hb){
+  font-weight:750;color:var(--mk-lg-fg);
+}
+html[data-mark="flash"] :is(.mk-warn,.uw,.uo,.cr){
+  font-size:1.03em;font-weight:800;color:var(--mk-wn-fg);
+  text-decoration:underline wavy var(--mk-wn-bd);text-underline-offset:4px;
 }
 
-/* 4. 🔗 Logical Structure Pivots: crisp sky-sapphire ink + subtle hairline underline (ZERO heavy box!) */
-.mk-logic{
-  color:var(--mk-lg-fg);
-  font-weight:600;
-  background:none;
-  border-bottom:1px solid var(--mk-lg-bd);
-  padding:0 1px;
-  border-radius:0;
-  -webkit-box-decoration-break:clone;
-  box-decoration-break:clone;
+/* ==========================================================================
+   SYSTEM 5: 📜 古典精装 (classic) — Heirloom Reformation Study-Bible Rubrication
+   Signature: classic vermilion & royal indigo print inks, serif tracking,
+   double-rule accents, ZERO modern rounded pills or neon backgrounds!
+   ========================================================================== */
+html[data-mark="classic"]{
+  --cl-rubric:#f8a394; --cl-indigo:#93c5fd; --cl-gold:#fde68a; --cl-slate:#cbd5e1; --cl-umber:#fca5a5;
+}
+html.light[data-mark="classic"]{
+  --cl-rubric:#9e2a16; --cl-indigo:#1e3a8a; --cl-gold:#78350f; --cl-slate:#334155; --cl-umber:#7f1d1d;
+}
+html[data-mark="classic"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf,
+  .mk-christ,b.k,strong.k,.key,.mk-cov,.cx,.ug,mark.hg,
+  .mk-logic,.ub,mark.hb,.mk-def,.mk-mem,.ud,.mk-warn,.uw,.uo,.cr){
+  background:none!important;background-image:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;
+}
+html[data-mark="classic"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf){
+  font-family:var(--serif);font-size:1.05em;font-weight:800;letter-spacing:.025em;
+  color:var(--cl-rubric);border-bottom:1.5px solid var(--cl-rubric);padding-bottom:1px!important;
+}
+html[data-mark="classic"] :is(.mk-christ,b.k,strong.k,.key){
+  font-family:var(--serif);font-weight:750;letter-spacing:.02em;color:var(--cl-rubric);
+}
+html[data-mark="classic"] :is(.mk-cov,.cx,.ug,mark.hg){
+  font-weight:700;letter-spacing:.015em;color:var(--cl-indigo);
+}
+html[data-mark="classic"] :is(.mk-def,.mk-mem,.ud){
+  font-family:var(--serif);font-size:1.03em;font-weight:750;letter-spacing:.02em;color:var(--cl-gold);
+  text-decoration:underline double currentColor;text-decoration-thickness:1px;text-underline-offset:4px;
+}
+html[data-mark="classic"] :is(.mk-logic,.ub,mark.hb){
+  font-weight:700;color:var(--cl-slate);border-bottom:1px dotted currentColor;
+}
+html[data-mark="classic"] :is(.mk-warn,.uw,.uo,.cr){
+  font-weight:750;color:var(--cl-umber);
+  text-decoration:underline wavy currentColor;text-decoration-thickness:1.2px;text-underline-offset:4px;
 }
 
-/* 5. 🎯 Key Definitions & Memory Anchors: elevated size + indigo/violet ink + refined double underline */
-.mk-def, .mk-mem, .ud{
-  font-size:1.03em;
-  font-weight:650;
-  color:var(--mk-df-fg);
-  background:none;
-  border-bottom:0;
-  text-decoration:underline double var(--mk-df-bd);
-  text-decoration-thickness:1px;
-  text-underline-offset:4px;
-  -webkit-box-decoration-break:clone;
-  box-decoration-break:clone;
+/* ==========================================================================
+   SYSTEM 6: 🌈 彩虹分层 (prism) — Vibrant Multi-Hue Glass-Tint Cards
+   Signature: joyful 6-hue translucent glass pills with crisp 1px borders for
+   maximum visual-spatial color-coded memory!
+   ========================================================================== */
+html[data-mark="prism"] :is(.mk-thesis,.mk-core,mark.hy,.must,.mnf){
+  font-size:1.03em;font-weight:750;color:var(--mk-th-fg);
+  background:color-mix(in srgb,var(--mk-th-bd) 22%,transparent);
+  border:1px solid color-mix(in srgb,var(--mk-th-bd) 60%,transparent);
+  border-radius:6px;padding:1px 6px;
+}
+html[data-mark="prism"] :is(.mk-christ,b.k,strong.k,.key){
+  font-weight:750;color:var(--mk-ch-fg);
+  background:color-mix(in srgb,var(--mk-ch-fg) 18%,transparent);
+  border:1px solid color-mix(in srgb,var(--mk-ch-fg) 48%,transparent);
+  border-radius:6px;padding:1px 5px;
+}
+html[data-mark="prism"] :is(.mk-cov,.cx,.ug,mark.hg){
+  font-weight:700;color:var(--mk-cv-fg);
+  background:color-mix(in srgb,var(--mk-cv-fg) 17%,transparent);
+  border:1px solid color-mix(in srgb,var(--mk-cv-fg) 45%,transparent);
+  border-radius:6px;padding:1px 5px;
+}
+html[data-mark="prism"] :is(.mk-logic,.ub,mark.hb){
+  font-weight:700;color:var(--mk-lg-fg);
+  background:color-mix(in srgb,var(--mk-lg-fg) 17%,transparent);
+  border:1px solid color-mix(in srgb,var(--mk-lg-fg) 48%,transparent);
+  border-radius:6px;padding:1px 5px;
+}
+html[data-mark="prism"] :is(.mk-def,.mk-mem,.ud){
+  font-size:1.02em;font-weight:750;color:var(--mk-df-fg);
+  background:color-mix(in srgb,var(--mk-df-fg) 18%,transparent);
+  border:1px solid color-mix(in srgb,var(--mk-df-fg) 50%,transparent);
+  border-radius:6px;padding:1px 5px;
+}
+html[data-mark="prism"] :is(.mk-warn,.uw,.uo,.cr){
+  font-weight:750;color:var(--mk-wn-fg);
+  background:color-mix(in srgb,var(--mk-wn-fg) 18%,transparent);
+  border:1px solid color-mix(in srgb,var(--mk-wn-fg) 52%,transparent);
+  border-radius:6px;padding:1px 5px;
 }
 
-/* 6. ⚠️ Heresy / Error Contrasts: coral-red ink + crisp wavy underline */
-.mk-warn, .uw{
-  color:var(--mk-wn-fg);
-  font-weight:600;
-  text-decoration:underline wavy var(--mk-wn-bd);
-  text-decoration-thickness:1.2px;
-  text-underline-offset:4px;
-  -webkit-box-decoration-break:clone;
-  box-decoration-break:clone;
+/* ==========================================================================
+   SYSTEM 7: 📄 关闭标记 (off) — 100% Pure Plain Reading
+   ========================================================================== */
+html[data-mark="off"] :is(mark.hy,mark.hg,mark.hb,.key,.cx,.ud,.ub,.ug,.uo,.uw,.cr,.must,.mnf,
+  .mk-thesis,.mk-christ,.mk-cov,.mk-logic,.mk-def,.mk-warn,.mk-core,.mk-mem,b.k,strong.k){
+  background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;
+  text-decoration:none!important;color:inherit!important;font-size:inherit!important;
+  font-weight:inherit!important;font-family:inherit!important;letter-spacing:inherit!important;
+  padding:0!important;margin:0!important;border-radius:0!important;
 }
 
-/* ---- 4 Annotation Modes coordinated seamlessly with all 4 palettes ---- */
-/* min (精简重点): keep only thesis + definition + must + key */
-html[data-mark="min"] :is(.mk-christ,.mk-cov,.mk-logic,.mk-warn,.ub,.ug,.uo,mark.hb,b.k,strong.k,.cx){
-  background:none!important;border:0!important;text-decoration:none!important;color:inherit!important;font-weight:inherit!important;font-size:inherit!important;padding:0!important
-}
-
-/* mem (记忆逻辑): elevate thesis + crisp sky pill on logic pivots + prominent double-underline definitions */
-html[data-mark="mem"] :is(.mk-thesis,.mk-core,mark.hy){
-  font-size:1.08em;font-weight:700;padding:1px 6px;border-bottom-width:2.5px
-}
-html[data-mark="mem"] .mk-logic{
-  background:var(--mk-lg-bg);border:1px solid var(--mk-lg-bd);border-radius:5px;padding:0 5px;font-weight:700
-}
-html[data-mark="mem"] :is(.mk-def,.mk-mem,.ud){
-  font-size:1.05em;font-weight:700
-}
-
-/* off (关闭标记): 100% pure clean reading with zero highlights, tints, underlines or size bumps */
-html[data-mark="off"] :is(mark.hy,mark.hg,mark.hb,.key,.cx,.ud,.ub,.ug,.uo,.uw,.cr,.must,.mnf,.mk-thesis,.mk-christ,.mk-cov,.mk-logic,.mk-def,.mk-warn,.mk-core,.mk-mem,b.k,strong.k){
-  background:none!important;border:0!important;box-shadow:none!important;text-decoration:none!important;color:inherit!important;font-size:inherit!important;font-weight:inherit!important;padding:0!important
-}
-
-/* Keep headings, buttons & pills crisp when inside strong/b.k */
-:is(h1,h2,h3,h4,summary,.chip,.btn,.bm-name) b.k{background:none;padding:0;color:inherit}
+/* Keep headings, buttons & pills crisp when containing b.k or marks */
+:is(h1,h2,h3,h4,summary,.chip,.btn,.bm-name) :is(b.k,strong.k){background:none!important;background-image:none!important;border:0!important;padding:0!important;color:inherit!important}
 
 /* ==========================================================================
    v18: 1.2 books-matrix.html — Filterable 10-Genre Grouped Card Matrix

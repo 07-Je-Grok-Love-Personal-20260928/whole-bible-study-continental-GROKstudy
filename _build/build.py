@@ -31,11 +31,17 @@ import re as _re
 def _fix(v):
     v=_re.sub(r'href="(?:ot|nt)\.html#','href="index.html#',v)
     return v.replace('href="ot.html"','href="index.html#ot"').replace('href="nt.html"','href="index.html#nt"')
+import para_mark as _pm
+_pm_tot = {'subst_p': 0, 'marked_p': 0, 'subst_li': 0, 'marked_li': 0}
 for k,v in out.items():
     if k not in ('ot.html','nt.html'): v=_fix(v)
     v=_re.sub(r'style="color:(#[0-9a-fA-F]{3,8})',r'style="--ic:\1;color:var(--ic)',v)  # v10: light themes clamp inline colours
     v=__import__('vref').wrap(v)
+    if k not in ('ot.html','nt.html'):
+        v, _st = _pm.annotate(v)
+        for _sk in _pm_tot: _pm_tot[_sk] += _st[_sk]
     open(S+k,'w').write(v); print(k,len(v))
+print(f"PARA_MARK substantive <p>: {_pm_tot['marked_p']}/{_pm_tot['subst_p']} ({_pm_tot['marked_p']*100/max(1,_pm_tot['subst_p']):.1f}%) | <li>: {_pm_tot['marked_li']}/{_pm_tot['subst_li']} ({_pm_tot['marked_li']*100/max(1,_pm_tot['subst_li']):.1f}%)")
 print('verified short quotes:',len(QUOTES))
 import vref,json as _j
 print('VREF refs wrapped:',vref.STATS['refs'],'unique refs:',len(vref.REFS))
