@@ -1,4 +1,4 @@
-"""v25: Bespoke inline SVG diagram generators for the 64 Bible Charts (theme-adaptive, WCAG AA in all 16 themes)."""
+"""v26: Bespoke inline SVG diagram generators for the 64 Bible Charts (theme-adaptive, WCAG AA in all 16 themes)."""
 import math, html
 E = html.escape
 
@@ -11,7 +11,8 @@ def _svg(w, h, body, title=''):
     )
 
 def _box(x, y, w, h, title, sub='', fill='var(--cv-blue-bg)', stroke='var(--cv-blue)', tc='var(--cv-ink)', rx=8, fs=12):
-    t = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="1.6"/>'
+    t = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="1.6"/>'
+         f'<rect x="{x+1}" y="{y+1}" width="{max(0,w-2)}" height="3.2" rx="2" fill="{stroke}" opacity="0.72"/>')
     if sub:
         t += f'<text x="{x+w/2:.1f}" y="{y+h/2-5:.1f}" text-anchor="middle" font-size="{fs}" font-weight="700" fill="{tc}">{E(title)}</text>'
         t += f'<text x="{x+w/2:.1f}" y="{y+h/2+11:.1f}" text-anchor="middle" font-size="{max(9,fs-2)}" fill="var(--cv-muted)">{E(sub)}</text>'

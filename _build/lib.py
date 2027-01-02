@@ -1,5 +1,5 @@
 import json,re,html
-V='v25'; DATE='2027-01-02'
+V='v26'; DATE='2027-01-02'
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 CCI=os.path.join(HERE,'data','cci')+'/'
