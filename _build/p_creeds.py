@@ -38,9 +38,9 @@ def creedcard(k,ic,sub):
 <p class="srcline crsub">{sub}</p></div><!--PV--><b>{c.get('title',k)}</b>：全文逐字引自 <a href="{c['url']}" target="_blank" rel="noopener">{c['url']}</a>（2026-10-20 已与在线页面重新比对，段落 100% 一致）。<details class="dx"><summary>📖 ccifellowship.org 对此信经的介绍（逐字）</summary><div class="in"><div class="conf">{''.join('<p>'+E(x)+'</p>' for x in c['intro_text'])}</div></div></details><!--/PV-->'''
 def build():
     c=[]
-    c.append('''<section class="hero reveal"><div class="chips"><span class="chip g">🕊️ 三大普世信经</span><span class="chip">干净版 · 背诵版</span><span class="chip">深度对比</span><span class="chip">与三项联合信条的关系</span></div>
+    c.append('''<section class="hero reveal"><div class="chips"><span class="chip g">🕊️ 三大普世信经</span><span class="chip">干净精排阅读</span><span class="chip">深度对比</span><span class="chip">与三项联合信条的关系</span></div>
 <h1>三大普世信经：<em>大公教会共同的“信仰语法”</em></h1><p class="lead">比利时信条第9条明言：改革宗教会“甘愿接受”这三个信经。它们不是圣经之外的新启示，而是教会对圣经核心的<span class="key">总结、防护与认信</span>——使徒信经说“信什么”，尼西亚信经说“基督是谁”，亚他那修信经说“如何正确地说三一与道成肉身”。</p></section>''')
-    c.append(prov('<b>🧭 本页阅读与背诵方法</b>：① 通读下方带<b>重点·逻辑·记忆标记</b>的精致排版信经（原文 100% 逐字取自 ccifellowship.org）；② 点击右上角 <b>🎨 主题面板 → 标记系统</b> 可自由切换「完整笔记 / 精简重点 / 记忆逻辑 / 关闭标记」；③ 配合各信经下方“关键词钩子”与 <a href="memory.html">6.3 记忆·测验</a> 巩固背诵。'))
+    c.append(prov('<b>🧭 本页阅读与背诵方法</b>：① 通读下方带<b>重点·逻辑·记忆标记</b>的精致排版信经（原文 100% 逐字取自 ccifellowship.org）；② 点击右上角 <b>🎨 主题面板 → 标记系统</b> 可自由切换 12 套标记体系与 12 套配色方案；③ 配合各信经下方“关键词钩子”与 <a href="memory.html">6.3 记忆·测验</a> 巩固背诵。'))
     c.append(legend_box())
     c.append(h2('texts','📜','三大信经 · 干净阅读版'))
     c.append(h3('apostles','🌱 使徒信经'))

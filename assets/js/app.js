@@ -3,22 +3,35 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const root=document.documentElement,body=document.body,LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, MOB=()=>innerWidth<=1000;
-/* ---------- themes & reading modes ---------- */
-const THEMES=[],LIGHT={},TC={};$$('.tsw button').forEach(b=>{const k=b.dataset.theme;THEMES.push(k);if(b.dataset.light)LIGHT[k]=1;TC[k]=b.dataset.bg});if(!THEMES.length)THEMES.push('night');
+/* ---------- v21 themes (16, default dawn), 12×12 marks, reading aids & 6 bible sources ---------- */
+const THEMES=[],LIGHT={},TC={};$$('.tsw button').forEach(b=>{const k=b.dataset.theme;THEMES.push(k);if(b.dataset.light)LIGHT[k]=1;TC[k]=b.dataset.bg});if(!THEMES.length)THEMES.push('dawn');
 const tp=$('#tpanel'),tpb=$('#tpBtn');
-function markTheme(){const t=root.dataset.theme||'night';$$('.tsw button').forEach(b=>b.classList.toggle('on',b.dataset.theme===t));const m=$('meta[name=theme-color]');m&&m.setAttribute('content',TC[t]||TC.night)}
-function setTheme(t){if(!THEMES.includes(t))t='night';const ap=()=>{root.dataset.theme=t;root.classList.toggle('light',!!LIGHT[t]);markTheme()};LS.s('wb-theme',t);
+function markTheme(){const t=root.dataset.theme||'dawn';$$('.tsw button').forEach(b=>b.classList.toggle('on',b.dataset.theme===t));const m=$('meta[name=theme-color]');m&&m.setAttribute('content',TC[t]||TC.dawn||'#f6f3ec')}
+function setTheme(t){if(!THEMES.includes(t))t='dawn';const ap=()=>{root.dataset.theme=t;root.classList.toggle('light',!!LIGHT[t]);markTheme()};LS.s('wb-theme',t);
   if(document.startViewTransition&&!RM){if(window.__vt)try{window.__vt.skipTransition()}catch(e){}const v=window.__vt=document.startViewTransition(ap);[v.ready,v.finished,v.updateCallbackDone].forEach(x=>x&&x.catch(()=>{}))}else ap()}
 markTheme();
 $$('.tsw button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.theme)));
+/* Settings hub tabs */
+function setTpTab(tab){
+  $$('.tptabs button[data-tptab]').forEach(b=>{const on=b.dataset.tptab===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))});
+  $$('.tppane[data-tppane]').forEach(p=>{const on=p.dataset.tppane===tab;p.classList.toggle('on',on);p.hidden=!on});
+}
+$$('.tptabs button[data-tptab]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setTpTab(b.dataset.tptab)}));
 tpb&&tpb.addEventListener('click',e=>{e.stopPropagation();tp.hidden=!tp.hidden;tpb.setAttribute('aria-expanded',String(!tp.hidden))});
 document.addEventListener('click',e=>{if(tp&&!tp.hidden&&!e.target.closest('#tpanel,#tpBtn')){tp.hidden=true;tpb.setAttribute('aria-expanded','false')}});
-const MARKS=['highlighter','pen','logic','flash','classic','prism','colorink','underline','sermon','pastel','off'];
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tp&&!tp.hidden){tp.hidden=true;tpb&&tpb.setAttribute('aria-expanded','false')}});
+const MARKS=['highlighter','pen','logic','flash','classic','prism','colorink','underline','sermon','pastel','ribbon','academic','off'];
+const PALS=['fresh','warm','jewel','ink','morandi','sakura','celadon','autumn','wisteria','seasalt','cinnabar','matcha'];
+const BIBLES=['rcuv','cuv','both','cunps','fhl','rcuv_esv'];
 const MARK_MAP={full:'highlighter',min:'pen',mem:'flash'};
 let lastMark='highlighter';
 function setMark(m){m=MARK_MAP[m]||m;if(!MARKS.includes(m))m='highlighter';if(m!=='off')lastMark=m;root.dataset.mark=m;root.classList.toggle('plain',m==='off');LS.s('wb-mark',m);LS.s('wb-plain',m==='off'?'1':'0');syncModes()}
-function setMarkPal(p){if(!/^(fresh|warm|jewel|ink)$/.test(p||''))p='fresh';root.dataset.markpal=p;LS.s('wb-markpal',p);$$('.mpseg button[data-mp]').forEach(x=>{const on=x.dataset.mp===p;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))})}
-function setBible(b){if(!/^(rcuv|cuv|both)$/.test(b||''))b='rcuv';root.dataset.bible=b;LS.s('wb-bible',b);$$('.bbseg button[data-bible]').forEach(x=>{const on=x.dataset.bible===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});if(window.__verse&&window.__verse.setSource)window.__verse.setSource(b)}
+function setMarkPal(p){if(!PALS.includes(p))p='fresh';root.dataset.markpal=p;LS.s('wb-markpal',p);$$('.mpseg button[data-mp]').forEach(x=>{const on=x.dataset.mp===p;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))})}
+function setBible(b){if(!BIBLES.includes(b))b='rcuv';root.dataset.bible=b;LS.s('wb-bible',b);$$('.bbseg button[data-bible]').forEach(x=>{const on=x.dataset.bible===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});if(window.__verse&&window.__verse.setSource)window.__verse.setSource(b)}
+function setFs(v){if(!/^(92|100|110|120)$/.test(v||''))v='100';root.dataset.fs=v;LS.s('wb-fs',v);$$('.rdseg button[data-fs]').forEach(x=>{const on=x.dataset.fs===v;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))})}
+function setLh(v){if(!/^(compact|comfort|loose)$/.test(v||''))v='comfort';root.dataset.lh=v;LS.s('wb-lh',v);$$('.rdseg button[data-lh]').forEach(x=>{const on=x.dataset.lh===v;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))})}
+function setWidth(v){if(!/^(full|book)$/.test(v||''))v='full';root.dataset.width=v;LS.s('wb-width',v);$$('.rdseg button[data-width]').forEach(x=>{const on=x.dataset.width===v;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))})}
+function setProg(on){root.classList.toggle('noprog',!on);LS.s('wb-prog',on?'1':'0');$('#progChk')&&($('#progChk').checked=on)}
 function mode(cls,key,on){root.classList.toggle(cls,on);LS.s(key,on?'1':'0');syncModes()}
 function syncModes(){const mk=root.dataset.mark||(root.classList.contains('plain')?'off':'highlighter');const pl=(mk==='off'),fo=root.classList.contains('focus');
   $$('.mkseg button[data-mark]').forEach(x=>{const on=x.dataset.mark===mk;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
@@ -26,16 +39,28 @@ function syncModes(){const mk=root.dataset.mark||(root.classList.contains('plain
   $$('.mpseg button[data-mp]').forEach(x=>{const on=x.dataset.mp===mp;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
   const bb=root.dataset.bible||LS.g('wb-bible')||'rcuv';
   $$('.bbseg button[data-bible]').forEach(x=>{const on=x.dataset.bible===bb;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
-  $('#plainChk')&&($('#plainChk').checked=!pl);$('#focusChk')&&($('#focusChk').checked=fo);$('#plainBtn')&&$('#plainBtn').classList.toggle('on',!pl);$('#focusBtn')&&$('#focusBtn').classList.toggle('on',fo)}
+  const fs=root.dataset.fs||LS.g('wb-fs')||'100';
+  $$('.rdseg button[data-fs]').forEach(x=>{const on=x.dataset.fs===fs;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
+  const lh=root.dataset.lh||LS.g('wb-lh')||'comfort';
+  $$('.rdseg button[data-lh]').forEach(x=>{const on=x.dataset.lh===lh;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
+  const wd=root.dataset.width||LS.g('wb-width')||'full';
+  $$('.rdseg button[data-width]').forEach(x=>{const on=x.dataset.width===wd;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
+  $('#plainChk')&&($('#plainChk').checked=!pl);$('#focusChk')&&($('#focusChk').checked=fo);
+  $('#progChk')&&($('#progChk').checked=!root.classList.contains('noprog'));
+  $('#plainBtn')&&$('#plainBtn').classList.toggle('on',!pl);$('#focusBtn')&&$('#focusBtn').classList.toggle('on',fo)}
 syncModes();
 $$('.mkseg button[data-mark]').forEach(b=>b.addEventListener('click',()=>setMark(b.dataset.mark)));
 $$('.mpseg button[data-mp]').forEach(b=>b.addEventListener('click',()=>setMarkPal(b.dataset.mp)));
 $$('.bbseg button[data-bible]').forEach(b=>b.addEventListener('click',()=>setBible(b.dataset.bible)));
-$('#plainBtn')&&$('#plainBtn').addEventListener('click',()=>setMark(root.dataset.mark==='off'?lastMark:'off'));
-$('#focusBtn')&&$('#focusBtn').addEventListener('click',()=>mode('focus','wb-focus',!root.classList.contains('focus')));
+$$('.rdseg button[data-fs]').forEach(b=>b.addEventListener('click',()=>setFs(b.dataset.fs)));
+$$('.rdseg button[data-lh]').forEach(b=>b.addEventListener('click',()=>setLh(b.dataset.lh)));
+$$('.rdseg button[data-width]').forEach(b=>b.addEventListener('click',()=>setWidth(b.dataset.width)));
+$('#dxExpandAll')&&$('#dxExpandAll').addEventListener('click',()=>{$$('main details').forEach(d=>{d.open=true})});
+$('#dxCollapseAll')&&$('#dxCollapseAll').addEventListener('click',()=>{$$('main details').forEach(d=>{d.open=false})});
 $('#plainChk')&&$('#plainChk').addEventListener('change',e=>setMark(e.target.checked?lastMark:'off'));
 $('#focusChk')&&$('#focusChk').addEventListener('change',e=>mode('focus','wb-focus',e.target.checked));
-window.__setTheme=setTheme;window.__setMark=setMark;window.__setMarkPal=setMarkPal;window.__setBible=setBible;
+$('#progChk')&&$('#progChk').addEventListener('change',e=>setProg(e.target.checked));
+window.__setTheme=setTheme;window.__setMark=setMark;window.__setMarkPal=setMarkPal;window.__setBible=setBible;window.__setTpTab=setTpTab;
 /* ---------- v10 背诵模式 (recall):必背层 + 关键词 are masked; tap to reveal / re-mask; progress chip ---------- */
 const RSEL=':is(.must,mark.hy,b.k,.mnf,span.key)';
 const rq=()=>$$('main '+RSEL).filter(e=>!e.closest('.legend-em,h1,h2,h3,h4,summary,.hero,.top,nav'));

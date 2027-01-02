@@ -1,15 +1,24 @@
-/* v17 verse popovers — single verse, verse range, whole chapter (创3), multi-chapter (创1-2 / 创1–11),
-   multi-source switcher (RCUV 2010 / CUV / Dual) synced with top-right 🎨 panel + automatic fallback chain. */
+/* v21 verse popovers — single verse, verse range, whole chapter (创3), multi-chapter (创1-2 / 创1–11),
+   single-chapter books (犹24-25 / 俄4 / 门18 / 约贰9), and 6 switchable Bible sources synced with top-right 🎨 panel + automatic fallback chain. */
 (function(){'use strict';
 const BN={GEN:'创世记',EXO:'出埃及记',LEV:'利未记',NUM:'民数记',DEU:'申命记',JOS:'约书亚记',JDG:'士师记',RUT:'路得记','1SA':'撒母耳记上','2SA':'撒母耳记下','1KI':'列王纪上','2KI':'列王纪下','1CH':'历代志上','2CH':'历代志下',EZR:'以斯拉记',NEH:'尼希米记',EST:'以斯帖记',JOB:'约伯记',PSA:'诗篇',PRO:'箴言',ECC:'传道书',SNG:'雅歌',ISA:'以赛亚书',JER:'耶利米书',LAM:'耶利米哀歌',EZK:'以西结书',DAN:'但以理书',HOS:'何西阿书',JOL:'约珥书',AMO:'阿摩司书',OBA:'俄巴底亚书',JON:'约拿书',MIC:'弥迦书',NAM:'那鸿书',HAB:'哈巴谷书',ZEP:'西番雅书',HAG:'哈该书',ZEC:'撒迦利亚书',MAL:'玛拉基书',MAT:'马太福音',MRK:'马可福音',LUK:'路加福音',JHN:'约翰福音',ACT:'使徒行传',ROM:'罗马书','1CO':'哥林多前书','2CO':'哥林多后书',GAL:'加拉太书',EPH:'以弗所书',PHP:'腓立比书',COL:'歌罗西书','1TH':'帖撒罗尼迦前书','2TH':'帖撒罗尼迦后书','1TI':'提摩太前书','2TI':'提摩太后书',TIT:'提多书',PHM:'腓利门书',HEB:'希伯来书',JAS:'雅各书','1PE':'彼得前书','2PE':'彼得后书','1JN':'约翰一书','2JN':'约翰二书','3JN':'约翰三书',JUD:'犹大书',REV:'启示录'};
-const SH={GEN:'创',EXO:'出',LEV:'利',NUM:'民',DEU:'申',JOS:'书',JDG:'士',RUT:'得','1SA':'撒上','2SA':'撒下','1KI':'王上','2KI':'王下','1CH':'代上','2CH':'代下',EZR:'拉',NEH:'尼',EST:'斯',JOB:'伯',PSA:'诗',PRO:'箴',ECC:'传',SNG:'歌',ISA:'赛',JER:'耶',LAM:'哀',EZK:'结',DAN:'但',HOS:'何',JOL:'珥',AMO:'摩',OBA:'俄',JON:'拿',MIC:'弥',NAM:'鸿',HAB:'哈',ZEP:'番',HAG:'该',ZEC:'亚',MAL:'玛',MAT:'太',MRK:'可',LUK:'路',JHN:'约',ACT:'徒',ROM:'罗','1CO':'林前','2CO':'林后',GAL:'加',EPH:'弗',PHP:'腓',COL:'西','1TH':'帖前','2TH':'帖后','1TI':'提前','2TI':'提后',TIT:'多',PHM:'门',HEB:'来',JAS:'雅','1PE':'彼前','2PE':'彼后','1JN':'约壹','2JN':'约贰','3JN':'约叁',JUD:'犹',REV:'启'};
+const SH={GEN:'创',EXO:'出',LEV:'利',NUM:'民',DEU:'申',JOS:'书',JDG:'士',RUT:'得','1SA':'撒上','2SA':'撒下','1KI':'王上','2KI':'王下','1CH':'代上','2CH':'代下',EZR:'拉',NEH:'尼',EST:'斯',JOB:'伯',PSA:'诗',PRO:'箴',ECC:'传',SNG:'歌',ISA:'赛',JER:'耶',LAM:'哀',EZK:'结',DAN:'但',HOS:'何',JOL:'珥',AMO:'摩',OBA:'俄',JON:'拿',MIC:'弥',NAM:'鸿',HAB:'哈',ZEP:'番',HAG:'该',ZEC:'亚',MAL:'玛',MAT:'太',MRK:'可',LUK:'路',JHN:'约',ACT:'徒',ROM:'罗','1CO':'林前','2CO':'林后',GAL:'加',EPH:'弗',PHP:'腓',COL:'西','1TH':'帖前','2TH':'帖后','1TI':'提前','2TI':'提后',TIT:'多',PHM:'门',HEB:'来',JAS:'雅','1PE':'彼前','2PE':'彼后','1JN':'约一','2JN':'约二','3JN':'约三',JUD:'犹',REV:'启'};
+const BNUM={};Object.keys(BN).forEach((k,i)=>{BNUM[k]=i+1});
 const V=(document.querySelector('script[src*="verse.js"]')||{}).src||'';
-const ver=(V.match(/[?&]v=([^&]+)/)||[])[1]||'v17';
+const ver=(V.match(/[?&]v=([^&]+)/)||[])[1]||'v21';
 const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const SRCS=['rcuv','cuv','both'];
-const SRC_LAB={rcuv:'和合本修订版 2010',cuv:'和合本 CUV',both:'双译本对照'};
+const SS={g:k=>{try{const v=sessionStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}},s:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SRCS=['rcuv','cuv','both','cunps','fhl','rcuv_esv'];
+const SRC_LAB={
+  rcuv:'和合本修订版 2010',
+  cuv:'经典和合本 CUV',
+  both:'修订版 + 和合本',
+  cunps:'新标点和合本 1988',
+  fhl:'信望爱 RCUV 线上',
+  rcuv_esv:'中文修订版 + ESV'
+};
 let src=LS.g('wb-bible');if(!SRCS.includes(src))src='rcuv';
-const cache={rcuv:{},cuv:{},fhl:{}};
+const cache={rcuv:{},cuv:{},fhl:{},cunps:{},esv:{}};
 let pop=null,cur=null,curRef=null,activeCh=0,raf=0;
 
 function loadLocal(s,b){
@@ -19,45 +28,106 @@ function loadLocal(s,b){
 function loadFhl(b,c){
   const k=b+'.'+c;
   if(!cache.fhl[k]){
+    const hit=SS.g('wb-fhl-'+k);
+    if(hit){cache.fhl[k]=Promise.resolve(hit);return cache.fhl[k]}
     const cn=encodeURIComponent(SH[b]||b);
-    cache.fhl[k]=fetch('https://bible.fhl.net/json/qb.php?chineses='+cn+'&chap='+c+'&version=rcuv&gb=1')
+    const ac=typeof AbortController!=='undefined'?new AbortController():null;
+    const tm=ac?setTimeout(()=>ac.abort(),5500):0;
+    cache.fhl[k]=fetch('https://bible.fhl.net/json/qb.php?chineses='+cn+'&chap='+c+'&version=rcuv&gb=1',ac?{signal:ac.signal}:undefined)
       .then(r=>{if(!r.ok)throw 0;return r.json()})
-      .then(j=>{if(!j||!j.record||!j.record.length)return null;const ch={};for(const x of j.record){ch[x.sec]=String(x.bible_text||'').replace(/<[^>]+>/g,'').trim()}return{v:{[c]:ch},h:{},m:{[c]:j.record.length}}})
-      .catch(()=>null);
+      .then(j=>{
+        if(!j||!j.record||!j.record.length)return null;
+        const ch={};
+        for(const x of j.record){ch[x.sec]=String(x.bible_text||'').replace(/<[^>]+>/g,'').trim()}
+        const d={v:{[c]:ch},h:{},m:{[c]:j.record.length}};
+        SS.s('wb-fhl-'+k,d);return d;
+      })
+      .catch(()=>null)
+      .finally(()=>{if(tm)clearTimeout(tm)});
   }
   return cache.fhl[k];
 }
+function loadBolls(trans,storeKey,b,c){
+  const bn=BNUM[b];if(!bn)return Promise.resolve(null);
+  const k=b+'.'+c;
+  if(!cache[storeKey][k]){
+    const hit=SS.g('wb-'+storeKey+'-'+k);
+    if(hit){cache[storeKey][k]=Promise.resolve(hit);return cache[storeKey][k]}
+    const ac=typeof AbortController!=='undefined'?new AbortController():null;
+    const tm=ac?setTimeout(()=>ac.abort(),5500):0;
+    cache[storeKey][k]=fetch('https://bolls.life/get-text/'+trans+'/'+bn+'/'+c+'/',ac?{signal:ac.signal}:undefined)
+      .then(r=>{if(!r.ok)throw 0;return r.json()})
+      .then(arr=>{
+        if(!Array.isArray(arr)||!arr.length)return null;
+        const ch={};let mx=0;
+        for(const x of arr){
+          const vn=+x.verse;if(!vn)continue;
+          if(vn>mx)mx=vn;
+          ch[vn]=String(x.text||'').replace(/<S>[^<]*<\/S>/gi,'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+        }
+        if(!mx)return null;
+        const d={v:{[c]:ch},h:{},m:{[c]:mx}};
+        SS.s('wb-'+storeKey+'-'+k,d);return d;
+      })
+      .catch(()=>null)
+      .finally(()=>{if(tm)clearTimeout(tm)});
+  }
+  return cache[storeKey][k];
+}
+function mergeChapters(parts){
+  const out={v:{},h:{},m:{}};let any=false;
+  for(const p of parts){
+    if(!p||!p.v)continue;
+    for(const ck of Object.keys(p.v)){out.v[ck]=p.v[ck];any=true}
+    if(p.m)for(const ck of Object.keys(p.m))out.m[ck]=p.m[ck];
+    if(p.h)for(const ck of Object.keys(p.h))out.h[ck]=p.h[ck];
+  }
+  return any?out:null;
+}
+
 function parse(s){const m=s.match(/^(\w+)\.(\d+)\.(\d+)(?:-(\d+)\.(\d+))?$/);if(!m)return null;const c1=+m[2],v1=+m[3];return{b:m[1],c1,v1,c2:m[4]?+m[4]:c1,v2:m[5]?+m[5]:v1}}
 function title(r){const n=BN[r.b]||r.b;if(!r.v1)return n+' '+r.c1+(r.c2!==r.c1?'–'+r.c2:'')+(r.b==='PSA'?' 篇':' 章');return n+' '+r.c1+':'+r.v1+(r.c2!==r.c1?'–'+r.c2+':'+r.v2:(r.v2!==r.v1?'–'+r.v2:''))}
-function url(r,c){const ch=c||r.c1;return src==='cuv'?'https://www.bible.com/bible/48/'+r.b+'.'+ch+'.CUNPSS':'https://www.bible.com/bible/140/'+r.b+'.'+ch+'.RCUVSS'}
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function url(r,ch){const c=ch||r.c1;return'https://bible.fhl.net/new/read.php?VERSION1=rcuv&strongflag=0&TABFLAG=1&chineses='+encodeURIComponent(SH[r.b]||r.b)+'&chap='+c+'&gb=1'}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
 function getVerse(d,c,v){
   if(!d||!d.v||!d.v[c])return null;
-  const ch=d.v[c];const t=ch[v];if(t==null)return null;
-  if(t[0]==='@'){const k=+t.slice(1);return{k,tx:ch[k]||'',merged:true}}
-  return{k:v,tx:t,merged:false};
+  const ch=d.v[c];
+  if(ch[v]!=null)return{tx:ch[v],k:v,merged:false};
+  for(const k of Object.keys(ch)){
+    const m=k.match(/^(\d+)-(\d+)$/);
+    if(m&&v>=+m[1]&&v<=+m[2])return{tx:ch[k],k:+m[1],merged:true};
+  }
+  return null;
 }
 
-function renderChapter(r,chNum,dR,dC){
+function renderChapter(r,chNum,dR,dC,dE,fbNote){
   const u=r.b==='PSA'?'篇':'章';
   const chR=(dR&&dR.v&&dR.v[chNum])||null;
   const chC=(dC&&dC.v&&dC.v[chNum])||null;
-  const maxV=Math.max((dR&&dR.m&&dR.m[chNum])||0,(dC&&dC.m&&dC.m[chNum])||0,chR?Object.keys(chR).length:0,chC?Object.keys(chC).length:0);
+  const chE=(dE&&dE.v&&dE.v[chNum])||null;
+  const maxV=Math.max((dR&&dR.m&&dR.m[chNum])||0,(dC&&dC.m&&dC.m[chNum])||0,(dE&&dE.m&&dE.m[chNum])||0,chR?Object.keys(chR).length:0,chC?Object.keys(chC).length:0,chE?Object.keys(chE).length:0);
   if(!maxV)return'<p class="vpx">⚠️ 第 '+chNum+' '+u+'经文暂未载入，请点下方链接在线阅读。</p>';
   const hMap={};
   if(dR&&dR.h&&dR.h[chNum])for(const x of dR.h[chNum])(hMap[x[0]]=hMap[x[0]]||[]).push(x[1]);
-  let o='',n=0;
+  let o=fbNote?'<p class="vpx vp-fbnote">'+esc(fbNote)+'</p>':'',n=0;
   for(let v=1;v<=maxV;v++){
     if(hMap[v])for(const h of hMap[v])o+='<div class="vp-sec">'+esc(h)+'</div>';
-    const rv=getVerse(dR,chNum,v), cv=getVerse(dC,chNum,v);
+    const rv=getVerse(dR,chNum,v), cv=getVerse(dC,chNum,v), ev=getVerse(dE,chNum,v);
     if(src==='both'){
       if(!rv&&!cv)continue;
       n++;
       const rTxt=rv?esc(rv.tx).replace(/\n/g,'<br>'):'<em>（RCUV 无此节）</em>';
       const cTxt=cv?esc(cv.tx).replace(/\n/g,'<br>'):'<em>（CUV 无此节）</em>';
       o+='<div class="vp-dual"><div class="vpv"><sup>'+v+'</sup><span class="vp-tag">RCUV</span>'+rTxt+'</div><div class="vpv vp-cuv"><span class="vp-tag">CUV</span>'+cTxt+'</div></div>';
-    }else if(src==='cuv'){
+    }else if(src==='rcuv_esv'){
+      if(!rv&&!ev&&!cv)continue;
+      n++;
+      const zh=rv||cv;
+      const rTxt=zh?esc(zh.tx).replace(/\n/g,'<br>'):'<em>（中文版无此节）</em>';
+      const eTxt=ev?esc(ev.tx).replace(/\n/g,'<br>'):'<em>（ESV 暂未载入）</em>';
+      o+='<div class="vp-dual"><div class="vpv"><sup>'+v+'</sup><span class="vp-tag">RCUV</span>'+rTxt+'</div><div class="vpv vp-cuv vp-esv"><span class="vp-tag">ESV</span>'+eTxt+'</div></div>';
+    }else if(src==='cuv'||src==='cunps'){
       const x=cv||rv;if(!x)continue;
       if(x.merged&&v>1&&x.k<v)continue;
       n++;
@@ -76,8 +146,8 @@ function renderChapter(r,chNum,dR,dC){
   return n?o:'<p class="vpx">⚠️ 第 '+chNum+' '+u+'经文暂未载入。</p>';
 }
 
-function renderBody(r,dR,dC){
-  if(!dR&&!dC)return'<p class="vpx">⚠️ 经文数据暂时无法载入，请切换圣经来源或点下方链接在线阅读。</p>';
+function renderBody(r,dR,dC,dE,fbNote){
+  if(!dR&&!dC&&!dE)return'<p class="vpx">⚠️ 经文数据暂时无法载入，请切换圣经来源或点下方链接在线阅读。</p>';
   if(!r.v1){
     const u=r.b==='PSA'?'篇':'章';
     let head='';
@@ -89,16 +159,15 @@ function renderBody(r,dR,dC){
       }
       head+='</div>';
     }
-    return head+'<div class="vp-chbody">'+renderChapter(r,activeCh,dR,dC)+'</div>';
+    return head+'<div class="vp-chbody">'+renderChapter(r,activeCh,dR,dC,dE,fbNote)+'</div>';
   }
-  let o='',n=0,tot=0;
+  let o=fbNote?'<p class="vpx vp-fbnote">'+esc(fbNote)+'</p>':'',n=0;
   for(let c=r.c1;c<=r.c2;c++){
     const a=c===r.c1?r.v1:1;
-    const mR=(dR&&dR.m&&dR.m[c])||0, mC=(dC&&dC.m&&dC.m[c])||0;
-    const b=c===r.c2?r.v2:(Math.max(mR,mC)||176);
+    const mR=(dR&&dR.m&&dR.m[c])||0, mC=(dC&&dC.m&&dC.m[c])||0, mE=(dE&&dE.m&&dE.m[c])||0;
+    const b=c===r.c2?r.v2:(Math.max(mR,mC,mE)||176);
     for(let v=a;v<=b;v++){
-      tot++;
-      const rv=getVerse(dR,c,v), cv=getVerse(dC,c,v);
+      const rv=getVerse(dR,c,v), cv=getVerse(dC,c,v), ev=getVerse(dE,c,v);
       const pref=r.c2!==r.c1?c+':':'';
       if(src==='both'){
         if(!rv&&!cv)continue;
@@ -106,7 +175,14 @@ function renderBody(r,dR,dC){
         const rTxt=rv?esc(rv.tx).replace(/\n/g,'<br>'):'<em>（RCUV 无此节编号，属版本分节差异）</em>';
         const cTxt=cv?esc(cv.tx).replace(/\n/g,'<br>'):'<em>（CUV 无此节）</em>';
         o+='<div class="vp-dual"><div class="vpv"><sup>'+pref+v+'</sup><span class="vp-tag">RCUV</span>'+rTxt+'</div><div class="vpv vp-cuv"><span class="vp-tag">CUV</span>'+cTxt+'</div></div>';
-      }else if(src==='cuv'){
+      }else if(src==='rcuv_esv'){
+        if(!rv&&!ev&&!cv)continue;
+        n++;
+        const zh=rv||cv;
+        const rTxt=zh?esc(zh.tx).replace(/\n/g,'<br>'):'<em>（中文版无此节）</em>';
+        const eTxt=ev?esc(ev.tx).replace(/\n/g,'<br>'):'<em>（ESV 暂未载入）</em>';
+        o+='<div class="vp-dual"><div class="vpv"><sup>'+pref+v+'</sup><span class="vp-tag">RCUV</span>'+rTxt+'</div><div class="vpv vp-cuv vp-esv"><span class="vp-tag">ESV</span>'+eTxt+'</div></div>';
+      }else if(src==='cuv'||src==='cunps'){
         const x=cv||rv;if(!x)continue;
         if(x.merged&&v>a&&x.k>=a)continue;
         n++;
@@ -146,7 +222,7 @@ function setSource(s){
 function ensure(){
   if(pop)return pop;
   pop=document.createElement('div');pop.id='vpop';pop.className='vpop';pop.setAttribute('role','dialog');pop.hidden=true;
-  pop.innerHTML='<div class="vpa" aria-hidden="true"></div><header><b class="vpt"></b><button type="button" class="vpb" title="点击切换圣经译本来源（RCUV / CUV / 双译本）"></button><button type="button" class="vpc" aria-label="关闭经文">✕</button></header><div class="vpbd" tabindex="-1"></div><footer><span class="vp-hint">🎨 可在主题面板切换译本</span><a class="vpl" target="_blank" rel="noopener">📖 读全章 ↗</a></footer>';
+  pop.innerHTML='<div class="vpa" aria-hidden="true"></div><header><b class="vpt"></b><button type="button" class="vpb" title="点击循环切换 6 个圣经来源"></button><button type="button" class="vpc" aria-label="关闭经文">✕</button></header><div class="vpbd" tabindex="-1"></div><footer><span class="vp-hint">⚙️ 可在右上角设置面板切换 6 个圣经源</span><a class="vpl" target="_blank" rel="noopener">📖 读全章 ↗</a></footer>';
   document.body.appendChild(pop);
   pop.querySelector('.vpc').addEventListener('click',()=>close(true));
   pop.querySelector('.vpb').addEventListener('click',e=>{e.stopPropagation();setSource(SRCS[(SRCS.indexOf(src)+1)%SRCS.length])});
@@ -187,26 +263,53 @@ function place(){
   pop.querySelector('.vpa').style.left=Math.min(w-18,Math.max(10,r.left+r.width/2-x-7))+'px';
 }
 
+function neededChapters(r){
+  if(!r.v1)return[activeCh||r.c1];
+  const cs=[];for(let c=r.c1;c<=Math.min(r.c2,r.c1+5);c++)cs.push(c);
+  return cs;
+}
+
 async function refresh(keepScroll){
   const el=cur, r=curRef;
   if(!el||!r||!pop)return;
   const bd=pop.querySelector('.vpbd');
   pop.querySelector('.vpl').href=url(r,activeCh||r.c1);
-  let dR=null, dC=null;
+  let dR=null, dC=null, dE=null, fbNote='';
+  const chs=neededChapters(r);
   if(src==='both'){
     [dR,dC]=await Promise.all([loadLocal('rcuv',r.b),loadLocal('cuv',r.b)]);
   }else if(src==='cuv'){
     dC=await loadLocal('cuv',r.b);
     if(!dC||!dC.v||!dC.v[activeCh||r.c1])dR=await loadLocal('rcuv',r.b);
+  }else if(src==='cunps'){
+    const parts=await Promise.all(chs.map(c=>loadBolls('CUNPS','cunps',r.b,c)));
+    dC=mergeChapters(parts);
+    if(!dC){
+      dC=await loadLocal('cuv',r.b);
+      fbNote='ℹ️ Bolls 线上源暂不可达，已自动无缝切换至本地内置和合本 CUV。';
+    }
+  }else if(src==='fhl'){
+    const parts=await Promise.all(chs.map(c=>loadFhl(r.b,c)));
+    dR=mergeChapters(parts);
+    if(!dR){
+      dR=await loadLocal('rcuv',r.b);
+      fbNote='ℹ️ 信望爱线上源暂不可达，已自动无缝切换至本地内置 RCUV 2010。';
+    }
+  }else if(src==='rcuv_esv'){
+    const [locR,...esvParts]=await Promise.all([loadLocal('rcuv',r.b),...chs.map(c=>loadBolls('ESV','esv',r.b,c))]);
+    dR=locR; dE=mergeChapters(esvParts);
+    if(!dE){
+      dC=await loadLocal('cuv',r.b);
+      fbNote='ℹ️ ESV 线上源暂不可达，已自动显示本地内置 RCUV 2010。';
+    }
   }else{
     dR=await loadLocal('rcuv',r.b);
-    // Preload CUV if RCUV missing book/chapter or any cited verse (e.g. textual variants)
     const needFb=!dR||!dR.v||!dR.v[activeCh||r.c1]||(r.v1>0&&!getVerse(dR,r.c1,r.v1));
     if(needFb)dC=await loadLocal('cuv',r.b);
   }
-  if(!dR&&!dC)dR=await loadFhl(r.b,activeCh||r.c1);
+  if(!dR&&!dC&&!dE)dR=await loadFhl(r.b,activeCh||r.c1);
   if(cur!==el)return;
-  bd.innerHTML=renderBody(r,dR,dC);
+  bd.innerHTML=renderBody(r,dR,dC,dE,fbNote);
   if(!keepScroll)bd.scrollTop=0;
   place();
 }
@@ -244,5 +347,5 @@ function arm(){armQ=false;const l=document.querySelectorAll('.bvr:not([tabindex]
 function qarm(){if(!armQ){armQ=true;ric(arm,{timeout:600})}}
 qarm();try{new MutationObserver(ms=>{for(const m of ms){if(m.addedNodes.length){qarm();break}}}).observe(document.getElementById('main')||document.body,{childList:true,subtree:true})}catch(e){}
 syncSrcUI();
-window.__verse={open:el=>open(el),close:()=>close(),setSource,getSource:()=>src,get cur(){return cur}};
+window.__verse={open:el=>open(el),close:()=>close(),setSource,getSource:()=>src,sources:SRCS,get cur(){return cur}};
 })();

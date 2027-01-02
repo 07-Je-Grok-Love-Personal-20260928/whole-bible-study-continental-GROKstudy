@@ -123,7 +123,7 @@ main{flex:1;min-width:0;padding:16px clamp(10px,1.8vw,28px) 70px}
 .hero.img{background-size:cover;background-position:center}
 .hero h1{font-family:var(--serif);font-size:clamp(26px,4.4vw,52px);line-height:1.2;margin:4px 0 8px}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--rose),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:clamp(14.5px,1.45vw,18px);color:var(--ink2);max-width:1100px;margin:0 0 10px}
+.hero p.lead{font-size:clamp(14.5px,1.45vw,18px);color:var(--ink2);margin:0 0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .card-chips{flex-wrap:nowrap;overflow:hidden;max-width:100%;scrollbar-width:none}
 .card-chips::-webkit-scrollbar{display:none}
@@ -1649,7 +1649,7 @@ html[data-markpal="warm"]{
 html.light[data-markpal="warm"]{
   --mk-th-fg:#7c2d12; --mk-th-bg:rgba(245,158,11,.20); --mk-th-bd:rgba(180,83,9,.68);
   --mk-ch-fg:#b91c1c; --mk-ch-bg:rgba(220,38,38,.08);
-  --mk-cv-fg:#15803d; --mk-cv-bd:rgba(21,128,61,.62);
+  --mk-cv-fg:#126e34; --mk-cv-bd:rgba(21,128,61,.62);
   --mk-lg-fg:#1d4ed8; --mk-lg-bd:rgba(29,78,216,.44); --mk-lg-bg:rgba(37,99,235,.12);
   --mk-df-fg:#86198f; --mk-df-bd:rgba(134,25,143,.65);
   --mk-wn-fg:#9f1239; --mk-wn-bd:rgba(190,18,60,.75);
@@ -2297,4 +2297,418 @@ html.light .bm-tag{color:var(--ink);background:color-mix(in srgb,var(--gc,var(--
   .bm-bar{padding:12px}
   .bm-sbox{min-width:100%;max-width:100%}
   .bm-tag{margin-left:0}
+}
+
+
+/* ==========================================================================
+   v21 (2027-01-01): 16 Themes (Default Light), 12 Annotation Systems,
+   12 Annotation Palettes, 4-Tab Unified Settings Hub, Reading Aids, 6 Bible Sources
+   ========================================================================== */
+
+/* ---- 4 New Luxury Themes (Total 16) ---- */
+html[data-theme=parchment]{
+  --bg:#f7efe0;--bg2:#ecdfc7;--ink:#261b10;--ink2:#4a3723;--mut:#6e573e;
+  --card:linear-gradient(160deg,rgba(255,252,244,.95),rgba(249,241,225,.94));
+  --cardG:linear-gradient(160deg,rgba(255,252,244,.95),rgba(249,241,225,.94));
+  --cardE:rgba(252,247,236,.95);--card2:rgba(120,72,20,.06);
+  --line:rgba(110,70,28,.16);--line2:rgba(110,70,28,.28);
+  --gold:#8c4a12;--gold2:#6b3609;--sky:#145880;--vio:#6336a8;--emer:#196b4d;--rose:#a82a54;
+  --red:#b82424;--amb:#945208;--teal:#126e68;--orange:#a64608;--pink:#912a72;--ind:#3c4ea8;
+  --law:#8c4a12;--hist:#196b4d;--poet:#6336a8;--majp:#a82a54;--minp:#a64608;--gosp:#145880;--acts:#126e68;--paul:#3c4ea8;--gen:#912a72;--rev:#b82424;--on:#fff;
+  --sh:0 5px 16px rgba(80,50,18,.10);--topbg:rgba(250,244,230,.96);--tocbg:rgba(247,239,224,.98);--panel:rgba(255,251,243,.98);
+  --a1:rgba(230,185,115,.36);--a2:rgba(205,160,110,.26);--a3:rgba(180,145,95,.18);
+  --k:#7a3e0a;--h3c:#6b3609;--thc:#6b3609;--hyb:rgba(235,180,55,.40);--hgb:rgba(25,107,77,.15);--rfc:#145880;
+  --hero:linear-gradient(125deg,rgba(225,178,108,.38),rgba(200,158,118,.26) 55%,rgba(195,140,120,.22));
+  --cm-sea:#c4d6de;--cm-sea2:#a3bfcc;--cm-land:#f9f0d8;--cm-coast:#78562b;
+  --g-mt:#8c4a12;--g-mk:#a82a54;--g-lk:#145880;--g-jn:#6336a8;
+}
+html[data-theme=parchment] main :is(p,li,dd){font-family:var(--serif);font-weight:500}
+
+html[data-theme=celadon]{
+  --bg:#ebf3f0;--bg2:#d9e8e2;--ink:#132a26;--ink2:#2b4a44;--mut:#4a6b64;
+  --card:linear-gradient(160deg,rgba(255,255,255,.94),rgba(241,249,246,.93));
+  --cardG:linear-gradient(160deg,rgba(255,255,255,.94),rgba(241,249,246,.93));
+  --cardE:rgba(248,253,251,.94);--card2:rgba(20,90,78,.06);
+  --line:rgba(24,92,80,.15);--line2:rgba(24,92,80,.28);
+  --gold:#8f5e0c;--gold2:#6e4606;--sky:#105b82;--vio:#593ca8;--emer:#166e5c;--rose:#ab2e5d;
+  --red:#b82828;--amb:#94580a;--teal:#0e726b;--orange:#a34d10;--pink:#943074;--ind:#3650a8;
+  --law:#8f5e0c;--hist:#166e5c;--poet:#593ca8;--majp:#ab2e5d;--minp:#a34d10;--gosp:#105b82;--acts:#0e726b;--paul:#3650a8;--gen:#943074;--rev:#b82828;--on:#fff;
+  --sh:0 5px 16px rgba(15,60,52,.09);--topbg:rgba(240,248,245,.96);--tocbg:rgba(235,244,240,.98);--panel:rgba(252,255,254,.98);
+  --a1:rgba(95,195,175,.30);--a2:rgba(130,190,220,.26);--a3:rgba(220,200,130,.22);
+  --k:#12594a;--h3c:#0f4f42;--thc:#0f4f42;--hyb:rgba(235,195,65,.40);--hgb:rgba(22,110,92,.15);--rfc:#105b82;
+  --hero:linear-gradient(125deg,rgba(95,195,175,.34),rgba(130,190,220,.26) 55%,rgba(220,200,130,.24));
+  --cm-sea:#b8dce0;--cm-sea2:#94c4cc;--cm-land:#f5f4e2;--cm-coast:#5c6b42;
+  --g-mt:#8f5e0c;--g-mk:#ab2e5d;--g-lk:#105b82;--g-jn:#593ca8;
+}
+
+html[data-theme=mist]{
+  --bg:#f1f3f7;--bg2:#e3e7f0;--ink:#1c2434;--ink2:#38445c;--mut:#58657e;
+  --card:linear-gradient(160deg,rgba(255,255,255,.95),rgba(245,247,252,.94));
+  --cardG:linear-gradient(160deg,rgba(255,255,255,.95),rgba(245,247,252,.94));
+  --cardE:rgba(250,251,254,.95);--card2:rgba(40,60,110,.055);
+  --line:rgba(45,65,115,.14);--line2:rgba(45,65,115,.26);
+  --gold:#8c5a0b;--gold2:#6b4305;--sky:#1d568f;--vio:#593bb3;--emer:#0c7056;--rose:#b02c60;
+  --red:#bd2626;--amb:#945608;--teal:#0b7370;--orange:#a84c0c;--pink:#942c78;--ind:#344db3;
+  --law:#8c5a0b;--hist:#0c7056;--poet:#593bb3;--majp:#b02c60;--minp:#a84c0c;--gosp:#1d568f;--acts:#0b7370;--paul:#344db3;--gen:#942c78;--rev:#bd2626;--on:#fff;
+  --sh:0 5px 16px rgba(30,45,80,.08);--topbg:rgba(245,247,251,.96);--tocbg:rgba(241,243,247,.98);--panel:rgba(255,255,255,.98);
+  --a1:rgba(140,170,230,.30);--a2:rgba(180,165,235,.26);--a3:rgba(160,210,220,.22);
+  --k:#1d4b80;--h3c:#1b4373;--thc:#1b4373;--hyb:rgba(245,198,60,.40);--hgb:rgba(12,112,86,.15);--rfc:#1d568f;
+  --hero:linear-gradient(125deg,rgba(140,170,230,.34),rgba(180,165,235,.28) 55%,rgba(160,210,220,.26));
+  --cm-sea:#c0d4eb;--cm-sea2:#9ebce0;--cm-land:#f5f3e6;--cm-coast:#5c6878;
+  --g-mt:#8c5a0b;--g-mk:#b02c60;--g-lk:#1d568f;--g-jn:#593bb3;
+}
+
+html[data-theme=walnut]{
+  --bg:#17120e;--bg2:#231b14;--ink:#f3ece1;--ink2:#d6c8b6;--mut:#a69580;
+  --card:linear-gradient(160deg,rgba(52,40,30,.78),rgba(34,26,19,.86));
+  --cardG:linear-gradient(160deg,rgba(52,40,30,.78),rgba(34,26,19,.86));
+  --cardE:rgba(42,32,24,.84);--card2:rgba(255,235,205,.07);
+  --line:rgba(228,185,130,.18);--line2:rgba(228,185,130,.32);
+  --gold:#e4b26b;--gold2:#f5d59c;--sky:#73c2f5;--vio:#c7a4ff;--emer:#5ce0a8;--rose:#ff88a8;
+  --red:#ff7474;--amb:#f0b254;--teal:#57d6cc;--orange:#f59856;--pink:#f2a0d6;--ind:#9eb2ff;
+  --law:#f0b254;--hist:#5ce0a8;--poet:#c7a4ff;--majp:#ff88a8;--minp:#f59856;--gosp:#73c2f5;--acts:#57d6cc;--paul:#9eb2ff;--gen:#f2a0d6;--rev:#ff7474;--on:#1a130d;
+  --sh:0 6px 20px rgba(0,0,0,.36);--topbg:rgba(25,19,15,.95);--tocbg:rgba(23,18,14,.97);--panel:rgba(29,22,17,.97);
+  --a1:rgba(210,145,70,.24);--a2:rgba(165,95,60,.20);--a3:rgba(120,165,120,.14);
+  --k:#f5d59c;--h3c:#f5d59c;--thc:#f5d59c;--hyb:rgba(228,178,107,.32);--hgb:rgba(92,224,168,.20);--rfc:#8fd1fa;
+  --hero:linear-gradient(125deg,rgba(200,138,68,.30),rgba(150,86,62,.24) 55%,rgba(110,150,120,.18));
+  --cm-sea:#1f2e38;--cm-sea2:#2e4554;--cm-land:#423326;--cm-coast:#b89262;
+  --g-mt:#e4b26b;--g-mk:#ff88a8;--g-lk:#73c2f5;--g-jn:#c7a4ff;
+}
+
+/* ---- Unified 4-Tab Top-Right Settings Hub (#tpanel) ---- */
+.tpanel{
+  width:min(410px,95vw);
+  max-height:calc(100dvh - var(--top) - 14px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  contain:layout style;
+  padding:10px 11px 12px;
+}
+@media(min-width:760px){.tpanel{width:min(560px,94vw)}}
+.tptabs{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  padding:3px;border-radius:11px;margin-bottom:8px;
+  background:color-mix(in srgb,var(--ink) 7%,transparent);
+  border:1px solid var(--line);
+}
+.tptabs button{
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  padding:6px 4px;border-radius:8px;border:0;background:transparent;
+  color:var(--ink2);font:700 12px/1.2 var(--sans);cursor:pointer;
+  transition:background .15s,color .15s;white-space:nowrap;min-width:0;
+}
+.tptabs button small{font-size:9.5px;opacity:.75;font-weight:600}
+.tptabs button.on{
+  background:var(--cardE);color:var(--ink);
+  box-shadow:0 1px 4px rgba(0,0,0,.14),inset 0 0 0 1px color-mix(in srgb,var(--gold) 50%,transparent);
+}
+.tppane[hidden]{display:none}
+.tpnote{font-size:11px;line-height:1.45;color:var(--mut);margin:8px 0 0}
+
+/* ---- Theme Buttons Shaded With Each Theme's Own Colors (16 Themes) ---- */
+.tsw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(min-width:520px){.tsw{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tsw button{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:7px 8px 7px;border-radius:11px;
+  background:var(--sw);color:var(--si);
+  border:1.5px solid color-mix(in srgb,var(--sa) 48%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  text-align:left;cursor:pointer;
+  transition:transform .16s var(--ease),border-color .16s,box-shadow .16s;
+}
+.tsw button:hover{transform:translateY(-1px);border-color:var(--sa)}
+.tsw button.on{border-color:var(--sa);box-shadow:0 0 0 2px color-mix(in srgb,var(--sa) 42%,transparent)}
+.tsw .pv{
+  position:relative;display:block;width:100%;height:12px;border-radius:6px;margin-bottom:3px;
+  background:color-mix(in srgb,var(--si) 12%,var(--sw));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--si) 16%,transparent);
+}
+.tsw .pv i{position:absolute;left:4px;top:4px;height:4px;border-radius:2px;background:var(--sa);opacity:1;width:44%}
+.tsw .pv i:nth-child(2){left:52%;top:4px;width:24%;background:var(--si);opacity:.55}
+.tsw .pv i:nth-child(3){display:none}
+.tsw .pv em{position:absolute;right:4px;top:2px;width:8px;height:8px;border-radius:50%;background:var(--sa);box-shadow:none}
+.tsw button b{font-size:12px;font-weight:750;line-height:1.25;color:var(--si);padding:0}
+.tsw button small{font-size:10px;line-height:1.2;color:var(--si);opacity:.78;padding:0}
+
+/* ---- 12 Palettes (.mpseg), 6 Bible Sources (.bbseg), Reading Aids (.rdseg) ---- */
+.mpseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:4px 0 6px}
+@media(min-width:520px){.mpseg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mpseg button{
+  display:flex;flex-direction:row;align-items:center;gap:6px;
+  padding:5px 7px;border-radius:9px;font-size:11.5px;font-weight:700;line-height:1.2;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mpseg .mpd{flex:none;margin:0}
+.bbseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:4px 0 8px}
+@media(max-width:440px){.bbseg{grid-template-columns:repeat(2,minmax(0,1fr))}.bbseg button{padding:6px 7px;font-size:11.5px}}
+.rdseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:4px 0 8px}
+.rdseg.rdseg3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rdseg.rdseg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rdseg button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:6px 6px;border-radius:9px;border:1px solid var(--line);background:var(--card2);
+  color:var(--ink);font:700 11.5px/1.25 var(--sans);cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.rdseg button small{font-size:9.5px;font-weight:500;color:var(--ink2)}
+.rdseg button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.rdseg button:hover{border-color:color-mix(in srgb,var(--gold) 65%,transparent)}
+
+/* ---- Reading Aids Effects ---- */
+html[data-fs="92"] main{font-size:92%}
+html[data-fs="100"] main{font-size:100%}
+html[data-fs="110"] main{font-size:110%}
+html[data-fs="120"] main{font-size:120%}
+html[data-lh="compact"] main :is(p,li,dd){line-height:1.65!important}
+html[data-lh="comfort"] main :is(p,li,dd){line-height:1.86!important}
+html[data-lh="loose"] main :is(p,li,dd){line-height:2.08!important}
+html[data-width="book"] main{max-width:960px;margin-left:auto;margin-right:auto}
+html.noprog .prog{display:none!important}
+
+/* ---- Verse Popover Extra Badges ---- */
+.vp-fbnote{font-size:11.5px;color:var(--mut);margin:0 0 8px;padding:4px 8px;border-radius:8px;background:var(--card2)}
+.vp-esv{font-family:var(--sans);font-size:.94em;opacity:.92}
+
+/* ---- Refined Semi-Transparent Floating Nav Icon ---- */
+.fabt{opacity:.72;transition:opacity .2s ease,transform .2s var(--ease),background .2s}
+.fabt:hover,.fab.open .fabt{opacity:1}
+
+/* ---- 8 New WCAG-AA Annotation Color Palettes (Total 12) ---- */
+/* 5. morandi (🌫️ 莫兰迪雾) */
+html[data-markpal="morandi"]{
+  --mk-th-fg:#f0dec0;--mk-th-bg:rgba(205,172,125,.18);--mk-th-bd:rgba(218,185,138,.72);
+  --mk-ch-fg:#eab2be;--mk-ch-bg:rgba(214,142,158,.14);
+  --mk-cv-fg:#96d4b8;--mk-cv-bd:rgba(130,196,166,.70);
+  --mk-lg-fg:#a5c7e8;--mk-lg-bd:rgba(140,180,220,.52);--mk-lg-bg:rgba(140,180,220,.16);
+  --mk-df-fg:#c9bce8;--mk-df-bd:rgba(182,168,220,.72);
+  --mk-wn-fg:#f0a8a8;--mk-wn-bd:rgba(225,138,138,.78);
+  --hl-th:rgba(218,185,138,.26);--hl-ch:rgba(214,142,158,.22);--hl-cv:rgba(130,196,166,.22);--hl-lg:rgba(140,180,220,.22);--hl-df:rgba(182,168,220,.22);--hl-wn:rgba(225,138,138,.24);
+}
+html.light[data-markpal="morandi"]{
+  --mk-th-fg:#6b4c1e;--mk-th-bg:rgba(185,146,88,.18);--mk-th-bd:rgba(148,110,56,.62);
+  --mk-ch-fg:#8f3a4d;--mk-ch-bg:rgba(163,92,108,.10);
+  --mk-cv-fg:#2d614a;--mk-cv-bd:rgba(66,120,96,.62);
+  --mk-lg-fg:#2b547e;--mk-lg-bd:rgba(68,108,148,.48);--mk-lg-bg:rgba(91,122,157,.13);
+  --mk-df-fg:#564285;--mk-df-bd:rgba(104,84,150,.62);
+  --mk-wn-fg:#993333;--mk-wn-bd:rgba(176,68,68,.72);
+  --hl-th:rgba(205,165,102,.32);--hl-ch:rgba(175,105,120,.20);--hl-cv:rgba(88,148,120,.22);--hl-lg:rgba(95,135,175,.20);--hl-df:rgba(125,105,175,.20);--hl-wn:rgba(185,82,82,.22);
+}
+
+/* 6. sakura (🌸 樱花春晓) */
+html[data-markpal="sakura"]{
+  --mk-th-fg:#ffd98a;--mk-th-bg:rgba(245,180,75,.18);--mk-th-bd:rgba(255,196,95,.75);
+  --mk-ch-fg:#ff9ec4;--mk-ch-bg:rgba(255,120,175,.14);
+  --mk-cv-fg:#7ce8c2;--mk-cv-bd:rgba(76,214,168,.70);
+  --mk-lg-fg:#8cd0ff;--mk-lg-bd:rgba(92,188,255,.52);--mk-lg-bg:rgba(92,188,255,.16);
+  --mk-df-fg:#e0b0ff;--mk-df-bd:rgba(205,140,255,.72);
+  --mk-wn-fg:#ff9aa2;--mk-wn-bd:rgba(255,115,130,.80);
+  --hl-th:rgba(255,196,95,.28);--hl-ch:rgba(255,125,180,.24);--hl-cv:rgba(76,214,168,.22);--hl-lg:rgba(92,188,255,.22);--hl-df:rgba(205,140,255,.22);--hl-wn:rgba(255,115,130,.24);
+}
+html.light[data-markpal="sakura"]{
+  --mk-th-fg:#804500;--mk-th-bg:rgba(245,175,65,.20);--mk-th-bd:rgba(205,122,18,.65);
+  --mk-ch-fg:#ad1d58;--mk-ch-bg:rgba(214,51,108,.10);
+  --mk-cv-fg:#0d6e52;--mk-cv-bd:rgba(16,128,96,.62);
+  --mk-lg-fg:#0c598a;--mk-lg-bd:rgba(24,116,176,.48);--mk-lg-bg:rgba(34,139,205,.12);
+  --mk-df-fg:#74289c;--mk-df-bd:rgba(136,56,176,.62);
+  --mk-wn-fg:#b31d32;--mk-wn-bd:rgba(204,42,64,.74);
+  --hl-th:rgba(250,192,85,.36);--hl-ch:rgba(235,105,155,.22);--hl-cv:rgba(68,188,150,.24);--hl-lg:rgba(76,172,235,.22);--hl-df:rgba(176,112,225,.22);--hl-wn:rgba(225,86,105,.22);
+}
+
+/* 7. celadon (🏺 松柏青瓷) */
+html[data-markpal="celadon"]{
+  --mk-th-fg:#f2dca0;--mk-th-bg:rgba(218,182,92,.18);--mk-th-bd:rgba(232,196,106,.72);
+  --mk-ch-fg:#f0a8b8;--mk-ch-bg:rgba(224,136,158,.13);
+  --mk-cv-fg:#74e0c8;--mk-cv-bd:rgba(62,202,175,.72);
+  --mk-lg-fg:#84ccf2;--mk-lg-bd:rgba(78,182,232,.52);--mk-lg-bg:rgba(78,182,232,.16);
+  --mk-df-fg:#c4bdf5;--mk-df-bd:rgba(168,158,236,.72);
+  --mk-wn-fg:#f5a09a;--mk-wn-bd:rgba(238,125,118,.78);
+  --hl-th:rgba(232,196,106,.26);--hl-ch:rgba(224,136,158,.22);--hl-cv:rgba(62,202,175,.24);--hl-lg:rgba(78,182,232,.22);--hl-df:rgba(168,158,236,.22);--hl-wn:rgba(238,125,118,.24);
+}
+html.light[data-markpal="celadon"]{
+  --mk-th-fg:#6e4b08;--mk-th-bg:rgba(205,160,55,.19);--mk-th-bd:rgba(156,112,24,.64);
+  --mk-ch-fg:#992848;--mk-ch-bg:rgba(176,58,92,.09);
+  --mk-cv-fg:#0d6356;--mk-cv-bd:rgba(22,118,104,.64);
+  --mk-lg-fg:#155682;--mk-lg-bd:rgba(32,108,162,.48);--mk-lg-bg:rgba(38,128,188,.12);
+  --mk-df-fg:#4c3d99;--mk-df-bd:rgba(94,78,176,.62);
+  --mk-wn-fg:#a82a24;--mk-wn-bd:rgba(192,58,52,.72);
+  --hl-th:rgba(222,182,78,.34);--hl-ch:rgba(205,98,128,.20);--hl-cv:rgba(56,172,152,.24);--hl-lg:rgba(68,158,212,.22);--hl-df:rgba(132,118,208,.20);--hl-wn:rgba(212,92,86,.22);
+}
+
+/* 8. autumn (🍁 琥珀秋枫) */
+html[data-markpal="autumn"]{
+  --mk-th-fg:#ffd885;--mk-th-bg:rgba(235,162,48,.20);--mk-th-bd:rgba(248,182,68,.76);
+  --mk-ch-fg:#ff9e7a;--mk-ch-bg:rgba(240,118,74,.14);
+  --mk-cv-fg:#94e3a8;--mk-cv-bd:rgba(92,208,122,.70);
+  --mk-lg-fg:#96cbf5;--mk-lg-bd:rgba(98,178,240,.52);--mk-lg-bg:rgba(98,178,240,.16);
+  --mk-df-fg:#eab2f0;--mk-df-bd:rgba(215,140,224,.72);
+  --mk-wn-fg:#ff9494;--mk-wn-bd:rgba(245,108,108,.80);
+  --hl-th:rgba(248,182,68,.28);--hl-ch:rgba(240,118,74,.24);--hl-cv:rgba(92,208,122,.22);--hl-lg:rgba(98,178,240,.22);--hl-df:rgba(215,140,224,.22);--hl-wn:rgba(245,108,108,.24);
+}
+html.light[data-markpal="autumn"]{
+  --mk-th-fg:#783a06;--mk-th-bg:rgba(225,148,38,.20);--mk-th-bd:rgba(180,98,18,.66);
+  --mk-ch-fg:#a83310;--mk-ch-bg:rgba(194,65,12,.10);
+  --mk-cv-fg:#1a6633;--mk-cv-bd:rgba(32,124,62,.62);
+  --mk-lg-fg:#1b528c;--mk-lg-bd:rgba(38,102,168,.48);--mk-lg-bg:rgba(48,118,192,.12);
+  --mk-df-fg:#7a2878;--mk-df-bd:rgba(142,56,140,.62);
+  --mk-wn-fg:#a81c1c;--mk-wn-bd:rgba(194,42,42,.74);
+  --hl-th:rgba(242,175,68,.36);--hl-ch:rgba(225,112,68,.22);--hl-cv:rgba(82,182,112,.22);--hl-lg:rgba(86,158,225,.20);--hl-df:rgba(185,105,182,.20);--hl-wn:rgba(218,86,86,.22);
+}
+
+/* 9. wisteria (🪻 紫藤暮色) */
+html[data-markpal="wisteria"]{
+  --mk-th-fg:#fae296;--mk-th-bg:rgba(232,190,82,.18);--mk-th-bd:rgba(245,204,98,.74);
+  --mk-ch-fg:#f89ed2;--mk-ch-bg:rgba(236,118,186,.14);
+  --mk-cv-fg:#7ce6d2;--mk-cv-bd:rgba(76,208,186,.70);
+  --mk-lg-fg:#9ec4ff;--mk-lg-bd:rgba(112,168,255,.52);--mk-lg-bg:rgba(112,168,255,.16);
+  --mk-df-fg:#d6b4ff;--mk-df-bd:rgba(190,142,255,.76);
+  --mk-wn-fg:#ffa0b0;--mk-wn-bd:rgba(248,118,138,.80);
+  --hl-th:rgba(245,204,98,.26);--hl-ch:rgba(236,118,186,.24);--hl-cv:rgba(76,208,186,.22);--hl-lg:rgba(112,168,255,.22);--hl-df:rgba(190,142,255,.26);--hl-wn:rgba(248,118,138,.24);
+}
+html.light[data-markpal="wisteria"]{
+  --mk-th-fg:#6e4908;--mk-th-bg:rgba(220,170,48,.20);--mk-th-bd:rgba(168,118,20,.64);
+  --mk-ch-fg:#9e1c64;--mk-ch-bg:rgba(190,24,118,.09);
+  --mk-cv-fg:#0d6b62;--mk-cv-bd:rgba(18,128,118,.62);
+  --mk-lg-fg:#1f4da3;--mk-lg-bd:rgba(46,98,194,.48);--mk-lg-bg:rgba(56,118,224,.12);
+  --mk-df-fg:#5b21b6;--mk-df-bd:rgba(124,58,237,.66);
+  --mk-wn-fg:#ad1d38;--mk-wn-bd:rgba(198,42,72,.74);
+  --hl-th:rgba(236,192,76,.34);--hl-ch:rgba(222,96,166,.22);--hl-cv:rgba(64,182,168,.22);--hl-lg:rgba(92,148,238,.22);--hl-df:rgba(156,108,242,.24);--hl-wn:rgba(222,86,112,.22);
+}
+
+/* 10. seasalt (🧊 海盐冰蓝) */
+html[data-markpal="seasalt"]{
+  --mk-th-fg:#fce698;--mk-th-bg:rgba(235,198,86,.18);--mk-th-bd:rgba(248,210,100,.74);
+  --mk-ch-fg:#fba4be;--mk-ch-bg:rgba(242,126,162,.13);
+  --mk-cv-fg:#6ce5d8;--mk-cv-bd:rgba(64,208,194,.72);
+  --mk-lg-fg:#7ad4ff;--mk-lg-bd:rgba(74,192,255,.56);--mk-lg-bg:rgba(74,192,255,.18);
+  --mk-df-fg:#b8c0ff;--mk-df-bd:rgba(150,162,255,.72);
+  --mk-wn-fg:#fca0a0;--mk-wn-bd:rgba(245,118,118,.80);
+  --hl-th:rgba(248,210,100,.26);--hl-ch:rgba(242,126,162,.22);--hl-cv:rgba(64,208,194,.24);--hl-lg:rgba(74,192,255,.26);--hl-df:rgba(150,162,255,.22);--hl-wn:rgba(245,118,118,.24);
+}
+html.light[data-markpal="seasalt"]{
+  --mk-th-fg:#754b06;--mk-th-bg:rgba(226,174,46,.20);--mk-th-bd:rgba(176,120,18,.64);
+  --mk-ch-fg:#a32252;--mk-ch-bg:rgba(194,48,102,.09);
+  --mk-cv-fg:#0b6b66;--mk-cv-bd:rgba(15,126,120,.64);
+  --mk-lg-fg:#075985;--mk-lg-bd:rgba(3,105,161,.52);--mk-lg-bg:rgba(14,165,233,.14);
+  --mk-df-fg:#3730a3;--mk-df-bd:rgba(79,70,229,.62);
+  --mk-wn-fg:#b02222;--mk-wn-bd:rgba(198,46,46,.74);
+  --hl-th:rgba(240,196,74,.34);--hl-ch:rgba(225,98,142,.20);--hl-cv:rgba(52,182,174,.24);--hl-lg:rgba(56,178,242,.26);--hl-df:rgba(118,112,235,.20);--hl-wn:rgba(222,88,88,.22);
+}
+
+/* 11. cinnabar (🏮 丹朱古卷) */
+html[data-markpal="cinnabar"]{
+  --mk-th-fg:#ffdc8a;--mk-th-bg:rgba(242,178,64,.19);--mk-th-bd:rgba(252,196,82,.76);
+  --mk-ch-fg:#ff9696;--mk-ch-bg:rgba(235,98,98,.15);
+  --mk-cv-fg:#7ce0a8;--mk-cv-bd:rgba(78,202,134,.70);
+  --mk-lg-fg:#8cc6ff;--mk-lg-bd:rgba(92,174,250,.52);--mk-lg-bg:rgba(92,174,250,.16);
+  --mk-df-fg:#d6b8f5;--mk-df-bd:rgba(188,150,235,.72);
+  --mk-wn-fg:#ffaa8a;--mk-wn-bd:rgba(248,128,88,.80);
+  --hl-th:rgba(252,196,82,.28);--hl-ch:rgba(235,98,98,.25);--hl-cv:rgba(78,202,134,.22);--hl-lg:rgba(92,174,250,.22);--hl-df:rgba(188,150,235,.22);--hl-wn:rgba(248,128,88,.24);
+}
+html.light[data-markpal="cinnabar"]{
+  --mk-th-fg:#784208;--mk-th-bg:rgba(218,152,42,.20);--mk-th-bd:rgba(172,108,18,.66);
+  --mk-ch-fg:#a61b1b;--mk-ch-bg:rgba(185,28,28,.10);
+  --mk-cv-fg:#166534;--mk-cv-bd:rgba(22,120,62,.64);
+  --mk-lg-fg:#1d4ed8;--mk-lg-bd:rgba(37,99,235,.48);--mk-lg-bg:rgba(59,130,246,.12);
+  --mk-df-fg:#5b2d90;--mk-df-bd:rgba(108,58,166,.62);
+  --mk-wn-fg:#9a3412;--mk-wn-bd:rgba(194,65,12,.74);
+  --hl-th:rgba(238,182,72,.35);--hl-ch:rgba(220,86,86,.22);--hl-cv:rgba(72,176,112,.22);--hl-lg:rgba(82,148,238,.20);--hl-df:rgba(148,108,205,.20);--hl-wn:rgba(224,116,68,.22);
+}
+
+/* 12. matcha (🍵 抹茶竹韵) */
+html[data-markpal="matcha"]{
+  --mk-th-fg:#e6f08a;--mk-th-bg:rgba(192,212,72,.18);--mk-th-bd:rgba(208,226,88,.72);
+  --mk-ch-fg:#f8a898;--mk-ch-bg:rgba(238,132,112,.14);
+  --mk-cv-fg:#84e89c;--mk-cv-bd:rgba(82,214,116,.72);
+  --mk-lg-fg:#78d6e8;--mk-lg-bd:rgba(74,196,218,.52);--mk-lg-bg:rgba(74,196,218,.16);
+  --mk-df-fg:#cbbef2;--mk-df-bd:rgba(176,160,232,.72);
+  --mk-wn-fg:#faa2a2;--mk-wn-bd:rgba(242,120,120,.80);
+  --hl-th:rgba(208,226,88,.26);--hl-ch:rgba(238,132,112,.22);--hl-cv:rgba(82,214,116,.24);--hl-lg:rgba(74,196,218,.22);--hl-df:rgba(176,160,232,.22);--hl-wn:rgba(242,120,120,.24);
+}
+html.light[data-markpal="matcha"]{
+  --mk-th-fg:#4d6b08;--mk-th-bg:rgba(132,176,24,.19);--mk-th-bd:rgba(98,136,14,.64);
+  --mk-ch-fg:#9a3412;--mk-ch-bg:rgba(180,68,28,.09);
+  --mk-cv-fg:#156936;--mk-cv-bd:rgba(24,126,64,.64);
+  --mk-lg-fg:#0e6478;--mk-lg-bd:rgba(18,118,142,.48);--mk-lg-bg:rgba(24,148,176,.12);
+  --mk-df-fg:#553c9a;--mk-df-bd:rgba(104,78,178,.62);
+  --mk-wn-fg:#a82424;--mk-wn-bd:rgba(192,48,48,.74);
+  --hl-th:rgba(168,208,58,.32);--hl-ch:rgba(218,112,78,.20);--hl-cv:rgba(72,186,112,.24);--hl-lg:rgba(68,176,200,.22);--hl-df:rgba(142,122,210,.20);--hl-wn:rgba(218,88,88,.22);
+}
+
+/* ==========================================================================
+   SYSTEM 11: 🎗️ 书签色带 (ribbon)
+   Left vertical color ribbon + gentle fade tint + dashed logic connector
+   ========================================================================== */
+html[data-mark="ribbon"] :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
+  font-size:1.03em;font-weight:750;color:var(--mk-th-fg);
+  border-left:3px solid var(--mk-th-bd);
+  background:linear-gradient(90deg,var(--mk-th-bg),transparent 96%);
+  padding:1px 5px 1px 6px;border-radius:0 5px 5px 0;text-decoration:none;
+}
+html[data-mark="ribbon"] :is(.mk-christ,b.k,strong.k,.key){
+  font-weight:700;color:var(--mk-ch-fg);
+  border-left:2.5px solid var(--mk-ch-fg);
+  background:linear-gradient(90deg,var(--mk-ch-bg),transparent 94%);
+  padding:0 4px 0 5px;border-radius:0 4px 4px 0;text-decoration:none;
+}
+html[data-mark="ribbon"] :is(.mk-cov,.cx,.ug,mark.hg){
+  font-weight:650;color:var(--mk-cv-fg);
+  border-left:2.5px solid var(--mk-cv-bd);
+  padding:0 3px 0 5px;background:none;text-decoration:none;
+}
+html[data-mark="ribbon"] :is(.mk-logic,.ub,mark.hb){
+  font-weight:700;color:var(--mk-lg-fg);
+  border:1px dashed var(--mk-lg-bd);
+  background:var(--mk-lg-bg);
+  padding:0 5px;border-radius:4px;text-decoration:none;
+}
+html[data-mark="ribbon"] :is(.mk-def,.mk-mem,.ud){
+  font-weight:700;color:var(--mk-df-fg);
+  border-bottom:2.5px double var(--mk-df-bd);
+  padding:0 2px 1px;background:none;text-decoration:none;
+}
+html[data-mark="ribbon"] :is(.mk-warn,.uw,.uo,.cr){
+  font-weight:700;color:var(--mk-wn-fg);
+  border-left:2.5px solid var(--mk-wn-bd);
+  border-bottom:1.5px dotted var(--mk-wn-bd);
+  padding:0 4px;background:none;text-decoration:none;
+}
+
+/* ==========================================================================
+   SYSTEM 12: 🎓 经院批注 (academic)
+   Editorial serif hierarchy, double-underlined core, framed logic badges, dotted covenant
+   ========================================================================== */
+html[data-mark="academic"] :is(.mk-thesis,.mk-core,mark.hy,span.must,.mnf){
+  font-family:var(--serif);font-size:1.05em;font-weight:800;color:var(--mk-th-fg);
+  background:none;border:0;
+  text-decoration:underline double var(--mk-th-bd);
+  text-decoration-thickness:1.5px;text-underline-offset:4px;
+  padding:0 2px;
+}
+html[data-mark="academic"] :is(.mk-christ,b.k,strong.k,.key){
+  font-family:var(--serif);font-weight:750;color:var(--mk-ch-fg);
+  background:var(--mk-ch-bg);
+  border:1px solid color-mix(in srgb,var(--mk-ch-fg) 35%,transparent);
+  border-radius:4px;padding:0 4px;text-decoration:none;
+}
+html[data-mark="academic"] :is(.mk-cov,.cx,.ug,mark.hg){
+  font-weight:700;color:var(--mk-cv-fg);background:none;border:0;
+  text-decoration:underline dotted var(--mk-cv-bd);
+  text-decoration-thickness:1.8px;text-underline-offset:3.5px;
+}
+html[data-mark="academic"] :is(.mk-logic,.ub,mark.hb){
+  font-size:.94em;font-weight:750;letter-spacing:.03em;color:var(--mk-lg-fg);
+  background:var(--mk-lg-bg);
+  border-top:1px solid var(--mk-lg-bd);border-bottom:1px solid var(--mk-lg-bd);
+  padding:0 5px;border-radius:2px;text-decoration:none;
+}
+html[data-mark="academic"] :is(.mk-def,.mk-mem,.ud){
+  font-family:var(--serif);font-weight:750;color:var(--mk-df-fg);
+  background:none;border-bottom:2px solid var(--mk-df-bd);
+  padding:0 2px 1px;text-decoration:none;
+}
+html[data-mark="academic"] :is(.mk-warn,.uw,.uo,.cr){
+  font-weight:750;color:var(--mk-wn-fg);background:none;border:0;
+  text-decoration:underline wavy var(--mk-wn-bd);
+  text-decoration-thickness:1.4px;text-underline-offset:3.5px;
 }

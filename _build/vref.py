@@ -34,16 +34,18 @@ D=r'[-–—~～至]'
 N=r'\d{1,3}'
 COL=r'\s?[:：]\s?'
 # anchor forms
-CH_BAD_NEXT=r'[\d:：章节篇年月日岁个人次条问%卷册倍世纪万千百十余多左右天里米斤两元块段句字行页位名处种项步小分钟秒度点]'
+CH_BAD_NEXT=r'(?:[\d章节篇年月日岁个人次条问%卷册倍世纪万千百十余多左右天里米斤两元块段句字行页位名处种项步小分钟秒度点]|[:：]\s*\d)'
 RX=re.compile(
- rf'(?P<A>(?P<ab>{BN})\s?(?P<ac>{N}){COL}(?P<av>{N})(?:\s?{D}\s?(?P<ae>{N})(?:{COL}(?P<aev>{N}))?)?)'
+ rf'(?P<A>(?P<ab>{BN})\s?(?P<ac>{N}){COL}(?P<av>{N})(?:\s?{D}\s?(?P<ae>{N})(?:{COL}(?P<aev>{N})|(?P<ach>\s?[章篇]))?)?)'
  rf'|(?P<B>(?P<bb>{BN})\s?第?\s?(?P<bc>{N})(?:\s?{D}\s?(?P<bce>{N}))?\s?[章篇](?:\s?第?\s?(?P<bv>{N})(?:\s?{D}\s?(?P<bve>{N}))?\s?节)?)'
- rf'|(?P<D>(?P<db>{BN})\s?(?P<dc>{N})(?:\s?{D}\s?(?P<dce>{N}))?(?!{CH_BAD_NEXT}))'
+ rf'|(?P<D>(?P<db>{BN})\s?(?P<dc>{N})(?:\s?{D}\s?(?P<dce>{N}))?(?!{CH_BAD_NEXT}|\s?{D}\s?\d))'
  rf'|(?P<C>第\s?(?P<cc>{N})\s?章(?:\s?第?\s?(?P<cv>{N})(?:\s?{D}\s?(?P<cve>{N}))?\s?节)?)'
  rf'|(?P<P>(?<![\d:：.A-Za-z/\-–—~～])(?P<pc>{N}){COL}(?P<pv>{N})(?:\s?{D}\s?(?P<pe>{N})(?:{COL}(?P<pev>{N}))?)?(?![\d:：%]))'
 )
 CONT=re.compile(rf'(?P<sep>\s?[；;]\s?|\s?[，,、]\s?)(?:(?P<b>{BN})\s?)?(?P<c>{N}){COL}(?P<v>{N})(?:\s?{D}\s?(?P<e>{N})(?:{COL}(?P<ev>{N}))?)?(?![\d:：])')
 VLIST=re.compile(rf'(?P<sep>[，,、])(?P<v>{N})(?:\s?{D}\s?(?P<e>{N}))?(?![\d:：章节篇年月日岁个人次条问%])')
+CHLIST=re.compile(rf'(?P<sep>[、，,])\s?(?P<c>{N})(?:\s?{D}\s?(?P<ce>{N}))?(?P<cu>\s?[章篇])?(?![\d:：年月日岁个人次条问%卷册倍])')
+ONE_CH={'OBA','PHM','2JN','3JN','JUD'}
 CJK=re.compile(r'[\u4e00-\u9fff]')
 OKPRE=set('（(、，,；;：:见参读看有从与和及至到即如在 　　→—·「“《[【/|')
 STATS={'refs':0,'pages':{}}
@@ -69,8 +71,12 @@ def wrap_text(t,ctx,prev=''):
         if g['A']:
             code=NAME[g['ab']]
             if len(g['ab'])==1 and m.start()>0 and t[m.start()-1] in '新旧立守背盟之圣': continue
-            r=_rng(code,g['ac'],g['av'],g['ae'],g['aev'])
-            if r: seg=(code,)+r
+            if g.get('ach') and g['ae'] and not g['aev']:
+                c1,v1,c2=int(g['ac']),int(g['av']),int(g['ae'])
+                if ok(code,c1,v1) and ok(code,c2) and c2>c1: seg=(code,c1,v1,c2,VC[code][c2])
+            else:
+                r=_rng(code,g['ac'],g['av'],g['ae'],g['aev'])
+                if r: seg=(code,)+r
         elif g['B']:
             code=NAME[g['bb']]; pre=t[m.start()-1] if m.start()>0 else ' '
             if len(g['bb'])==1 and CJK.match(pre) and pre not in OKPRE: continue
@@ -91,7 +97,9 @@ def wrap_text(t,ctx,prev=''):
                     if CJK.match(pre) and pre not in OKPRE: continue
                     if pre in '新旧立守背盟之圣第': continue
             c1=int(g['dc']); c2=int(g['dce'] or c1)
-            if ok(code,c1) and ok(code,c2) and c2>=c1: seg=(code,c1,0,c2,0)
+            if code in ONE_CH:
+                if ok(code,1,c1) and ok(code,1,c2) and c2>=c1: seg=(code,1,c1,1,c2)
+            elif ok(code,c1) and ok(code,c2) and c2>=c1: seg=(code,c1,0,c2,0)
         elif g['C'] and ctx:
             c1=int(g['cc'])
             if g['cv']:
@@ -105,7 +113,19 @@ def wrap_text(t,ctx,prev=''):
             if r: seg=(ctx,)+r
         if not seg: continue
         out.append(t[i:m.start()]); out.append(_span(m.group(0),*seg)); i=m.end(); code=seg[0]; cc=seg[3]
-        if g['B'] or g['C'] or g['D']: continue
+        if g['B'] or g['C'] or g['D']:
+            if (g['B'] or g['D']) and seg[2]==0:
+                last_c=seg[3]
+                while True:
+                    n=CHLIST.match(t,i)
+                    if not n: break
+                    if not (n.group('cu') or g['B']): break
+                    nc1=int(n.group('c')); nc2=int(n.group('ce') or nc1)
+                    if not (ok(code,nc1) and ok(code,nc2) and nc2>=nc1 and nc1>last_c): break
+                    out.append(n.group('sep'))
+                    out.append(_span(t[n.start('c'):n.end()],code,nc1,0,nc2,0))
+                    i=n.end(); last_c=nc2
+            continue
         # continuation list
         while True:
             n=CONT.match(t,i)

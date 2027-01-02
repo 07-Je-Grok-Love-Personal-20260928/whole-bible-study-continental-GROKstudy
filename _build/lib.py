@@ -1,5 +1,5 @@
 import json,re,html
-V='v20'; DATE='2026-12-31'
+V='v21'; DATE='2027-01-01'
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 CCI=os.path.join(HERE,'data','cci')+'/'
@@ -37,7 +37,7 @@ GROUPS=[('1','66','📚',[('index.html','📚','66卷书','书架·逐卷13项�
  ('3','基督与福音','✝️',[('life-of-christ.html','🌟','基督生平','事件×地图联动'),('gospels.html','📗','四福音对照','四幅肖像·段落对照'),('harmony.html','📖','四福音合参','202段·和合本·独有细节'),('acts.html','🕊️','使徒行传·初代教会','AD30–95·旅程动画')]),
  ('4','文体','🧩',[('pentateuch.html','⚖️','摩西五经对照','五经横向×纵向'),('history.html','🏛️','历史书对照','得地→被掳→归回'),('poetry.html','🎼','诗歌智慧书对照','五卷三角度看智慧'),('prophets.html','🔥','先知书对照','17先知×君王×帝国'),('epistles.html','✉️','新约书信对照','21封书信·年代·主题'),('prophetic-genre.html','📯','预言书','圣约诉讼·四大神谕·天启·改革宗解经')]),
  ('5','专题','🔍',[('topics.html','🗂️','专题总览','九组·31专题·记忆地图'),('topics-redemptive.html','🌊','救赎史主线','亚当到基督·后裔·出埃及·预言·审判'),('topics-promise.html','🌱','应许的传递','血脉·家族·余民·外邦人'),('topics-land.html','🏞️','地·国与安息','地·王国·安息'),('topics-worship.html','🏛️','同在与敬拜','圣殿·献祭·节期·祷告·圣灵'),('topics-contrast.html','⚖️','对立与选择','二分全表'),('topics-comfort.html','💚','苦难安慰与智慧','苦难·智慧'),('topics-signs.html','🔢','记号与象征','40·数字·水·名字·预表'),('topics-people.html','👤','人物与图谱','重要人物·各类图谱'),('topics-church.html','⛪','教会·救恩与末世','教会圣礼·基督三职·救恩次序·末世'),('kings-chronicles.html','👑','列王纪×历代志','42王逐王对照'),('compare.html','🔗','跨卷对照','以经解经·引用网络'),('stats.html','📊','圣经统计','章节·类别·引用')]),
- ('6','信条','🕊️',[('creeds.html','🕊️','三大信经','背诵版·深度对比'),('forms.html','📜','三项联合信条','37条·129问·多特'),('memory.html','🧠','记忆·测验','口诀·闪卡·测验')]),
+ ('6','信条','🕊️',[('creeds.html','🕊️','三大信经','干净阅读·深度对比'),('forms.html','📜','三项联合信条','37条·129问·多特'),('memory.html','🧠','记忆·测验','口诀·闪卡·测验')]),
  ('7','资料','🗂️',[('sources.html','🗂️','资料来源','逐字来源·核对'),('sitemap.html','🗺️','全站导航地图','七大主题·全站页卡·架构图·速查'),('guide.html','📖','使用说明与学习路径','读经路线·记忆地图·标注与背诵')])]
 PAGES=[(f,i,t) for _,_,_,ps in GROUPS for f,i,t,_d in ps]
 PNUM={f:f'{g}.{k+1}' for g,_,_,ps in GROUPS for k,(f,_i,_t,_d) in enumerate(ps)}
@@ -193,7 +193,7 @@ _LG=[('💎','核心本质','大字号 + 清透暖金底纹 + 下划线',[('<mar
  ('⚠️','辨析与防错','珊瑚红波浪线：分清真伪',[('<span class="uw">易错·异端</span>','避坑与反驳'),('<span class="cr">罪与审判</span>','堕落与警示'),('<span class="uo">对比差异</span>','概念辨析')])]
 LEGEND_EM=('<div class="legend-em">'+''.join(f'<div class="lgrp"><b class="lgh">{ic} {t}<small>{d}</small></b><div class="lgi">'+''.join(f'<span class="it">{a} {b}</span>' for a,b in items)+'</div></div>' for ic,t,d,items in _LG)
  +'<div class="lgrp lgco"><b class="lgh">🗂️ 框<small>整段的性质</small></b><div class="lgi pills">'+''.join(f'<span class="pill co {k}">{v[0]}{v[1]}框</span>' for k,v in CO.items())+'</div></div>'
- +'<p class="lgtip">🖍️ <b>6套标记体系一键切换</b>（右上角 🎨 面板）：支持 <b>✏️ 荧光手账</b> · <b>✒️ 彩色钢笔</b> · <b>📐 逻辑导图</b> · <b>🧠 闪记层次</b> · <b>📜 古典精装</b> · <b>🌈 彩虹分层</b> 及 <b>📄 关闭标记</b>，并可叠加 4 套标记配色。🙈 <b>背诵模式</b>可遮住必背层点击自测。</p></div>')
+ +'<p class="lgtip">🖍️ <b>12套标记体系 × 12套配色一键切换</b>（右上角 🎨 设置面板）：支持 ✏️ 水彩荧光 · ✒️ 彩色钢笔 · 📐 逻辑导图 · 🧠 闪记层次 · 📜 古典朱批 · 🌈 彩虹卡片 · 🎨 彩字清韵 · 📏 线条秩序 · 🏛️ 讲台大纲 · 🌸 柔雾雅笺 · 🎗️ 书签色带 · 🎓 经院批注 及 📄 关闭标记，并内置 16 套精美主题与 6 个可切换圣经来源。</p></div>')
 _MINI=[('<mark class="hy">核心本质</mark>','大号底纹'),('<span class="mk-christ">基督三一</span>','玫红淡底'),('<span class="mk-cov">圣约术语</span>','翡翠虚线'),('<span class="mk-logic">逻辑枢轴</span>','晴空细线'),('<span class="mk-def">关键定义</span>','靛紫双线'),('<span class="uw">辨析防错</span>','珊瑚波浪')]
 def _legend_mini_html():
     return '<div class="lgmini" role="note" aria-label="标注图例速览"><b>🎨</b>'+''.join(f'<span>{a}<small>{b}</small></span>' for a,b in _MINI)+'</div>'
@@ -209,16 +209,88 @@ def wrap_sections(c):
     if not all(bal(p) for p in parts): return c
     return ''.join(p if not p.startswith('<h2') else f'<section class="blk">{p}</section>' for p in parts)
 # v10: single theme registry — (key, icon, name, bg, accent, ink, light?, tagline). Init script, picker and app.js all derive from it.
-THEMES=[('night','🌌','星空深蓝','#060a1c','#ffcb5c','#edf0fb',0,'经典夜读'),('dawn','🌅','晨曦米白','#f6f3ec','#b07000','#1a1f36',1,'明亮柔和'),
- ('jade','🍃','翡翠清新','#eaf6f0','#04875a','#0d2a21',1,'清爽护眼'),('ruby','👑','红宝石宫廷','#1c0711','#ffd27a','#fbeef2',0,'庄重华丽'),
- ('contrast','🔆','高对比护眼','#0b0a08','#ffd400','#fffaf0',0,'最大对比度'),('violet','🔮','紫罗兰暮光','#140b28','#ffc76b','#f1ecfb',0,'暮色沉静'),
- ('ocean','🌊','深海青蓝','#031a22','#33e3d9','#e8f7fa',0,'深邃清凉'),('amber','☀️','暖阳琥珀','#fbf3e4','#b35f00','#2a1c0c',1,'温暖明亮'),
- ('sakura','🌸','樱花粉雾','#fcf2f5','#c2306e','#2c1520',1,'柔美轻盈'),('sepia','📜','墨纸书卷','#f4ecd8','#8a5a10','#2b2418',1,'纸书长读'),
- ('aurora','🌈','极光霓彩','#050f1a','#3dffb0','#eefaf6',0,'v11 · 活泼鲜明'),('spring','🌷','春日晴空','#f2f9ff','#c4205f','#14213d',1,'v11 · 明快多彩')]
+THEMES=[('dawn','🌅','晨曦米白','#f6f3ec','#9a6200','#1a1f36',1,'默认浅色'),('parchment','📜','羊皮古卷','#f7efe0','#8c4a12','#261b10',1,'古典羊皮'),
+ ('celadon','🏺','青瓷玉润','#ebf3f0','#1f6e62','#132a26',1,'宋瓷温润'),('mist','☁️','云雾雅灰','#f1f3f7','#3b5998','#1c2434',1,'清雅灰蓝'),
+ ('jade','🍃','翡翠清新','#eaf6f0','#04875a','#0d2a21',1,'清爽护眼'),('amber','☀️','暖阳琥珀','#fbf3e4','#b35f00','#2a1c0c',1,'温暖明亮'),
+ ('sakura','🌸','樱花粉雾','#fcf2f5','#c2306e','#2c1520',1,'柔美轻盈'),('sepia','📔','墨纸书卷','#f4ecd8','#8a5a10','#2b2418',1,'纸书长读'),
+ ('spring','🌷','春日晴空','#f2f9ff','#c4205f','#14213d',1,'明快多彩'),('night','🌌','星空深蓝','#060a1c','#ffcb5c','#edf0fb',0,'经典夜读'),
+ ('walnut','🪵','胡桃书房','#17120e','#e4b26b','#f3ece1',0,'暖木静读'),('ruby','👑','红宝石宫廷','#1c0711','#ffd27a','#fbeef2',0,'庄重华丽'),
+ ('violet','🔮','紫罗兰暮光','#140b28','#ffc76b','#f1ecfb',0,'暮色沉静'),('ocean','🌊','深海青蓝','#031a22','#33e3d9','#e8f7fa',0,'深邃清凉'),
+ ('aurora','🌈','极光霓彩','#050f1a','#3dffb0','#eefaf6',0,'活泼鲜明'),('contrast','🔆','高对比护眼','#0b0a08','#ffd400','#fffaf0',0,'最大对比')]
 THEME_RE='|'.join(t[0] for t in THEMES); THEME_LIGHT=','.join(f'{t[0]}:1' for t in THEMES if t[6])
 def _tsw(k,ic,n,bg,ac,ink,lt,tag): return (f'<button data-theme="{k}" data-bg="{bg}"'+(' data-light="1"' if lt else '')+f' style="--sw:{bg};--sa:{ac};--si:{ink}" aria-label="{n}">'
     f'<span class="pv" aria-hidden="true"><i></i><i></i><i></i><em></em></span><b>{ic} {n}</b><small>{tag}</small></button>')
-HDR='<button class="ibtn hdx" id="plainBtn" title="标记系统：切换/关闭彩色标注" aria-label="标记系统">🖍️</button><button class="ibtn hdx" id="recallBtn" title="背诵模式：遮住必背内容，点击揭开自测" aria-label="背诵模式" aria-pressed="false">🙈</button><button class="ibtn hdx" id="focusBtn" title="专注模式：淡化非重点文字" aria-label="专注模式">🎯</button><button class="ibtn nvh" id="navHide" title="收起顶栏（向上滑动或点顶部小把手可再显示）" aria-label="收起顶栏" aria-controls="topbar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14.5l6-6 6 6"/></svg></button><button class="ibtn" id="tpBtn" title="主题配色 · 标记系统 · 圣经来源" aria-label="主题、标记与圣经来源" aria-expanded="false">🎨</button><div class="tpanel" id="tpanel" hidden><b class="tpt">🎨 主题配色</b><div class="tsw">{tsw}</div><b class="tpt">🖍️ 标记系统（10套风格一键切换）</b><div class="mkseg" role="radiogroup" aria-label="全文标记系统"><button type="button" role="radio" data-mark="highlighter" aria-checked="true">✏️ 水彩荧光<small>水平刷色·柔和层次</small></button><button type="button" role="radio" data-mark="pen" aria-checked="false">✒️ 彩色钢笔<small>零底色·多线钢笔</small></button><button type="button" role="radio" data-mark="logic" aria-checked="false">📐 逻辑导图<small>胶囊枢轴·论证骨架</small></button><button type="button" role="radio" data-mark="flash" aria-checked="false">🧠 闪记层次<small>核心放大·2秒抓取</small></button><button type="button" role="radio" data-mark="classic" aria-checked="false">📜 古典朱批<small>红黑靛蓝·古籍研读</small></button><button type="button" role="radio" data-mark="prism" aria-checked="false">🌈 彩虹卡片<small>六色毛玻璃色卡</small></button><button type="button" role="radio" data-mark="colorink" aria-checked="false">🎨 彩字清韵<small>纯彩字层次·零框线</small></button><button type="button" role="radio" data-mark="underline" aria-checked="false">📏 线条秩序<small>六种几何下划线</small></button><button type="button" role="radio" data-mark="sermon" aria-checked="false">🏛️ 讲台大纲<small>双线核心·框式连接</small></button><button type="button" role="radio" data-mark="pastel" aria-checked="false">🌸 柔雾雅笺<small>轻盈柔雾全胶囊</small></button><button type="button" role="radio" data-mark="off" class="mk-off" aria-checked="false">📄 关闭标记<small>纯净无标注正文</small></button></div><b class="tpt">🎨 标记配色</b><div class="mpseg" role="radiogroup" aria-label="标记配色方案"><button type="button" role="radio" data-mp="fresh" aria-checked="true"><i class="mpd" style="--d1:#f59e0b;--d2:#10b981;--d3:#0ea5e9"></i>🌿 清新森系<small>薄荷·晴空·暖金</small></button><button type="button" role="radio" data-mp="warm" aria-checked="false"><i class="mpd" style="--d1:#d97706;--d2:#e11d48;--d3:#059669"></i>☀️ 暖阳书卷<small>蜂蜜·陶红·鼠尾草</small></button><button type="button" role="radio" data-mp="jewel" aria-checked="false"><i class="mpd" style="--d1:#2563eb;--d2:#059669;--d3:#be123c"></i>💎 宝石典雅<small>宝蓝·翡翠·红宝</small></button><button type="button" role="radio" data-mp="ink" aria-checked="false"><i class="mpd" style="--d1:#475569;--d2:#b45309;--d3:#0f766e"></i>🖋️ 极简雅墨<small>藏蓝·古金·青灰</small></button></div><b class="tpt">📖 圣经来源 · 译本切换</b><div class="bbseg" role="radiogroup" aria-label="经文弹窗圣经来源"><button type="button" role="radio" data-bible="rcuv" aria-checked="true">📘 和合本修订版<small>RCUV 2010 主源</small></button><button type="button" role="radio" data-bible="cuv" aria-checked="false">📗 和合本 CUV<small>经典简体备源</small></button><button type="button" role="radio" data-bible="both" aria-checked="false">📚 双译本对照<small>RCUV + CUV</small></button></div><b class="tpt">📌 顶栏</b><div class="nvseg" role="radiogroup" aria-label="顶栏显示方式"><button type="button" role="radio" data-nav="auto" aria-checked="false">↕️ 自动隐藏<small>下滑收起·上滑出现</small></button><button type="button" role="radio" data-nav="pin" aria-checked="false">📌 始终显示</button><button type="button" role="radio" data-nav="hide" aria-checked="false">🙈 收起<small>点顶部把手再现</small></button></div><b class="tpt">📖 阅读辅助</b><label class="tgl"><input type="checkbox" id="plainChk"> 🖍️ 开启标记 <small>关闭 = 切换至纯净无痕模式</small></label><label class="tgl"><input type="checkbox" id="recallChk"> 🙈 背诵模式 <small>遮住必背与关键词，点开自测</small></label><label class="tgl"><input type="checkbox" id="focusChk"> 🎯 专注模式 <small>淡化非重点，只亮关键句</small></label><label class="tgl"><input type="checkbox" id="lenisChk"> 🌊 惯性滚动 <small>默认关闭：原生滚动最顺</small></label></div>'.format(tsw=''.join(_tsw(*t) for t in THEMES))
+HDR=('''<button class="ibtn nvh" id="navHide" title="收起顶栏（向上滑动或点顶部小把手可再显示）" aria-label="收起顶栏" aria-controls="topbar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14.5l6-6 6 6"/></svg></button>'''
+ '''<button class="ibtn" id="tpBtn" title="设置中心：16主题 · 12×12标记 · 阅读辅助 · 6圣经源" aria-label="设置中心" aria-expanded="false">🎨</button>'''
+ '''<div class="tpanel" id="tpanel" hidden>'''
+ '''<div class="tptabs" role="tablist" aria-label="设置分类">'''
+ '''<button type="button" role="tab" data-tptab="theme" class="on" aria-selected="true">🎨 主题<small>16</small></button>'''
+ '''<button type="button" role="tab" data-tptab="mark" aria-selected="false">🖍️ 标记<small>12×12</small></button>'''
+ '''<button type="button" role="tab" data-tptab="read" aria-selected="false">👁️ 阅读</button>'''
+ '''<button type="button" role="tab" data-tptab="bible" aria-selected="false">📖 圣经<small>6源</small></button>'''
+ '''</div>'''
+ '''<div class="tppane on" data-tppane="theme"><b class="tpt">🎨 16 套精美主题配色（默认浅色·按钮底色即主题色）</b><div class="tsw">{tsw}</div></div>'''
+ '''<div class="tppane" data-tppane="mark" hidden><b class="tpt">🖍️ 12 套标记系统（一键切换）</b><div class="mkseg" role="radiogroup" aria-label="全文标记系统">'''
+ '''<button type="button" role="radio" data-mark="highlighter" aria-checked="true">✏️ 水彩荧光<small>水平刷色·柔和层次</small></button>'''
+ '''<button type="button" role="radio" data-mark="pen" aria-checked="false">✒️ 彩色钢笔<small>零底色·多线钢笔</small></button>'''
+ '''<button type="button" role="radio" data-mark="logic" aria-checked="false">📐 逻辑导图<small>胶囊枢轴·论证骨架</small></button>'''
+ '''<button type="button" role="radio" data-mark="flash" aria-checked="false">🧠 闪记层次<small>核心放大·2秒抓取</small></button>'''
+ '''<button type="button" role="radio" data-mark="classic" aria-checked="false">📜 古典朱批<small>红黑靛蓝·古籍研读</small></button>'''
+ '''<button type="button" role="radio" data-mark="prism" aria-checked="false">🌈 彩虹卡片<small>六色毛玻璃色卡</small></button>'''
+ '''<button type="button" role="radio" data-mark="colorink" aria-checked="false">🎨 彩字清韵<small>纯彩字层次·零框线</small></button>'''
+ '''<button type="button" role="radio" data-mark="underline" aria-checked="false">📏 线条秩序<small>六种几何下划线</small></button>'''
+ '''<button type="button" role="radio" data-mark="sermon" aria-checked="false">🏛️ 讲台大纲<small>双线核心·框式连接</small></button>'''
+ '''<button type="button" role="radio" data-mark="pastel" aria-checked="false">🌸 柔雾雅笺<small>轻盈柔雾全胶囊</small></button>'''
+ '''<button type="button" role="radio" data-mark="ribbon" aria-checked="false">🎗️ 书签色带<small>左竖彩条·渐变柔底</small></button>'''
+ '''<button type="button" role="radio" data-mark="academic" aria-checked="false">🎓 经院批注<small>衬线双线·严谨批注</small></button>'''
+ '''<button type="button" role="radio" data-mark="off" class="mk-off" aria-checked="false">📄 关闭标记<small>纯净无标注正文</small></button>'''
+ '''</div><b class="tpt">🎨 12 套标记配色方案</b><div class="mpseg" role="radiogroup" aria-label="标记配色方案">'''
+ '''<button type="button" role="radio" data-mp="fresh" aria-checked="true"><i class="mpd" style="--d1:#f59e0b;--d2:#10b981;--d3:#0ea5e9"></i>🌿 清新森系</button>'''
+ '''<button type="button" role="radio" data-mp="warm" aria-checked="false"><i class="mpd" style="--d1:#d97706;--d2:#e11d48;--d3:#059669"></i>☀️ 暖阳书卷</button>'''
+ '''<button type="button" role="radio" data-mp="jewel" aria-checked="false"><i class="mpd" style="--d1:#2563eb;--d2:#059669;--d3:#be123c"></i>💎 宝石典雅</button>'''
+ '''<button type="button" role="radio" data-mp="ink" aria-checked="false"><i class="mpd" style="--d1:#475569;--d2:#b45309;--d3:#0f766e"></i>🖋️ 极简雅墨</button>'''
+ '''<button type="button" role="radio" data-mp="morandi" aria-checked="false"><i class="mpd" style="--d1:#5b7a9d;--d2:#a36a76;--d3:#547a67"></i>🌫️ 莫兰迪雾</button>'''
+ '''<button type="button" role="radio" data-mp="sakura" aria-checked="false"><i class="mpd" style="--d1:#d6336c;--d2:#e67700;--d3:#2b8a6e"></i>🌸 樱花春晓</button>'''
+ '''<button type="button" role="radio" data-mp="celadon" aria-checked="false"><i class="mpd" style="--d1:#1f6e62;--d2:#2b6cb0;--d3:#9c6615"></i>🏺 松柏青瓷</button>'''
+ '''<button type="button" role="radio" data-mp="autumn" aria-checked="false"><i class="mpd" style="--d1:#c2410c;--d2:#b45309;--d3:#15803d"></i>🍁 琥珀秋枫</button>'''
+ '''<button type="button" role="radio" data-mp="wisteria" aria-checked="false"><i class="mpd" style="--d1:#7c3aed;--d2:#be185d;--d3:#0284c7"></i>🪻 紫藤暮色</button>'''
+ '''<button type="button" role="radio" data-mp="seasalt" aria-checked="false"><i class="mpd" style="--d1:#0369a1;--d2:#0f766e;--d3:#b45309"></i>🧊 海盐冰蓝</button>'''
+ '''<button type="button" role="radio" data-mp="cinnabar" aria-checked="false"><i class="mpd" style="--d1:#b91c1c;--d2:#166534;--d3:#1d4ed8"></i>🏮 丹朱古卷</button>'''
+ '''<button type="button" role="radio" data-mp="matcha" aria-checked="false"><i class="mpd" style="--d1:#4d7c0f;--d2:#9a3412;--d3:#0e7490"></i>🍵 抹茶竹韵</button>'''
+ '''</div></div>'''
+ '''<div class="tppane" data-tppane="read" hidden>'''
+ '''<b class="tpt">🔠 正文字号</b><div class="rdseg" role="radiogroup" aria-label="正文字号">'''
+ '''<button type="button" role="radio" data-fs="92" aria-checked="false">小<small>92%</small></button>'''
+ '''<button type="button" role="radio" data-fs="100" aria-checked="true">标准<small>100%</small></button>'''
+ '''<button type="button" role="radio" data-fs="110" aria-checked="false">大<small>110%</small></button>'''
+ '''<button type="button" role="radio" data-fs="120" aria-checked="false">特大<small>120%</small></button>'''
+ '''</div><b class="tpt">↕️ 行距与版宽</b><div class="rdseg rdseg3" role="radiogroup" aria-label="行距松紧">'''
+ '''<button type="button" role="radio" data-lh="compact" aria-checked="false">紧凑<small>1.65</small></button>'''
+ '''<button type="button" role="radio" data-lh="comfort" aria-checked="true">舒适<small>1.86</small></button>'''
+ '''<button type="button" role="radio" data-lh="loose" aria-checked="false">宽松<small>2.08</small></button>'''
+ '''</div><div class="rdseg rdseg2" role="radiogroup" aria-label="阅读宽度">'''
+ '''<button type="button" role="radio" data-width="full" aria-checked="true">🖥️ 全宽 100%<small>铺满屏幕·默认</small></button>'''
+ '''<button type="button" role="radio" data-width="book" aria-checked="false">📖 居中书卷<small>960px 精排</small></button>'''
+ '''</div><b class="tpt">📌 顶栏与折叠区块</b><div class="nvseg" role="radiogroup" aria-label="顶栏显示方式">'''
+ '''<button type="button" role="radio" data-nav="auto" aria-checked="false">↕️ 自动<small>下滑收起</small></button>'''
+ '''<button type="button" role="radio" data-nav="pin" aria-checked="false">📌 常驻</button>'''
+ '''<button type="button" role="radio" data-nav="hide" aria-checked="false">🙈 收起</button>'''
+ '''</div><div class="rdseg rdseg2"><button type="button" id="dxExpandAll">📂 展开本页折叠</button><button type="button" id="dxCollapseAll">📁 收起本页折叠</button></div>'''
+ '''<b class="tpt">✨ 阅读辅助开关</b>'''
+ '''<label class="tgl"><input type="checkbox" id="plainChk"> 🖍️ 开启全文标记 <small>关闭 = 纯净无痕模式</small></label>'''
+ '''<label class="tgl"><input type="checkbox" id="focusChk"> 🎯 专注重点 <small>淡化非重点，只亮关键句</small></label>'''
+ '''<label class="tgl"><input type="checkbox" id="progChk"> 📊 阅读进度条 <small>页面顶部彩色阅读进度</small></label>'''
+ '''<label class="tgl"><input type="checkbox" id="lenisChk"> 🫧 柔和惯性滚动 <small>桌面端轻柔飘浮滚动</small></label>'''
+ '''</div>'''
+ '''<div class="tppane" data-tppane="bible" hidden><b class="tpt">📖 6 个圣经来源 · 一键切换（点击任意经文生效）</b><div class="bbseg" role="radiogroup" aria-label="经文弹窗圣经来源">'''
+ '''<button type="button" role="radio" data-bible="rcuv" aria-checked="true">📘 和合本修订版 2010<small>RCUV 本地秒开 · 默认</small></button>'''
+ '''<button type="button" role="radio" data-bible="cuv" aria-checked="false">📗 经典和合本 CUV<small>简体和合本 · 本地秒开</small></button>'''
+ '''<button type="button" role="radio" data-bible="both" aria-checked="false">📚 修订版 + 和合本<small>中文双译本对照 · 本地</small></button>'''
+ '''<button type="button" role="radio" data-bible="cunps" aria-checked="false">🌐 新标点和合本 1988<small>Bolls 线上源 · 自动兜底</small></button>'''
+ '''<button type="button" role="radio" data-bible="fhl" aria-checked="false">🏛️ 信望爱 RCUV 线上<small>FHL 线上源 · 自动兜底</small></button>'''
+ '''<button type="button" role="radio" data-bible="rcuv_esv" aria-checked="false">🌍 中文修订版 + ESV<small>中英双语对照 · 自动兜底</small></button>'''
+ '''</div><p class="tpnote">💡 本地内置 1,036 章完整经文秒开；线上源自动缓存，网络受限时无缝兜底至本地 RCUV/CUV，确保 100% 可弹出。</p></div>'''
+ '''</div>''').format(tsw=''.join(_tsw(*t) for t in THEMES))
 TAGRE=re.compile(r'(<[^>]+>)')
 VOID={'br','img','input','meta','link','hr','wbr','source','col','area'}
 SKIPT={'a','cite','svg','script','style','textarea','button','code','pre','title','h2','h3','h4','h5','summary','th'}
@@ -265,7 +337,7 @@ def fab(fn):
 PROVN={'cci':'📘📗📕 三项联合信条与三大信经原文<b>逐字</b>引自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《赞美诗集·信条》</a>（中国改革宗教会）；构建时逐条与已存档的在线原文比对。每段原文右上角「原文 ↗」直达对应在线页面；上标数字为原脚注，其后为经文出处。',
  'liu':'📜 「全景要义」为 刘道顺 牧师《新旧约圣经全景》（房角石）的要义转述（经授权转载），引号内短语为原书用语；与三项联合信条需要校准之处以 🧭 标出。原文全文见 <a href="liu.html">📖 全景·原文全书</a>（76 篇逐字）。',
  'cuv':'📖 页内整段经文：《新标点和合本》简体（eBible.org cmn-cu89s，标注 Public Domain）。'}
-VNOTE='<div class="srci" data-vnote>🔍 点按带下划点线的经文出处（含单节、跨节、整章如「创3」及多章如「创1-2」）即弹出完整经文：默认 <b>和合本修订版 2010</b>（RCUV · 信望爱站），可在右上角 <b>🎨 主题面板</b>随时切换 <b>和合本 CUV</b> 或 <b>双译本对照</b>，并具备多源自动兜底。再点一次、点空白处或按 Esc 关闭。</div>'
+VNOTE='<div class="srci" data-vnote>🔍 点按带下划点线的经文出处（含单节、跨节、单章书如「犹24-25」、整章如「创3」及多章如「创1-2」）即弹出完整经文：默认 <b>和合本修订版 2010</b>（RCUV），可在右上角 <b>🎨 设置面板 → 圣经</b>随时切换 <b>6 个圣经来源</b>（本地 RCUV / 本地 CUV / 双译本 / Bolls 新标点 / 信望爱线上 / 中英 ESV 对照），多源自动兜底永不失败。再点一次、点空白处或按 Esc 关闭。</div>'
 def prov(h): return f'<!--PV-->{h}<!--/PV-->'
 def provsec(content):
     bl=[];[bl.append(x) for x in re.findall(r'<!--PV-->(.*?)<!--/PV-->',content,flags=re.S) if x not in bl]
@@ -299,9 +371,9 @@ def page(fn,title,content,extra_head='',scripts='',cv=True,omit_prov=False):
         cb=(cb[0]+'<div class="gsw" role="navigation" aria-label="文体对照页切换"><b>📚 文体对照：</b>'+''.join(f'<a href="{f}" class="{"on" if f==fn else ""}">{i} {t.replace("对照","")}</a>' for f,i,t,d in gl)+'</div>',cb[1])
     return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)} · 整本圣经 欧陆改革宗研读 {V}</title><meta name="description" content="整本圣经解读：救赎历史、圣约神学、时间线、诸王、地理、66卷逐卷、三大信经与三项联合信条（欧陆改革宗）。GROKstudy {V} {DATE}">
-<meta name="theme-color" content="#070b1a"><meta name="wb-version" content="{V}-{DATE}">
+<meta name="theme-color" content="#f6f3ec"><meta name="wb-version" content="{V}-{DATE}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
-<script>(function(){{try{{var d=document.documentElement,L=localStorage,t=L.getItem('wb-theme');if(t==='light')t='dawn';if(!t||t==='dark'||!/^({THEME_RE})$/.test(t))t='night';d.dataset.theme=t;if({{{THEME_LIGHT}}}[t])d.classList.add('light');var mk=L.getItem('wb-mark');if(mk==='full')mk='highlighter';else if(mk==='min')mk='pen';else if(mk==='mem')mk='flash';if(!/^(highlighter|pen|logic|flash|classic|prism|colorink|underline|sermon|pastel|off)$/.test(mk||''))mk=(L.getItem('wb-plain')==='1'?'off':'highlighter');d.dataset.mark=mk;if(mk==='off')d.classList.add('plain');var mp=L.getItem('wb-markpal');if(!/^(fresh|warm|jewel|ink)$/.test(mp||''))mp='fresh';d.dataset.markpal=mp;var bb=L.getItem('wb-bible');if(!/^(rcuv|cuv|both)$/.test(bb||''))bb='rcuv';d.dataset.bible=bb;if(L.getItem('wb-focus')==='1')d.classList.add('focus');if(L.getItem('wb-recall')==='1')d.classList.add('recall');var nv=L.getItem('wb-nav');if(!/^(auto|pin|hide)$/.test(nv||''))nv='auto';d.dataset.nav=nv;if(nv==='hide')d.classList.add('navhid');var w=L.getItem('wb-tocw');if(w)d.style.setProperty('--toc',w+'px')}}catch(e){{}}}})()</script>
+<script>(function(){{try{{var d=document.documentElement,L=localStorage,t=L.getItem('wb-theme');if(t==='light')t='dawn';else if(t==='dark')t='night';if(!t||!/^({THEME_RE})$/.test(t))t='dawn';d.dataset.theme=t;if({{{THEME_LIGHT}}}[t])d.classList.add('light');var mk=L.getItem('wb-mark');if(mk==='full')mk='highlighter';else if(mk==='min')mk='pen';else if(mk==='mem')mk='flash';if(!/^(highlighter|pen|logic|flash|classic|prism|colorink|underline|sermon|pastel|ribbon|academic|off)$/.test(mk||''))mk=(L.getItem('wb-plain')==='1'?'off':'highlighter');d.dataset.mark=mk;if(mk==='off')d.classList.add('plain');var mp=L.getItem('wb-markpal');if(!/^(fresh|warm|jewel|ink|morandi|sakura|celadon|autumn|wisteria|seasalt|cinnabar|matcha)$/.test(mp||''))mp='fresh';d.dataset.markpal=mp;var bb=L.getItem('wb-bible');if(!/^(rcuv|cuv|both|cunps|fhl|rcuv_esv)$/.test(bb||''))bb='rcuv';d.dataset.bible=bb;var fs=L.getItem('wb-fs');if(/^(92|100|110|120)$/.test(fs||''))d.dataset.fs=fs;var lh=L.getItem('wb-lh');if(/^(compact|comfort|loose)$/.test(lh||''))d.dataset.lh=lh;var wd=L.getItem('wb-width');if(/^(full|book)$/.test(wd||''))d.dataset.width=wd;if(L.getItem('wb-prog')==='0')d.classList.add('noprog');if(L.getItem('wb-focus')==='1')d.classList.add('focus');var nv=L.getItem('wb-nav');if(!/^(auto|pin|hide)$/.test(nv||''))nv='auto';d.dataset.nav=nv;if(nv==='hide')d.classList.add('navhid');var w=L.getItem('wb-tocw');if(w)d.style.setProperty('--toc',w+'px')}}catch(e){{}}}})()</script>
 <script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":"*.html"}},"eagerness":"moderate"}}]}}</script>
 <link rel="stylesheet" href="assets/css/app.css?v={V}"><link rel="stylesheet" href="assets/css/mm.css?v={V}">{extra_head}</head>
 <body data-mer="assets/vendor/mermaid.min.js"><div class="aurora"></div><div class="prog"></div>
