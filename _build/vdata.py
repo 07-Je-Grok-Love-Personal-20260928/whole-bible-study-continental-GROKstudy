@@ -2,6 +2,7 @@
 import json,os,re
 import vref
 RAW='/workspace/wb/src/rcuv/raw/'
+RAW2='/workspace/rcuv_raw/'
 CUV_TXT='/workspace/wb/cuv/cmn-cu89s_vpl.txt'
 _CUV={'SOL':'SNG','EZE':'EZK','JOE':'JOL','NAH':'NAM','MAR':'MRK','JOH':'JHN','PHI':'PHP','JAM':'JAS','1JO':'1JN','2JO':'2JN','3JO':'3JN'}
 T2S=str.maketrans({'裏':'里','羣':'群','徵':'征','鈎':'钩','摺':'折'})
@@ -47,6 +48,8 @@ def run(site):
     # Collect ALL needed (book, ch) chapters (for both verse-level and whole/multi-chapter refs)
     chs=set()
     need_v={}
+    for code,chmap in vref.VC.items():
+        for c in chmap: chs.add((code,c))
     for code,c1,v1,c2,v2 in vref.REFS:
         for c in range(c1,c2+1):
             chs.add((code,c))
@@ -60,6 +63,7 @@ def run(site):
     raw={}; miss_ch=[]
     for b,c in sorted(chs):
         f=f'{RAW}{b}.{c}.json'
+        if not os.path.exists(f): f=f'{RAW2}{b}.{c}.json'
         if os.path.exists(f):
             d={}; dp=0
             for r in json.load(open(f))['record']:

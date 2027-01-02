@@ -85,7 +85,7 @@ function mergeChapters(parts){
   return any?out:null;
 }
 
-function parse(s){const m=s.match(/^(\w+)\.(\d+)\.(\d+)(?:-(\d+)\.(\d+))?$/);if(!m)return null;const c1=+m[2],v1=+m[3];return{b:m[1],c1,v1,c2:m[4]?+m[4]:c1,v2:m[5]?+m[5]:v1}}
+function parse(s){let m=s.match(/^(\w+)\.(\d+)\.(\d+)(?:-(\d+)\.(\d+))?$/);if(m){const c1=+m[2],v1=+m[3];return{b:m[1],c1,v1,c2:m[4]?+m[4]:c1,v2:m[5]?+m[5]:v1}}m=s.match(/^(\w+)\.(\d+)(?::(\d+)(?:-(\d+))?)?$/);if(m){const c1=+m[2],v1=m[3]?+m[3]:0,v2=m[4]?+m[4]:v1;return{b:m[1],c1,v1,c2:c1,v2}}return null}
 function title(r){const n=BN[r.b]||r.b;if(!r.v1)return n+' '+r.c1+(r.c2!==r.c1?'–'+r.c2:'')+(r.b==='PSA'?' 篇':' 章');return n+' '+r.c1+':'+r.v1+(r.c2!==r.c1?'–'+r.c2+':'+r.v2:(r.v2!==r.v1?'–'+r.v2:''))}
 function url(r,ch){const c=ch||r.c1;return'https://bible.fhl.net/new/read.php?VERSION1=rcuv&strongflag=0&TABFLAG=1&chineses='+encodeURIComponent(SH[r.b]||r.b)+'&chap='+c+'&gb=1'}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -337,7 +337,7 @@ function close(focus){
 }
 
 function act(el,e){e.preventDefault();e.stopPropagation();if(el===cur){close();return}el._px=e.clientX!=null&&e.detail?e.clientX:null;el._py=e.clientY;open(el)}
-document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.bvr[data-r]');if(el){act(el,e);return}if(pop&&!pop.hidden&&!pop.contains(e.target)&&!(e.target.closest&&e.target.closest('#tpanel,#tpBtn,#navTab')))close()},true);
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.bvr[data-r],.cmm-tile[data-r]');if(el){if(el.closest('.cmm-mask'))return;act(el,e);return}if(pop&&!pop.hidden&&!pop.contains(e.target)&&!(e.target.closest&&e.target.closest('#tpanel,#tpBtn,#navTab')))close()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){close(true);return}const el=e.target.closest&&e.target.closest('.bvr[data-r]');if(el&&(e.key==='Enter'||e.key===' ')){act(el,e)}});
 addEventListener('scroll',()=>{if(!cur||raf)return;raf=requestAnimationFrame(()=>{raf=0;place()})},{passive:true});
 addEventListener('resize',()=>{if(cur)place()},{passive:true});

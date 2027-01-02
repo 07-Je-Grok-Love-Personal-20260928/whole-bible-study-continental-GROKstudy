@@ -133,11 +133,11 @@ def sources():
     return page('sources.html','资料来源',''.join(c))
 
 def sitemap():
-    c = [f'''<section class="hero reveal"><div class="chips"><span class="chip g">🗺️ 全站导航地图</span><span class="chip">7 大主题 · {len(PAGES)} 个页面</span><span class="chip">66 卷书 · 31 专题 · 76 篇全景原文</span></div>
+    c = [f'''<section class="hero reveal"><div class="chips"><span class="chip g">🗺️ 全站导航地图</span><span class="chip">8 大主题 · {len(PAGES)} 个页面</span><span class="chip">66 卷书 · 31 专题 · 76 篇全景原文</span></div>
 <h1>全站导航地图：<em>一眼看懂整套研读系统</em></h1>
-<p class="lead">把全站 <b>7 大主题、{len(PAGES)} 个核心页面</b>与 <b>66 卷圣经书卷</b>收拢在一张可视化地图里——无论你从哪一页进来，都能一秒定位并直达目标。</p></section>''']
+<p class="lead">把全站 <b>8 大主题、{len(PAGES)} 个核心页面</b>与 <b>66 卷圣经书卷</b>收拢在一张可视化地图里——无论你从哪一页进来，都能一秒定位并直达目标。</p></section>''']
 
-    c.append(h2('arch','🧭','全站七大主题架构图'))
+    c.append(h2('arch','🧭','全站八大主题架构图'))
     c.append(mer('''flowchart TB
   ROOT["📖 整本圣经 · 欧陆改革宗研读"]
   G1["① 📚 66<br/>66卷书 · 速查总表 · 正典说明"]
@@ -155,9 +155,9 @@ def sitemap():
   style G4 fill:#2e1f4d,stroke:#b78cff,color:#fff
   style G5 fill:#3b2416,stroke:#ff9f43,color:#fff
   style G6 fill:#183a4a,stroke:#2dd4bf,color:#fff
-  style G7 fill:#2a2e3f,stroke:#94a3b8,color:#fff''','全站七大主题总览架构：从 66 卷书根基出发，横向贯穿全景、基督、文体、专题、信条与资料'))
+  style G7 fill:#2a2e3f,stroke:#94a3b8,color:#fff''','全站八大主题总览架构：从 66 卷书根基出发，横向贯穿全景、基督、文体、专题、信条与资料'))
 
-    c.append(h2('groups','🗂️','七大主题全页面导航卡'))
+    c.append(h2('groups','🗂️','八大主题全页面导航卡'))
     gcols = ['#ffcb5c','#3ee0a1','#ff6b6b','#b78cff','#5cc8ff','#f472b6','#2dd4bf']
     cards_html = []
     for idx, (g, gn, gi, ps) in enumerate(GROUPS):

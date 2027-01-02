@@ -24,6 +24,8 @@ out['panorama.html']=p_liu.build()
 import p_reader
 out.update(p_reader.build())
 out.update(p_topics.build_all())
+import p_mm66
+out.update(p_mm66.build_all())
 out['sitemap.html']=p_misc.sitemap()
 out['guide.html']=p_misc.guide()
 out['sources.html']=p_misc.sources()  # last: counts every verified quote (harmony/acts add some)

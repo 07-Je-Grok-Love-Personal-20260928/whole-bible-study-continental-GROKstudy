@@ -1,5 +1,7 @@
 from lib import *
 from books import *
+MM_PAGE={'law':'mm-law.html','hist':'mm-history.html','poet':'mm-poetry.html','majp':'mm-major-prophets.html','minp':'mm-minor-prophets.html','gosp':'mm-gospels.html','acts':'mm-acts.html','paul':'mm-paul.html','gen':'mm-general.html','rev':'mm-revelation.html'}
+
 def filters(keys,target):
     return f'<div class="filters" data-target="{target}"><button class="on" data-cat="all">全部</button><button data-cat="ot">📜 旧约</button><button data-cat="nt">✝️ 新约</button>'+''.join(f'<button data-cat="{k}">{CATS[k][2]} {CATS[k][0]}</button>' for k in keys)+'<input placeholder="🔍 搜索书卷/主题/经文…" aria-label="搜索书卷"><button data-expand=".bk details" data-state="closed">全部展开</button></div>'
 HOW='<div class="grid g3">'+co('core','<p>每卷先看<b class="k">前因后果</b>与<b class="k">结构图</b>（彩色条按章数比例绘制），再读<b class="k">📜 全景要义</b>（刘道顺《新旧约圣经全景》一卷一句）、背景、目的与基督中心；卷末用<b class="k">核心三要点 · 口诀</b>收束。</p>','先抓骨架')+co('trap','<p>每卷都有<span class="uw">易错点</span>：常见误读、异端或断章取义——这是改革宗正统与其他读法分歧最多的地方。</p>','再避陷阱')+co('conf','<p>卷末<span class="cx">认信连接</span>展开三项联合信条原文，把经文与教义连在一起。</p>','后连信条')+'</div>'+legend_box()
