@@ -39,7 +39,7 @@ _INLINE_SKIP_TAGS = frozenset({'a', 'mark', 'sup', 'sub', 'kbd', 'abbr'})
 _SKIP_ANCESTOR_CLS = re.compile(
     r'\b(bgnote|bmeta|meta|small|sub|cap|note-meta|src|srcline|bchips|chips|'
     r'refs|cite|tpanel|toc|tocbody|mm|legend-em|lgmini|srcl|srcft|fab|nav|'
-    r'gsw|crumbs|bm-bar|filters|hero-sub|vp-tabs|mersvg|kcheat|ft-brand)\b'
+    r'gsw|crumbs|bm-bar|filters|hero-sub|vp-tabs|mersvg|kcheat|ft-brand|c60-vis|c60-svg)\b'
 )
 
 _INLINE_MARK_CLS = re.compile(

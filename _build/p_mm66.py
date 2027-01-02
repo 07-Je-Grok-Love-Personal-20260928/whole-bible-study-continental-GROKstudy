@@ -174,7 +174,7 @@ def build_hub():
         )
         cards.append(
             f'<article class="cmm-gcard" data-cat="{cat}" data-test="{test}">'
-            f'<div class="cmm-ghd"><span class="cmm-gic">{ic}</span><div><h3><a href="{fn}">{pnum} {name}</a></h3>'
+            f'<div class="cmm-ghd"><span class="cmm-gic">{ic}</span><div><h3><a href="{fn}">{PNUM[fn]} {name}</a></h3>'
             f'<p class="cmm-gmeta">{len(bks)} 卷 · {ch_sum} 章 · {E(desc)}</p></div>'
             f'<a class="cmm-go" href="{fn}">进入 →</a></div>'
             f'<div class="cmm-bpills">{pills}</div>'

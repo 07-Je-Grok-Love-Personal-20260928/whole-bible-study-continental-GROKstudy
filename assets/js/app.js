@@ -442,7 +442,7 @@ inp&&inp.addEventListener('input',apply);
       });
       if (cntEl) cntEl.textContent = String(shown);
       // Hide empty section blocks when filtering
-      document.querySelectorAll('.ob-bgrid,.ob-agrid,.c60-grid').forEach(function(g){
+      document.querySelectorAll('.ob-bgrid,.ob-agrid,.c60-grid,.c60-vgrid').forEach(function(g){
         var any = !!g.querySelector(sel + ':not([hidden])');
         g.hidden = !any;
         var prev = g.previousElementSibling;
@@ -518,4 +518,32 @@ inp&&inp.addEventListener('input',apply);
     else if (e.key === 'ArrowLeft' && grp.length > 1) showAt(cur - 1);
     else if (e.key === 'ArrowRight' && grp.length > 1) showAt(cur + 1);
   });
+})();
+
+
+/* v25: 1-Click Fullscreen Native SVG/HTML Chart Focus Modal */
+(function(){
+  var exps = document.querySelectorAll('.c60-exp[data-c60-expand]');
+  if (!exps.length) return;
+  var modal = document.createElement('div');
+  modal.className = 'c60-modal'; modal.hidden = true; modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true');
+  modal.innerHTML = '<div class="c60-mbox"><div class="c60-mtop"><b class="c60-mcap"></b><button type="button" class="c60-mclose">✕ 关闭</button></div><div class="c60-mbody"></div></div>';
+  document.body.appendChild(modal);
+  var mcap = modal.querySelector('.c60-mcap'), mbody = modal.querySelector('.c60-mbody');
+  function closeM(){ modal.hidden = true; document.body.style.overflow = ''; mbody.innerHTML = ''; }
+  exps.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = document.getElementById(btn.getAttribute('data-c60-expand'));
+      if (!card) return;
+      var num = card.querySelector('.ob-no'), ttl = card.querySelector('.c60-title'), vis = card.querySelector('.c60-vis'), note = card.querySelector('.c60-note');
+      mcap.textContent = (num ? num.textContent + ' · ' : '') + (ttl ? ttl.textContent : '');
+      mbody.innerHTML = '';
+      if (vis) mbody.appendChild(vis.cloneNode(true));
+      if (note) mbody.appendChild(note.cloneNode(true));
+      modal.hidden = false; document.body.style.overflow = 'hidden';
+    });
+  });
+  modal.querySelector('.c60-mclose').addEventListener('click', closeM);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeM(); });
+  document.addEventListener('keydown', function(e){ if (!modal.hidden && e.key === 'Escape') closeM(); });
 })();

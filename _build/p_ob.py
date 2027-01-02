@@ -98,8 +98,7 @@ def _book_links(en_list):
 
 def build_overview_66():
     c = []
-    c.append('<div class="hero"><h1><span class="ic">📖</span> 66卷一句话速览（双语图解）</h1>'
-             '<p class="sub">完整保留 <b>OverviewBible</b> 原版英文一句话精要与 66 卷专属图标，配中文书卷核心与一键直达精读页 / 记忆地图。</p></div>')
+    c.append('<div class="hero"><h1><span class="ic">📖</span> 66卷一句话速览（双语图解）</h1></div>')
 
     # Filter & search toolbar
     cat_btns = [
@@ -153,24 +152,12 @@ def build_overview_66():
             )
         c.append('<div class="ob-bgrid">' + ''.join(cards) + '</div>')
 
-    c.append('<!--PV-->本页英文一句话精要、作者简介、趣闻与 66 卷书卷图标均采自 <a href="https://overviewbible.com/books-of-the-bible/" target="_blank" rel="noopener">OverviewBible — All 66 Books of the Bible in Easy, One-Sentence Summaries</a>（Jeffrey Kranz 编著，保留原始英文与原版书卷图标并本地化保存以保证稳定加载），并补充中文书卷对应与站内精读/记忆地图跳转。<!--/PV-->')
+    c.append('<!--PV-->完整保留 OverviewBible 原版英文一句话精要与 66 卷专属图标，配中文书卷核心与一键直达精读页 / 记忆地图。本页英文一句话精要、作者简介、趣闻与 66 卷书卷图标均采自 <a href="https://overviewbible.com/books-of-the-bible/" target="_blank" rel="noopener">OverviewBible — All 66 Books of the Bible in Easy, One-Sentence Summaries</a>（Jeffrey Kranz 编著，保留原始英文与原版书卷图标并本地化保存以保证稳定加载），并补充中文书卷对应与站内精读/记忆地图跳转。<!--/PV-->')
     return page('overview-66.html', '66卷一句话速览（双语图解）', ''.join(c))
 
 def build_bible_authors():
     c = []
-    c.append('<div class="hero"><h1><span class="ic">✍️</span> 35位圣经作者图谱（双语人物肖像）</h1>'
-             '<p class="sub">完整保留 <b>OverviewBible</b> 原版英文人物传记与 35 位传统圣经作者肖像插画，辅以欧陆改革宗圣约导读与执笔书卷直达链接。</p></div>')
-
-    # Top overview charts (click to zoom lightbox!)
-    c.append(h2('au-charts', '🖼️', '全本圣经作者总览图（点击高清放大）'))
-    c.append('<div class="ob-chart-pair">'
-             '<figure class="ob-fig lb-trig" data-lb-src="assets/img/ob/authors/authors-whiteboard.webp" data-lb-title="Authors of the Bible — Whiteboard Overview（35位圣经作者手绘总览）">'
-             '<img src="assets/img/ob/authors/authors-whiteboard.webp" alt="Authors of the Bible Whiteboard" width="1024" height="601" loading="lazy" decoding="async">'
-             '<figcaption><b>圣经作者手绘总览图</b> · 点击放大查看 ↗</figcaption></figure>'
-             '<figure class="ob-fig lb-trig" data-lb-src="assets/img/ob/authors/authors-chart.webp" data-lb-title="The Traditional Authors of the Bible Infographic（圣经传统作者全景信息长图）">'
-             '<img src="assets/img/ob/authors/authors-chart.webp" alt="Authors of the Bible Infographic" width="1200" height="5892" loading="lazy" decoding="async" class="ob-tall-thumb">'
-             '<figcaption><b>35位圣经传统作者全景长图</b> · 点击放大浏览完整长图 ↗</figcaption></figure>'
-             '</div>')
+    c.append('<div class="hero"><h1><span class="ic">✍️</span> 35位圣经作者图谱（双语人物肖像）</h1></div>')
 
     # Filter toolbar
     fbtns = ''.join(f'<button type="button" class="ob-fb{" on" if k=="all" else ""}" data-f="{k}">{lbl}</button>' for k, lbl in ROLE_FILTERS)
@@ -210,13 +197,12 @@ def build_bible_authors():
             )
         c.append('<div class="ob-agrid">' + ''.join(cards) + '</div>')
 
-    c.append('<!--PV-->本页 35 位传统圣经作者英文传记、人物插画肖像与作者总览信息图均采自 <a href="https://overviewbible.com/authors-who-wrote-bible/" target="_blank" rel="noopener">OverviewBible — Who Wrote the Bible? Meet the 35 (Traditional) Authors</a>（保留原始英文与人物肖像并本地化存储），并按欧陆改革宗圣约神学立场补充中文导读与站内 66 卷书直达链接。注：部分书卷（如约伯记、士师记、希伯来书等）作者传统虽有不同考证，正典权威仍唯独建立在圣灵默示之上（提后3:16；比利时信条第3–5条）。<!--/PV-->')
+    c.append('<!--PV-->完整保留 OverviewBible 原版英文人物传记与 35 位传统圣经作者肖像插画，辅以欧陆改革宗圣约导读与执笔书卷直达链接。本页 35 位传统圣经作者英文传记与人物插画肖像均采自 <a href="https://overviewbible.com/authors-who-wrote-bible/" target="_blank" rel="noopener">OverviewBible — Who Wrote the Bible? Meet the 35 (Traditional) Authors</a>（保留原始英文与人物肖像并本地化存储），并按欧陆改革宗圣约神学立场补充中文导读与站内 66 卷书直达链接。注：部分书卷（如约伯记、士师记、希伯来书等）作者传统虽有不同考证，正典权威仍唯独建立在圣灵默示之上（提后3:16；比利时信条第3–5条）。<!--/PV-->')
     return page('bible-authors.html', '35位圣经作者图谱（双语）', ''.join(c))
 
 def build_overview_visuals():
     c = []
-    c.append('<div class="hero"><h1><span class="ic">🎨</span> OverviewBible 精选图谱与圣经数据</h1>'
-             '<p class="sub">精选挖掘 <b>OverviewBible</b> 站内最具教学价值的可视化图谱：旧约五大文体图标、新约手绘白板、以色列十二支派长图、66 卷英文圣经字数排行与圣经冷知识精选。</p></div>')
+    c.append('<div class="hero"><h1><span class="ic">🎨</span> OverviewBible 精选图谱与圣经数据</h1></div>')
 
     # 1. OT 5 Divisions Icons
     c.append(h2('ov-otdiv', '⚖️', '旧约五大文体结构图标（Old Testament Divisions）'))
@@ -285,7 +271,7 @@ def build_overview_visuals():
         fcards.append(f'<div class="ob-fcard"><h4>{E(f["h_en"])}</h4><p>{E(f["p_en"])}</p></div>')
     c.append('<div class="ob-fgrid">' + ''.join(fcards) + '</div>')
 
-    c.append('<!--PV-->本页精选图谱、旧约五大文体图标、66卷字数统计与英文圣经知识均采自 <a href="https://overviewbible.com/" target="_blank" rel="noopener">OverviewBible</a>（包含 <a href="https://overviewbible.com/old-testament-books/" target="_blank" rel="noopener">Old Testament Books</a>、<a href="https://overviewbible.com/new-testament-books/" target="_blank" rel="noopener">New Testament Books</a>、<a href="https://overviewbible.com/12-tribes-israel/" target="_blank" rel="noopener">12 Tribes of Israel</a>、<a href="https://overviewbible.com/word-counts-books-of-bible/" target="_blank" rel="noopener">Word Counts of the Bible</a> 与 <a href="https://overviewbible.com/bible-facts/" target="_blank" rel="noopener">Bible Facts</a>），所有图像均已本地化保存并优化加载。<!--/PV-->')
+    c.append('<!--PV-->精选挖掘 OverviewBible 站内最具教学价值的可视化图谱：旧约五大文体图标、新约手绘白板、以色列十二支派长图、66 卷英文圣经字数排行与圣经知识精选。本页资料均采自 <a href="https://overviewbible.com/" target="_blank" rel="noopener">OverviewBible</a>（包含 <a href="https://overviewbible.com/old-testament-books/" target="_blank" rel="noopener">Old Testament Books</a>、<a href="https://overviewbible.com/new-testament-books/" target="_blank" rel="noopener">New Testament Books</a>、<a href="https://overviewbible.com/12-tribes-israel/" target="_blank" rel="noopener">12 Tribes of Israel</a>、<a href="https://overviewbible.com/word-counts-books-of-bible/" target="_blank" rel="noopener">Word Counts of the Bible</a> 与 <a href="https://overviewbible.com/bible-facts/" target="_blank" rel="noopener">Bible Facts</a>），所有图像均已本地化保存并优化加载。<!--/PV-->')
     return page('overview-visuals.html', 'OverviewBible 精选图谱与圣经数据', ''.join(c))
 
 def build_all():

@@ -129,7 +129,7 @@ def sources():
     c.append(table(['用途','来源','用在'],[['经节数（66 卷，31,102 节）','<a href="https://www.biblesupersearch.com/2019/02/the-number-of-verses-in-the-bible/" target="_blank" rel="noopener">Bible SuperSearch：The Number of Verses in the Bible（2019，KJV 分节）</a>','<a href="stats.html">圣经统计</a>'],
       ['旧约在新约中的引用（224 / 295 / 352 节 / 278 节）','<a href="https://thirdmill.org/articles/rog_nicole/rog_nicole.NT_OT.html" target="_blank" rel="noopener">Roger Nicole, “New Testament Use of the Old Testament” (1958)</a>','<a href="stats.html">圣经统计</a>'],
       ['66卷一句话速览、35位传统作者与图谱（英文原文 + 图标肖像）','<a href="https://overviewbible.com/" target="_blank" rel="noopener">OverviewBible（books-of-the-bible / authors-who-wrote-bible / 12-tribes-israel / word-counts）</a>','<a href="overview-66.html">1.4 66卷一句话速览</a> · <a href="bible-authors.html">1.5 35位圣经作者</a> · <a href="overview-visuals.html">8.4 OverviewBible图谱</a>'],
-      ['60张圣经图表精编（知识库优化版）','<a href="https://app.yinxiang.com/fx/4034648e-45d9-4b5b-8520-e222b96c3715" target="_blank" rel="noopener">用户个人知识库《05_60张圣经图表》（印象笔记公开页）</a>','<a href="bible-charts-60.html">3.9 60张圣经图表</a>'],
+      ['64张圣经图表精编（原生矢量重绘版）','<a href="https://app.yinxiang.com/fx/4034648e-45d9-4b5b-8520-e222b96c3715" target="_blank" rel="noopener">用户个人知识库《05_60张圣经图表》（印象笔记公开页）</a>','<a href="bible-charts-60.html">3.9 60张圣经图表</a>'],
       ['四福音独有材料比例（约值）','B. F. Westcott, <i>An Introduction to the Study of the Gospels</i> (1860)','<a href="gospels.html">四福音对照</a>'],
       ['基督生平年代（AD 30 / AD 33）','保守派年代学；Harold W. Hoehner, <i>Chronological Aspects of the Life of Christ</i> (1977)','<a href="life-of-christ.html">基督生平</a>']]))
     return page('sources.html','资料来源',''.join(c))

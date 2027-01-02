@@ -1,5 +1,5 @@
 import json,re,html
-V='v24'; DATE='2027-01-02'
+V='v25'; DATE='2027-01-02'
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 CCI=os.path.join(HERE,'data','cci')+'/'
@@ -34,14 +34,14 @@ def conflabel(s):
     h,n=s[2:].split('.'); return f'多特{["一","二","三四","五"][int(h)]}·{n}'
 GROUPS=[('1','66','📚',[('index.html','📚','66卷书','书架·逐卷13项解读'),('books-matrix.html','🧭','66卷速查总表','一表看全·基督·圣约·钥节'),('canon-guide.html','📜','正典与使用说明','本书说明·十类速览·正典排列·出处'),('overview-66.html','📖','66卷一句话速览','OverviewBible双语·书卷图标·英文原文'),('bible-authors.html','✍️','35位圣经作者','OverviewBible双语·人物肖像·执笔书卷')]),
  ('2','记忆','🗺️',[('memory-maps.html','🗺️','66卷记忆总览','多级筛选·全本1189章瞬搜·十大文体入口'),('mm-law.html','⚖️','律法书','5卷·187章 · 创出利民申'),('mm-history.html','🏛️','历史书','12卷·249章 · 书士得撒王代拉尼斯'),('mm-poetry.html','🎼','诗歌智慧书','5卷·243章 · 伯诗(五卷)箴传歌'),('mm-major-prophets.html','🔥','大先知书','5卷·183章 · 赛耶哀结但'),('mm-minor-prophets.html','📯','小先知书','12卷·67章 · 何珥摩俄拿弥鸿哈番该亚玛'),('mm-gospels.html','✝️','福音书','4卷·89章 · 太可路约'),('mm-acts.html','🕊️','使徒行传','1卷·28章 · 耶路撒冷直到地极'),('mm-paul.html','✉️','保罗书信','13卷·87章 · 罗林加弗腓西帖提多门'),('mm-general.html','📨','普通书信','8卷·34章 · 来雅彼约犹'),('mm-revelation.html','👑','启示录','1卷·22章 · 七教会·宝座·新天新地')]),
- ('3','全景','🧭',[('story.html','🧭','救赎大故事','四幕剧·红线·圣经神学'),('covenant.html','🤝','圣约神学','三约·六约·两种施行'),('timeline.html','⏳','时间线·诸王','11时代·8钉子·42王'),('geography.html','🗺️','地理文化','19幅地图·讲解动画+24源实景'),('culture.html','🏺','文化与生活','节期·圣殿·派别·度量衡'),('panorama.html','📜','新旧约全景','刘道顺·救赎史·66卷一卷一句'),('liu.html','📖','全景·原文全书','刘道顺·76篇逐字·重点导读'),('overview.html','🏠','全景总览','学习路线·一页纸·标注系统'),('bible-charts-60.html','🖼️','60张圣经图表','知识库60图·分类筛选·高清缩放·改革宗导读')]),
+ ('3','全景','🧭',[('story.html','🧭','救赎大故事','四幕剧·红线·圣经神学'),('covenant.html','🤝','圣约神学','三约·六约·两种施行'),('timeline.html','⏳','时间线·诸王','11时代·8钉子·42王'),('geography.html','🗺️','地理文化','19幅地图·讲解动画+24源实景'),('culture.html','🏺','文化与生活','节期·圣殿·派别·度量衡'),('panorama.html','📜','新旧约全景','刘道顺·救赎史·66卷一卷一句'),('liu.html','📖','全景·原文全书','刘道顺·76篇逐字·重点导读'),('overview.html','🏠','全景总览','学习路线·一页纸·标注系统'),('bible-charts-60.html','📊','64张圣经图表','60原图重绘+4改革宗总图·原生矢量·主题自适应')]),
  ('4','基督与福音','✝️',[('life-of-christ.html','🌟','基督生平','事件×地图联动'),('gospels.html','📗','四福音对照','四幅肖像·段落对照'),('harmony.html','📖','四福音合参','202段·和合本·独有细节'),('acts.html','🕊️','使徒行传·初代教会','AD30–95·旅程动画')]),
  ('5','文体','🧩',[('pentateuch.html','⚖️','摩西五经对照','五经横向×纵向'),('history.html','🏛️','历史书对照','得地→被掳→归回'),('poetry.html','🎼','诗歌智慧书对照','五卷三角度看智慧'),('prophets.html','🔥','先知书对照','17先知×君王×帝国'),('epistles.html','✉️','新约书信对照','21封书信·年代·主题'),('prophetic-genre.html','📯','预言书','圣约诉讼·四大神谕·天启·改革宗解经')]),
  ('6','专题','🔍',[('topics.html','🗂️','专题总览','九组·31专题·记忆地图'),('topics-redemptive.html','🌊','救赎史主线','亚当到基督·后裔·出埃及·预言·审判'),('topics-promise.html','🌱','应许的传递','血脉·家族·余民·外邦人'),('topics-land.html','🏞️','地·国与安息','地·王国·安息'),('topics-worship.html','🏛️','同在与敬拜','圣殿·献祭·节期·祷告·圣灵'),('topics-contrast.html','⚖️','对立与选择','二分全表'),('topics-comfort.html','💚','苦难安慰与智慧','苦难·智慧'),('topics-signs.html','🔢','记号与象征','40·数字·水·名字·预表'),('topics-people.html','👤','人物与图谱','重要人物·各类图谱'),('topics-church.html','⛪','教会·救恩与末世','教会圣礼·基督三职·救恩次序·末世'),('kings-chronicles.html','👑','列王纪×历代志','42王逐王对照'),('compare.html','🔗','跨卷对照','以经解经·引用网络'),('stats.html','📊','圣经统计','章节·类别·引用')]),
  ('7','信条','🕊️',[('creeds.html','🕊️','三大信经','干净阅读·深度对比'),('forms.html','📜','三项联合信条','37条·129问·多特'),('memory.html','🧠','记忆·测验','口诀·闪卡·测验')]),
  ('8','资料','🗂️',[('sources.html','🗂️','资料来源','逐字来源·核对'),('sitemap.html','🗺️','全站导航地图','八大主题·全站页卡·架构图·速查'),('guide.html','📖','使用说明与学习路径','读经路线·记忆地图·标注与背诵'),('overview-visuals.html','🎨','OverviewBible图谱','新约白板·十二支派·66卷字数·圣经知识')])]
 PAGES=[(f,i,t) for _,_,_,ps in GROUPS for f,i,t,_d in ps]
-PNUM={f:(f'2.{k}' if g=='2' else f'{g}.{k+1}') for g,_,_,ps in GROUPS for k,(f,_i,_t,_d) in enumerate(ps)}
+PNUM={f:f'{g}.{k+1}' for g,_,_,ps in GROUPS for k,(f,_i,_t,_d) in enumerate(ps)}
 PGRP={f:(g,gn,gi) for g,gn,gi,ps in GROUPS for (f,_i,_t,_d) in ps}
 GCIRC='①②③④⑤⑥⑦⑧'
 def navhtml(fn):

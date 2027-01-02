@@ -2823,3 +2823,87 @@ html[data-mark="academic"] :is(.mk-warn,.uw,.uo,.cr){
 }
 
 [data-theme="night"] .ob-fb.on,[data-theme="night"] .ob-no,[data-theme="walnut"] .ob-fb.on,[data-theme="walnut"] .ob-no,[data-theme="ruby"] .ob-fb.on,[data-theme="ruby"] .ob-no,[data-theme="violet"] .ob-fb.on,[data-theme="violet"] .ob-no,[data-theme="ocean"] .ob-fb.on,[data-theme="ocean"] .ob-no,[data-theme="aurora"] .ob-fb.on,[data-theme="aurora"] .ob-no,[data-theme="contrast"] .ob-fb.on,[data-theme="contrast"] .ob-no{color:#0b1020}
+
+
+/* ==================== v25: 64 Native Vector SVG/HTML Bible Charts (16-Theme Adaptive, WCAG AA) ==================== */
+:root{
+  --cv-ink:#1a2234;--cv-muted:#4b5568;--cv-card:#ffffff;--cv-soft:#f5f7fb;--cv-bd:rgba(26,34,52,.14);
+  --cv-blue:#1d4ed8;--cv-blue-bg:#eff6ff;
+  --cv-gold:#9a5b00;--cv-gold-bg:#fef8e7;
+  --cv-green:#157347;--cv-green-bg:#edf9f2;
+  --cv-rose:#be185d;--cv-rose-bg:#fdf2f8;
+  --cv-vio:#6d28d9;--cv-vio-bg:#f5f3ff;
+  --cv-teal:#0f766e;--cv-teal-bg:#f0fdfa;
+}
+:is([data-theme="night"],[data-theme="walnut"],[data-theme="ruby"],[data-theme="violet"],[data-theme="ocean"],[data-theme="aurora"],[data-theme="contrast"]){
+  --cv-ink:#eef2fb;--cv-muted:#b7c2d9;--cv-card:#151d2e;--cv-soft:#0e1524;--cv-bd:rgba(238,242,251,.16);
+  --cv-blue:#7cb4ff;--cv-blue-bg:rgba(59,130,246,.16);
+  --cv-gold:#f7c95c;--cv-gold-bg:rgba(245,158,11,.16);
+  --cv-green:#5ee4a0;--cv-green-bg:rgba(16,185,129,.16);
+  --cv-rose:#ff85b3;--cv-rose-bg:rgba(236,72,153,.16);
+  --cv-vio:#c4a7ff;--cv-vio-bg:rgba(139,92,246,.18);
+  --cv-teal:#5ce1d6;--cv-teal-bg:rgba(20,184,166,.16);
+}
+.c60-vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(540px,100%),1fr));gap:18px;margin:12px 0 24px}
+.c60-vgrid .c60-card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh);min-width:0}
+.c60-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.c60-exp{appearance:none;border:1px solid var(--bd);background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);border-radius:999px;padding:3px 10px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s}
+.c60-exp:hover{border-color:var(--gold,#9a6200);background:color-mix(in srgb,var(--gold,#9a6200) 14%,transparent)}
+.c60-vgrid .c60-title{margin:0;font-size:1.06rem;line-height:1.36;color:var(--ink)}
+.c60-vis{background:var(--cv-soft);border:1px solid var(--cv-bd);border-radius:12px;padding:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
+.c60-svg{display:block;width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.c60-vgrid .c60-note{margin:0;font-size:.9rem;line-height:1.68;color:var(--ink2,var(--ink))}
+
+/* Native HTML/CSS infographic components inside .c60-vis */
+.c60-tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.c60-tbl{width:100%;border-collapse:collapse;font-size:.82rem;line-height:1.45;color:var(--cv-ink)}
+.c60-tbl th{background:var(--cv-blue-bg);color:var(--cv-blue);font-weight:800;text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--cv-bd);white-space:nowrap}
+.c60-tbl td{padding:6px 8px;border-bottom:1px solid var(--cv-bd);vertical-align:top;color:var(--cv-ink)}
+.c60-tbl tr:last-child td{border-bottom:none}
+.c60-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px}
+.c60-col{background:var(--cv-card);border:1.5px solid var(--cv-bd);border-radius:10px;padding:9px 10px;min-width:0}
+.c60-chd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px;font-size:.85rem}
+.c60-chd span{font-size:.73rem;font-weight:800;padding:1px 7px;border-radius:999px}
+.c60-col ul{margin:0;padding-left:16px;font-size:.81rem;line-height:1.52;color:var(--cv-ink)}
+.c60-col li{margin:2px 0}
+.c60-flow{display:flex;flex-direction:column;gap:7px}
+.c60-fnode{display:flex;align-items:flex-start;gap:9px;background:var(--cv-card);border:1.4px solid var(--cv-bd);border-left-width:4px;border-radius:9px;padding:7px 10px;font-size:.83rem;color:var(--cv-ink)}
+.c60-fn{font-size:.74rem;font-weight:800;padding:2px 8px;border-radius:999px;flex-shrink:0}
+.c60-fnode b{display:block;font-size:.86rem;line-height:1.35}
+.c60-fnode small{display:block;font-size:.78rem;color:var(--cv-muted);line-height:1.42;margin-top:2px}
+.c60-pgrid{display:grid;gap:7px}
+.c60-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c60-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c60-pcell{background:var(--cv-card);border:1.3px solid var(--cv-bd);border-radius:9px;padding:7px 9px;min-width:0}
+.c60-ptag{display:inline-block;font-size:.72rem;font-weight:800;padding:1px 7px;border-radius:999px;margin-bottom:4px}
+.c60-pcell b{display:block;font-size:.84rem;color:var(--cv-ink);line-height:1.32}
+.c60-pcell small{display:block;font-size:.76rem;color:var(--cv-muted);line-height:1.38;margin-top:2px}
+.c60-bars{display:flex;flex-direction:column;gap:8px}
+.c60-brow{display:grid;grid-template-columns:minmax(115px,1.2fr) minmax(80px,2fr) auto;align-items:center;gap:8px;background:var(--cv-card);border:1px solid var(--cv-bd);border-radius:9px;padding:7px 10px}
+.c60-blab b{display:block;font-size:.82rem;color:var(--cv-ink)}
+.c60-blab small{display:block;font-size:.72rem;color:var(--cv-muted)}
+.c60-btrk{height:10px;border-radius:999px;background:var(--cv-soft);overflow:hidden}
+.c60-bfill{display:block;height:100%;border-radius:999px}
+.c60-bval{font-size:.78rem;font-weight:800;color:var(--cv-ink);white-space:nowrap}
+
+/* Accent themes for native HTML chart components */
+.cv-blue{border-color:var(--cv-blue)!important}.cv-blue .c60-chd span,.cv-blue .c60-fn,.cv-blue .c60-ptag{background:var(--cv-blue-bg);color:var(--cv-blue)}.cv-blue .c60-chd b{color:var(--cv-blue)}.c60-bfill.cv-blue{background:var(--cv-blue)}
+.cv-gold{border-color:var(--cv-gold)!important}.cv-gold .c60-chd span,.cv-gold .c60-fn,.cv-gold .c60-ptag{background:var(--cv-gold-bg);color:var(--cv-gold)}.cv-gold .c60-chd b{color:var(--cv-gold)}.c60-bfill.cv-gold{background:var(--cv-gold)}
+.cv-green{border-color:var(--cv-green)!important}.cv-green .c60-chd span,.cv-green .c60-fn,.cv-green .c60-ptag{background:var(--cv-green-bg);color:var(--cv-green)}.cv-green .c60-chd b{color:var(--cv-green)}.c60-bfill.cv-green{background:var(--cv-green)}
+.cv-rose{border-color:var(--cv-rose)!important}.cv-rose .c60-chd span,.cv-rose .c60-fn,.cv-rose .c60-ptag{background:var(--cv-rose-bg);color:var(--cv-rose)}.cv-rose .c60-chd b{color:var(--cv-rose)}.c60-bfill.cv-rose{background:var(--cv-rose)}
+.cv-vio{border-color:var(--cv-vio)!important}.cv-vio .c60-chd span,.cv-vio .c60-fn,.cv-vio .c60-ptag{background:var(--cv-vio-bg);color:var(--cv-vio)}.cv-vio .c60-chd b{color:var(--cv-vio)}.c60-bfill.cv-vio{background:var(--cv-vio)}
+.cv-teal{border-color:var(--cv-teal)!important}.cv-teal .c60-chd span,.cv-teal .c60-fn,.cv-teal .c60-ptag{background:var(--cv-teal-bg);color:var(--cv-teal)}.cv-teal .c60-chd b{color:var(--cv-teal)}.c60-bfill.cv-teal{background:var(--cv-teal)}
+
+/* 1-Click Fullscreen Vector Chart Focus Modal */
+.c60-modal{position:fixed;inset:0;z-index:9998;background:rgba(8,12,24,.88);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:14px}
+.c60-modal[hidden]{display:none}
+.c60-mbox{background:var(--card);color:var(--ink);border:1px solid var(--bd);border-radius:18px;width:min(1080px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.c60-mtop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--bd)}
+.c60-mtop b{font-size:1.02rem;line-height:1.35}
+.c60-mclose{appearance:none;border:1px solid var(--bd);background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);border-radius:10px;padding:5px 12px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.c60-mbody{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+@media(max-width:600px){
+  .c60-vgrid{grid-template-columns:1fr}
+  .c60-g2,.c60-g3{grid-template-columns:1fr}
+  .c60-brow{grid-template-columns:1fr;gap:5px}
+}
