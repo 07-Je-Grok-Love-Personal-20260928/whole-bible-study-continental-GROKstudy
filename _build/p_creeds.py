@@ -15,27 +15,39 @@ def lines_ni(t):
 def lines_at(t):
     out=[]
     for p in t.split('\n\n'):
-        segs=[x.strip() for x in re.split(r'(?=\d+\) )',p.strip()) if x.strip()]
+        segs=[x.strip() for x in re.split(r'(?<!\d)(?=\d+\)\s)',p.strip()) if x.strip()]
         out.append(segs)
     return out
 def render(k,paras):
     # join check: reconstruct must equal original (verbatim guarantee)
-    rec='\n\n'.join(''.join(s if k!='athanasian' else s for s in p) if k!='athanasian' else ' '.join(p) for p in paras)
+    rec='\n\n'.join(''.join(s for s in p) if k!='athanasian' else ' '.join(p) for p in paras)
     orig=CR[k]['text'].strip()
     assert re.sub(r'\s','',rec)==re.sub(r'\s','',orig),k
     h=''
+    if k=='athanasian':
+        for p in paras:
+            h+='<div class="ath-grp">'
+            for s in p:
+                m=re.match(r'^(\d+)\)\s+(.*)',s,re.S)
+                if m:
+                    h+=f'<div class="ln ath-row" id="ath-{m.group(1)}"><span class="num">{m.group(1)})</span><span class="ath-txt">{mark_html(E(m.group(2)))}</span></div>'
+                else:
+                    h+=f'<div class="ln ath-row"><span class="ath-txt">{mark_html(E(s))}</span></div>'
+            h+='</div>'
+        return h
     for p in paras:
         h+='<p>'
         for s in p:
-            m=re.match(r'(\d+)\) (.*)',s,re.S)
+            m=re.match(r'^(\d+)\)\s+(.*)',s,re.S)
             h+=f'<span class="ln"><span class="num">{m.group(1)})</span> {mark_html(E(m.group(2)))}</span>' if m else f'<span class="ln">{mark_html(E(s))}</span>'
         h+='</p>'
     return h
 
 def creedcard(k,ic,sub):
     c=CR[k]; f={'apostles':lines_ap,'nicene':lines_ni,'athanasian':lines_at}[k]
-    return f'''<div class="card creed-card reveal"><div class="creed" id="cr-{k}">{render(k,f(c['text']))}</div>
-<p class="srcline crsub">{sub}</p></div><!--PV--><b>{c.get('title',k)}</b>：全文逐字引自 <a href="{c['url']}" target="_blank" rel="noopener">{c['url']}</a>（2026-10-20 已与在线页面重新比对，段落 100% 一致）。<details class="dx"><summary>📖 ccifellowship.org 对此信经的介绍（逐字）</summary><div class="in"><div class="conf">{''.join('<p>'+E(x)+'</p>' for x in c['intro_text'])}</div></div></details><!--/PV-->'''
+    sub_pv=f' 注：{E(sub)}' if sub else ''
+    cls='creed creed-at' if k=='athanasian' else 'creed'
+    return f'''<div class="card creed-card reveal"><div class="{cls}" id="cr-{k}">{render(k,f(c['text']))}</div></div><!--PV--><b>{c.get('title',k)}</b>：全文逐字引自 <a href="{c['url']}" target="_blank" rel="noopener">{c['url']}</a>（2026-10-20 已与在线页面重新比对，段落 100% 一致）。{sub_pv}<details class="dx"><summary>📖 ccifellowship.org 对此信经的介绍（逐字）</summary><div class="in"><div class="conf">{''.join('<p>'+E(x)+'</p>' for x in c['intro_text'])}</div></div></details><!--/PV-->'''
 def build():
     c=[]
     c.append('''<section class="hero reveal"><div class="chips"><span class="chip g">🕊️ 三大普世信经</span><span class="chip">干净精排阅读</span><span class="chip">深度对比</span><span class="chip">与三项联合信条的关系</span></div>

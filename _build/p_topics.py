@@ -177,10 +177,10 @@ def hub():
     c.append(table(['#','专题','核心（摘）','口诀'],rows))
     c.append(h2('extra','✨','可继续延伸（本版卡片）'))
     c.append('<div class="grid g2">'+''.join(
-        f'<div class="card"><h4>{ic} {E(t)}</h4><p>{rich(d,False)}</p></div>'
-        for ic,t,d in [
-            ('✨','以马内利轨迹：神与人同在的五站','创2:8 伊甸园同在 → 出25:8 会幕与圣殿居所 → 赛7:14 应许「以马内利」 → 约1:14 道成肉身支搭帐幕 → 启21:3 神的帐幕在人间，永远作我们的神。详见 <a href="topics-worship.html#temple">圣殿与同在</a>、<a href="topics-redemptive.html#exodus">出埃及与救赎</a>。'),
-            ('👑','三职：先知·祭司·君王（基督的受膏）','海德堡要理问答第31问总括基督的三重职分：终极先知完全启示神救赎旨意（申18:15；来1:1–2），唯一大祭司一次献己为祭并长远代求（诗110:4；来7:25），永远君王以道和圣灵治理护卫教会（撒下7:16；太28:18）。详见 <a href="topics-redemptive.html#adam">从亚当到基督</a>、<a href="topics-land.html#kingdom">王国与君王</a>、<a href="topics-people.html#people">重要人物</a>。'),
+        f'<div class="card"><h4>{ic} {E(t)}</h4><p>{rich(d,False)}详见 {links}。</p></div>'
+        for ic,t,d,links in [
+            ('✨','以马内利轨迹：神与人同在的五站','创2:8 伊甸园同在 → 出25:8 会幕与圣殿居所 → 赛7:14 应许「以马内利」 → 约1:14 道成肉身支搭帐幕 → 启21:3 神的帐幕在人间，永远作我们的神。','<a href="topics-worship.html#temple">圣殿与同在</a>、<a href="topics-redemptive.html#exodus">出埃及与救赎</a>'),
+            ('👑','三职：先知·祭司·君王（基督的受膏）','海德堡要理问答第31问总括基督的三重职分：终极先知完全启示神救赎旨意（申18:15；来1:1–2），唯一大祭司一次献己为祭并长远代求（诗110:4；来7:25），永远君王以道和圣灵治理护卫教会（撒下7:16；太28:18）。','<a href="topics-redemptive.html#adam">从亚当到基督</a>、<a href="topics-land.html#kingdom">王国与君王</a>、<a href="topics-people.html#people">重要人物</a>'),
         ])+'</div>')
     c.append(note('➡️ 开始','<p><a class="btn on" href="topics-redemptive.html">🌊 从救赎史主线开始</a> · '
                   '<a class="btn" href="topics-contrast.html">⚖️ 二分全表</a> · '
