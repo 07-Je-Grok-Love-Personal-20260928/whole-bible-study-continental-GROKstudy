@@ -415,3 +415,107 @@ pills.forEach(p=>p.addEventListener('click',()=>{
 }));
 inp&&inp.addEventListener('input',apply);
 })();
+
+
+/* === v24: Filter/Search for OverviewBible & 60 Charts + Fullscreen Lightbox === */
+(function(){
+  // 1. Live filter & search bars
+  document.querySelectorAll('.ob-bar[data-ob-scope]').forEach(function(bar){
+    var scope = bar.getAttribute('data-ob-scope');
+    var sel = scope === 'books' ? '.ob-bcard' : (scope === 'authors' ? '.ob-acard' : '.c60-card');
+    var cards = Array.prototype.slice.call(document.querySelectorAll(sel));
+    if (!cards.length) return;
+    var active = 'all', q = '';
+    var cntEl = bar.querySelector('.ob-cnt b');
+    var inp = bar.querySelector('.ob-search');
+    function apply(){
+      var shown = 0;
+      cards.forEach(function(el){
+        var okF = active === 'all'
+          || el.getAttribute('data-t') === active
+          || el.getAttribute('data-cat') === active
+          || el.getAttribute('data-role') === active;
+        var okQ = !q || (el.getAttribute('data-q') || '').indexOf(q) !== -1;
+        var vis = okF && okQ;
+        el.hidden = !vis;
+        if (vis) shown++;
+      });
+      if (cntEl) cntEl.textContent = String(shown);
+      // Hide empty section blocks when filtering
+      document.querySelectorAll('.ob-bgrid,.ob-agrid,.c60-grid').forEach(function(g){
+        var any = !!g.querySelector(sel + ':not([hidden])');
+        g.hidden = !any;
+        var prev = g.previousElementSibling;
+        if (prev && /^H[23]$/.test(prev.tagName)) prev.hidden = !any;
+      });
+    }
+    bar.querySelectorAll('.ob-fb').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        bar.querySelectorAll('.ob-fb').forEach(function(b){ b.classList.remove('on'); });
+        btn.classList.add('on');
+        active = btn.getAttribute('data-f') || 'all';
+        apply();
+      });
+    });
+    if (inp) inp.addEventListener('input', function(){ q = inp.value.trim().toLowerCase(); apply(); });
+  });
+
+  // 2. Shared Fullscreen Lightbox
+  var trigs = Array.prototype.slice.call(document.querySelectorAll('.lb-trig[data-lb-src]'));
+  if (!trigs.length) return;
+  var modal = document.createElement('div');
+  modal.className = 'lb-modal'; modal.hidden = true; modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true');
+  modal.innerHTML = '<div class="lb-top"><div class="lb-cap"></div><div class="lb-acts">'
+    + '<button type="button" class="lb-btn" data-lb="prev" aria-label="上一张">← 上一张</button>'
+    + '<button type="button" class="lb-btn" data-lb="next" aria-label="下一张">下一张 →</button>'
+    + '<button type="button" class="lb-btn" data-lb="zoom">🔍 缩放</button>'
+    + '<button type="button" class="lb-btn" data-lb="close" aria-label="关闭">✕ 关闭</button>'
+    + '</div></div><div class="lb-stage"><img alt=""></div>';
+  document.body.appendChild(modal);
+  var capEl = modal.querySelector('.lb-cap'), stage = modal.querySelector('.lb-stage'), imgEl = stage.querySelector('img');
+  var prevBtn = modal.querySelector('[data-lb="prev"]'), nextBtn = modal.querySelector('[data-lb="next"]');
+  var grp = [], cur = 0;
+
+  function showAt(i){
+    if (!grp.length) return;
+    cur = (i + grp.length) % grp.length;
+    var el = grp[cur];
+    stage.classList.remove('zoomed');
+    imgEl.src = el.getAttribute('data-lb-src') || '';
+    imgEl.alt = el.getAttribute('data-lb-title') || '';
+    capEl.textContent = (grp.length > 1 ? '(' + (cur + 1) + '/' + grp.length + ') ' : '') + (el.getAttribute('data-lb-title') || '');
+    prevBtn.hidden = grp.length <= 1;
+    nextBtn.hidden = grp.length <= 1;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb(){ modal.hidden = true; document.body.style.overflow = ''; stage.classList.remove('zoomed'); }
+
+  trigs.forEach(function(el){
+    el.addEventListener('click', function(){
+      var g = el.getAttribute('data-lb-group');
+      grp = g ? trigs.filter(function(x){ return x.getAttribute('data-lb-group') === g && !x.closest('[hidden]'); }) : [el];
+      var idx = grp.indexOf(el);
+      showAt(idx >= 0 ? idx : 0);
+    });
+  });
+  modal.addEventListener('click', function(e){
+    var b = e.target.closest('[data-lb]');
+    if (b) {
+      var a = b.getAttribute('data-lb');
+      if (a === 'close') closeLb();
+      else if (a === 'prev') showAt(cur - 1);
+      else if (a === 'next') showAt(cur + 1);
+      else if (a === 'zoom') stage.classList.toggle('zoomed');
+      return;
+    }
+    if (e.target === imgEl) { stage.classList.toggle('zoomed'); return; }
+    if (e.target === modal || e.target === stage) closeLb();
+  });
+  document.addEventListener('keydown', function(e){
+    if (modal.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft' && grp.length > 1) showAt(cur - 1);
+    else if (e.key === 'ArrowRight' && grp.length > 1) showAt(cur + 1);
+  });
+})();

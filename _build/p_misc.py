@@ -128,6 +128,8 @@ def sources():
     c.append(h3('v6src','v6 统计与学术资料'))
     c.append(table(['用途','来源','用在'],[['经节数（66 卷，31,102 节）','<a href="https://www.biblesupersearch.com/2019/02/the-number-of-verses-in-the-bible/" target="_blank" rel="noopener">Bible SuperSearch：The Number of Verses in the Bible（2019，KJV 分节）</a>','<a href="stats.html">圣经统计</a>'],
       ['旧约在新约中的引用（224 / 295 / 352 节 / 278 节）','<a href="https://thirdmill.org/articles/rog_nicole/rog_nicole.NT_OT.html" target="_blank" rel="noopener">Roger Nicole, “New Testament Use of the Old Testament” (1958)</a>','<a href="stats.html">圣经统计</a>'],
+      ['66卷一句话速览、35位传统作者与图谱（英文原文 + 图标肖像）','<a href="https://overviewbible.com/" target="_blank" rel="noopener">OverviewBible（books-of-the-bible / authors-who-wrote-bible / 12-tribes-israel / word-counts）</a>','<a href="overview-66.html">1.4 66卷一句话速览</a> · <a href="bible-authors.html">1.5 35位圣经作者</a> · <a href="overview-visuals.html">8.4 OverviewBible图谱</a>'],
+      ['60张圣经图表精编（知识库优化版）','<a href="https://app.yinxiang.com/fx/4034648e-45d9-4b5b-8520-e222b96c3715" target="_blank" rel="noopener">用户个人知识库《05_60张圣经图表》（印象笔记公开页）</a>','<a href="bible-charts-60.html">3.9 60张圣经图表</a>'],
       ['四福音独有材料比例（约值）','B. F. Westcott, <i>An Introduction to the Study of the Gospels</i> (1860)','<a href="gospels.html">四福音对照</a>'],
       ['基督生平年代（AD 30 / AD 33）','保守派年代学；Harold W. Hoehner, <i>Chronological Aspects of the Life of Christ</i> (1977)','<a href="life-of-christ.html">基督生平</a>']]))
     return page('sources.html','资料来源',''.join(c))
@@ -193,7 +195,7 @@ def guide():
     c.append('<div class="grid g2">'
         + co('core','<p>几乎每个核心页面顶部都有 <b>图标记忆地图</b>，支持 <b>一屏图块 · 完整标题 · 分类结构 · 救赎史脉络 · 主题词谱</b> 五种模式一键切换（带平滑位移动画），点击任意图块直接跳转对应书卷或章节。</p>','🗺️ 图标记忆地图（5模式）')
         + co('xc','<p>全站超过 <b>17,600+ 处</b>圣经出处（如 罗9:11、创3:15）均可<b>直接点击弹出中文和合本修订版（2010）经文</b>，再次点击弹窗外或关闭键即收起，阅读无需切出页面。</p>','📖 点击弹出经文（和合本修订版2010）')
-        + co('info','<p>点击顶栏右侧 🎨 按钮可切换 <b>12 套浅色/深色主题</b>、<b>4 套全文标记系统</b>（完整笔记 / 精简重点 / 记忆逻辑 / 关闭标记）、<b>多来源圣经译本</b>（RCUV 2010 / CUV / 双译本对照），以及顶栏显示方式与阅读辅助。</p>','🎨 16 套主题与三大阅读模式')
+        + co('info','<p>点击顶栏右侧 🎨 按钮可切换 <b>16 套浅色/深色主题</b>（默认晨曦米白）、<b>12 套全文标记系统 × 12 套配色</b>、<b>6 个可切换圣经来源</b>（含 RCUV 2010 / CUV / 双语对照），以及顶栏显示方式与阅读辅助。</p>','🎨 16 套主题与三大阅读模式')
         + co('app','<p>点击左上角 <code>☰</code> 或右下角<b>两点悬浮导航</b>中的目录图标，可随时展开/收起本页目录；桌面端拖动目录右边缘可自由调节宽度，双击恢复默认；手机端目录自动隐藏，点选条目后自动收起。</p>','📑 可隐藏/可拖拽目录 + 两点悬浮导航')
         + '</div>')
 
@@ -207,6 +209,6 @@ def guide():
         ['书架行左右滑动','横向浏览旧约 39 卷与新约 27 卷书脊（高度 ∝ √章数）','手机 + 桌面'],
     ]))
 
-    c.append('<!--PV-->配对阅读：<a href="sitemap.html">7.2 全站导航地图</a> · <a href="overview.html">2.8 全景总览</a> · <a href="sources.html">7.1 资料来源</a>。<!--/PV-->')
+    c.append('<!--PV-->配对阅读：<a href="sitemap.html">8.2 全站导航地图</a> · <a href="overview.html">3.8 全景总览</a> · <a href="sources.html">8.1 资料来源</a> · <a href="overview-66.html">1.4 66卷一句话速览</a> · <a href="bible-charts-60.html">3.9 60张圣经图表</a>。<!--/PV-->')
     c.append(legend_box())
     return page('guide.html','使用说明与学习路径',''.join(c))

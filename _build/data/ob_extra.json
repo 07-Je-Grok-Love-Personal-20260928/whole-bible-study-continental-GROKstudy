@@ -1,0 +1,509 @@
+{
+  "infographics": [
+    {
+      "slug": "nt-whiteboard",
+      "en": "New Testament Books Overview Whiteboard",
+      "zh": "新约27卷书结构手绘总览",
+      "img": "assets/img/ob/extra/nt-whiteboard.webp",
+      "w": 1300,
+      "h": 975,
+      "src": "https://overviewbible.com/new-testament-books/"
+    },
+    {
+      "slug": "tribes-12",
+      "en": "The 12 Tribes of Israel Infographic",
+      "zh": "以色列十二支派图解总览",
+      "img": "assets/img/ob/extra/tribes-12.webp",
+      "w": 800,
+      "h": 14370,
+      "src": "https://overviewbible.com/12-tribes-israel/"
+    },
+    {
+      "slug": "wordcount-info",
+      "en": "Bible Books by Word Count & Length",
+      "zh": "圣经66卷字数与篇幅可视化",
+      "img": "assets/img/ob/extra/wordcount-info.webp",
+      "w": 401,
+      "h": 394,
+      "src": "https://overviewbible.com/word-counts-books-of-bible/"
+    },
+    {
+      "slug": "books-poster",
+      "en": "Books of the Bible Shelf Poster",
+      "zh": "圣经66卷书架分类海报",
+      "img": "assets/img/ob/extra/books-poster.webp",
+      "w": 496,
+      "h": 717,
+      "src": "https://overviewbible.com/books-of-the-bible/"
+    }
+  ],
+  "ot_divisions": [
+    {
+      "alt": "Pentateuch free bible icon",
+      "img": "assets/img/ob/extra/pentateuch-free-bible-icon.webp",
+      "w": 150,
+      "h": 150
+    },
+    {
+      "alt": "History free bible icon",
+      "img": "assets/img/ob/extra/history-free-bible-icon.webp",
+      "w": 150,
+      "h": 150
+    },
+    {
+      "alt": "Poetry free bible icon",
+      "img": "assets/img/ob/extra/poetry-free-bible-icon.webp",
+      "w": 150,
+      "h": 150
+    },
+    {
+      "alt": "Major Prophets free bible icon",
+      "img": "assets/img/ob/extra/major-prophets-free-bible-icon.webp",
+      "w": 150,
+      "h": 150
+    },
+    {
+      "alt": "Minor Prophets free bible icon",
+      "img": "assets/img/ob/extra/minor-prophets-free-bible-icon.webp",
+      "w": 150,
+      "h": 150
+    }
+  ],
+  "tribes_table": [
+    [
+      "Northern Kingdom",
+      "Southern Kingdom"
+    ],
+    [
+      "Ephraim Reuben Simeon Issachar Zebulun Dan Asher Gad Naphtali Manasseh",
+      "Judah Benjamin Levi"
+    ]
+  ],
+  "word_counts": [
+    [
+      "Rank",
+      "Book",
+      "Word count"
+    ],
+    [
+      "1",
+      "Jeremiah",
+      "33,002"
+    ],
+    [
+      "2",
+      "Genesis",
+      "32,046"
+    ],
+    [
+      "3",
+      "Psalms",
+      "30,147"
+    ],
+    [
+      "4",
+      "Ezekiel",
+      "29,918"
+    ],
+    [
+      "5",
+      "Exodus",
+      "25,957"
+    ],
+    [
+      "6",
+      "Isaiah",
+      "25,608"
+    ],
+    [
+      "7",
+      "Numbers",
+      "25,048"
+    ],
+    [
+      "8",
+      "Deuteronomy",
+      "23,008"
+    ],
+    [
+      "9",
+      "2 Chronicles",
+      "21,349"
+    ],
+    [
+      "10",
+      "1 Samuel",
+      "20,837"
+    ],
+    [
+      "11",
+      "1 Kings",
+      "20,361"
+    ],
+    [
+      "12",
+      "Luke",
+      "19,482"
+    ],
+    [
+      "13",
+      "Leviticus",
+      "18,852"
+    ],
+    [
+      "14",
+      "2 Kings",
+      "18,784"
+    ],
+    [
+      "15",
+      "Acts",
+      "18,450"
+    ],
+    [
+      "16",
+      "Matthew",
+      "18,346"
+    ],
+    [
+      "17",
+      "2 Samuel",
+      "17,170"
+    ],
+    [
+      "18",
+      "1 Chronicles",
+      "16,664"
+    ],
+    [
+      "19",
+      "Joshua",
+      "15,671"
+    ],
+    [
+      "20",
+      "John",
+      "15,635"
+    ],
+    [
+      "21",
+      "Judges",
+      "15,385"
+    ],
+    [
+      "22",
+      "Job",
+      "12,674"
+    ],
+    [
+      "23",
+      "Mark",
+      "11,304"
+    ],
+    [
+      "24",
+      "Proverbs",
+      "9,921"
+    ],
+    [
+      "25",
+      "Revelation",
+      "9,851"
+    ],
+    [
+      "26",
+      "Daniel",
+      "9,001"
+    ],
+    [
+      "27",
+      "Nehemiah",
+      "8,507"
+    ],
+    [
+      "28",
+      "Romans",
+      "7,111"
+    ],
+    [
+      "29",
+      "1 Corinthians",
+      "6,830"
+    ],
+    [
+      "30",
+      "Ezra",
+      "5,605"
+    ],
+    [
+      "31",
+      "Hebrews",
+      "4,953"
+    ],
+    [
+      "32",
+      "Esther",
+      "4,932"
+    ],
+    [
+      "33",
+      "Zechariah",
+      "4,855"
+    ],
+    [
+      "34",
+      "Ecclesiastes",
+      "4,537"
+    ],
+    [
+      "35",
+      "2 Corinthians",
+      "4,477"
+    ],
+    [
+      "36",
+      "Hosea",
+      "3,615"
+    ],
+    [
+      "37",
+      "Amos",
+      "3,027"
+    ],
+    [
+      "38",
+      "Ephesians",
+      "2,422"
+    ],
+    [
+      "39",
+      "Lamentations",
+      "2,324"
+    ],
+    [
+      "40",
+      "Galatians",
+      "2,230"
+    ],
+    [
+      "41",
+      "1 John",
+      "2,141"
+    ],
+    [
+      "42",
+      "Micah",
+      "2,118"
+    ],
+    [
+      "43",
+      "Ruth",
+      "2,039"
+    ],
+    [
+      "44",
+      "Song of Solomon",
+      "2,020"
+    ],
+    [
+      "45",
+      "James",
+      "1,742"
+    ],
+    [
+      "46",
+      "1 Peter",
+      "1,684"
+    ],
+    [
+      "47",
+      "Philippians",
+      "1,629"
+    ],
+    [
+      "48",
+      "1 Timothy",
+      "1,591"
+    ],
+    [
+      "49",
+      "Colossians",
+      "1,582"
+    ],
+    [
+      "50",
+      "1 Thessalonians",
+      "1,481"
+    ],
+    [
+      "51",
+      "Joel",
+      "1,447"
+    ],
+    [
+      "52",
+      "Malachi",
+      "1,320"
+    ],
+    [
+      "53",
+      "2 Timothy",
+      "1,238"
+    ],
+    [
+      "54",
+      "Zephaniah",
+      "1,141"
+    ],
+    [
+      "55",
+      "2 Peter",
+      "1,099"
+    ],
+    [
+      "56",
+      "Jonah",
+      "1,082"
+    ],
+    [
+      "57",
+      "Habakkuk",
+      "1,011"
+    ],
+    [
+      "58",
+      "Haggai",
+      "926"
+    ],
+    [
+      "59",
+      "Nahum",
+      "855"
+    ],
+    [
+      "60",
+      "2 Thessalonians",
+      "823"
+    ],
+    [
+      "61",
+      "Titus",
+      "659"
+    ],
+    [
+      "62",
+      "Jude",
+      "461"
+    ],
+    [
+      "63",
+      "Obadiah",
+      "440"
+    ],
+    [
+      "64",
+      "Philemon",
+      "335"
+    ],
+    [
+      "65",
+      "2 John",
+      "245"
+    ],
+    [
+      "66",
+      "3 John",
+      "219"
+    ]
+  ],
+  "facts": [
+    {
+      "h_en": "1. The Bible’s content was written over the course of at least 500 years",
+      "p_en": "If you grew up with a lot of exposure to the Bible, it might be easy to assume the authors of the books of the Bible were like modern journalists: writing things down as they happened. However, this was not the case. The Bible includes stories from the first century CE as well as stories about the beginnings of the cosmos—but most biblical scholars agree that the books we find these stories in reached their present forms between 350 BCE and 150 CE."
+    },
+    {
+      "h_en": "2. The Bible was written in three languages",
+      "p_en": "Those languages are Hebrew, Aramaic, and Greek. Most of our Old Testament was written in Hebrew, which was the language the original readers spoke. A few bits of the Old Testament were written Aramaic (looking at you, Ezra and Daniel ). The New Testament was written in Greek, the commonly-spoken language of the time."
+    },
+    {
+      "h_en": "3. The Bible was written on three continents",
+      "p_en": "Most was written in what is modern-day Israel (Asia). But some passages of Jeremiah were written in Egypt (Africa) and several New Testament epistles were written from cities in Europe."
+    },
+    {
+      "h_en": "4. The Bible was written by more than 40 traditional contributors (in reality, there were many more)",
+      "p_en": "The books of the Bible are traditionally attributed to heroes of the Jewish and Christian faiths . Moses is given credit for the first five books of the Bible, most of the prophets are given credit for the books named after them, etc."
+    },
+    {
+      "h_en": "5. Most of the people who wrote the Bible were of Hebrew ethnicity",
+      "p_en": "More than 75% of the Bible’s text is in the Old Testament, which was predominantly written by Hebrew prophets and scribes. Likewise, most of the New Testament was written by Christian Jews."
+    },
+    {
+      "h_en": "6. All Christian Bible canons contain the same 66 “core” books",
+      "p_en": "While Catholic and Orthodox traditions contain a few more books in their Bibles, every major Christian sect acknowledges the 66 books in the Protestant Bible as canonical. Centuries after Christianity had begun, Judaism established their canonical Hebrew Bible . This is identical in content to the Protestant Old Testament today. Christians, however, continued using several significant documents from the Septuagint , a Greek translation of many sacred Hebrew books (such as the works of Tobit and Judith)."
+    },
+    {
+      "h_en": "7. Chapters and verses were added in the 1200s CE",
+      "p_en": "The original books of the Bible were not divided into chapters and verses. These came about a thousand years after the last book of the Bible had been written. This makes it much easier to tell other people what parts of the Bible you’re referencing!"
+    },
+    {
+      "h_en": "8. The Bible is a mix of proactive and reactive texts",
+      "p_en": "Each book of the Bible is a product of its time. Some books were written in reaction to certain events, such as Lamentations being written in reaction to the fall of Jerusalem. Others were more proactive, prescribing principles or teachings for readers moving forward. ( Proverbs is a great example of this!)"
+    },
+    {
+      "h_en": "9. We don’t have the original documents!",
+      "p_en": "It would be great if we could go read the very first edition of the Gospel of Matthew, or the first scroll of Isaiah—but those documents have been lost to the ages. Instead, we’re working with copies of copies of copies of the original works."
+    },
+    {
+      "h_en": "10. The Bible is about 611,000 words long (in its original languages)",
+      "p_en": "In those original languages, the Bible’s word count is about 611,000. That word count is not going to line up with your Bible though, for a few reasons:"
+    },
+    {
+      "h_en": "11. The Bible is non-linear, and the books aren’t in chronological order",
+      "p_en": "The Bible is a collection of individual documents pulled together into one series over time. Because of this, the Bible doesn’t read like a single timeline—it jumps around. And while the Bible contains many narrative sections, it’s not all narrative. The Bible also includes songs, wisdom literature, decrees, and letters written by religious leaders."
+    },
+    {
+      "h_en": "12. Each* book of the Bible is a standalone work",
+      "p_en": "This is one of the most important things to keep in mind when reading the Bible: there was no “The Bible” to speak of when each of the individual books was written! Each book was written with its own rhetorical goals in its own time. It wasn’t until much later that people started thinking of Genesis and Revelation as parts of “the same” book."
+    },
+    {
+      "h_en": "More facts for Bible trivia night",
+      "p_en": "If you want to stock up on some good did-you-know? Facts about the Bible, I’ve put together a few for you below. =)"
+    },
+    {
+      "h_en": "1. The longest book of the Bible is Jeremiah",
+      "p_en": "This prophet had a lot to say. He even wrote in the twentieth chapter of his book :"
+    },
+    {
+      "h_en": "2. The shortest book of the Bible is 3 John",
+      "p_en": "You can read this book in about one minute. The book right before it, 2 John , is the second-shortest book of the Bible. You can learn more about the shortest books of the Bible here ."
+    },
+    {
+      "h_en": "3. The books of the Old Testament are arranged differently in Judaism",
+      "p_en": "The English Bibles we use group the books of the Bible loosely by type of literature. So in the Old Testament, you have the books of law first, then books about Israel’s history in the promised land, then books of wisdom and poetry , then books by the prophets."
+    },
+    {
+      "h_en": "4. There are at least 185 songs in the Bible",
+      "p_en": "About 150 of these are in the book of Psalms. (I say “about” because there’s some debate as to whether a few of the separate Psalms were originally meant to be sung as one.) But throughout both the Old and New Testaments, people will sing songs about God or the events around them."
+    },
+    {
+      "h_en": "5. The authorship of Hebrews has remained anonymous for centuries",
+      "p_en": "Several books of the Old Testament were written by people unnamed. Tradition doesn’t identify the authors of Joshua–Kings, Esther, or Job. Plus, many of the books with traditional authors assigned to them were likely penned and edited by other people. For example, while Jonah is the traditional author of Jonah, there’s a good case to be made that some later scribe wrote this satire of the compassionate God, the rebellious prophet, and the repentant cows."
+    },
+    {
+      "h_en": "6. The word “Trinity” is never mentioned in the Bible.",
+      "p_en": "Most Christians believe that God eternally exists in three persons: The Father, the Son Jesus Christ, and the Holy Spirit. And all three are referred to as divine in Scripture—in fact, I’ve found 20 times when the three of them are mentioned in the same verse ."
+    },
+    {
+      "h_en": "7. There are 21 dreams recorded in the Bible",
+      "p_en": "And most of them are had by two different men named Joseph! You can see the whole list here ."
+    },
+    {
+      "h_en": "8. The book of James is the bossiest book of the Bible",
+      "p_en": "If you make a list of words in each book of the Bible and then a list of commands in the same book, the book with the highest concentration of words is the book of James. (You can read about how I found this here .)"
+    },
+    {
+      "h_en": "Explore the Bible with us!",
+      "p_en": "We create research-based articles and handy infographics to help people understand the Bible."
+    }
+  ]
+}

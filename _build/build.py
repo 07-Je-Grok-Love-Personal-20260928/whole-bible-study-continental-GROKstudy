@@ -26,6 +26,10 @@ out.update(p_reader.build())
 out.update(p_topics.build_all())
 import p_mm66
 out.update(p_mm66.build_all())
+import p_ob
+out.update(p_ob.build_all())
+import p_charts60
+out['bible-charts-60.html']=p_charts60.build()
 out['sitemap.html']=p_misc.sitemap()
 out['guide.html']=p_misc.guide()
 out['sources.html']=p_misc.sources()  # last: counts every verified quote (harmony/acts add some)
